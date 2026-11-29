@@ -61,6 +61,15 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/pearl-necklace-removable-enhancer-pendant': {
+    title: '내 진주 목걸이에 맞는 펜던트 상담하기',
+    description: '진주 알 사이와 펜던트 뒷면 사진을 보내 주세요. 기존 목걸이에 걸 수 있는 고리와 장식 방향을 확인합니다.',
+    type: 'custom',
+    kakaoLabel: '탈부착 펜던트 카톡 상담',
+    prompts: ['진주 알 사이와 매듭 사진', '보유 펜던트의 뒷면 연결부', '장식을 걸 위치와 원하는 방향', '예산과 희망 수령일 · 제작은 최소 3주'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/gold-pendant-only-custom-cost', label: '펜던트 단품 견적' }, { to: '/custom', label: '종로 주문제작 과정' }],
+  },
   '/guide/inside-out-diamond-hoop-earrings': {
     title: '다이아 링귀걸이의 앞뒤 세팅 상담하기',
     description: '편하게 착용하는 링의 외경과 보석을 넣고 싶은 면을 알려 주세요. 원하는 크기에서 가능한 세팅 구간을 확인합니다.',

@@ -237,6 +237,7 @@ export const guideClusters: GuideCluster[] = [
       { to: '/guide/hidden-halo-ring-side-profile', label: '히든 헤일로 반지, 옆면에서 확인할 3가지', description: '히든 헤일로 반지는 작은 다이아가 중심석 아래에 놓입니다' },
       { to: '/guide/tanzanite-necklace-blue-violet-color', label: '탄자나이트 목걸이, 파란빛과 보랏빛 고르는 법', description: '12월 탄생석 탄자나이트 목걸이에서 파란빛과 보랏빛이 함께 보이는 이유를 알아보세요' },
       { to: '/guide/inside-out-diamond-hoop-earrings', label: '다이아 링귀걸이, 인사이드 아웃 세팅 고르는 법', description: '다이아 링귀걸이의 앞쪽 바깥면과 뒤쪽 안쪽 면을 사진으로 구분해 보세요' },
+      { to: '/guide/pearl-necklace-removable-enhancer-pendant', label: '진주 목걸이에 탈부착 펜던트를 달 수 있을까?', description: '진주 목걸이에 탈부착 펜던트를 달고 싶다면 알 사이 간격, 여닫는 고리의 폭, 잠금 위치를 확인하세요' },
     ],
   },
 ]

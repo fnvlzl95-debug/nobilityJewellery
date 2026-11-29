@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'pearl-necklace-removable-enhancer-pendant',
+      path: '/guide/pearl-necklace-removable-enhancer-pendant',
+      title: '진주 목걸이에 탈부착 펜던트를 달 수 있을까?',
+      description: '진주 목걸이에 탈부착 펜던트를 달고 싶다면 알 사이 간격, 여닫는 고리의 폭, 잠금 위치를 확인하세요. 인핸서 고리의 치수를 읽고 기존 목걸이로 제작 상담하는 방법입니다.',
+      keyword: '탈부착 펜던트',
+      image: '/Image/guide/pearl-necklace-removable-enhancer-pendant-hero.webp',
+      publishedAt: '2026-11-30',
+      category: '주문',
+    },
+  {
       slug: 'inside-out-diamond-hoop-earrings',
       path: '/guide/inside-out-diamond-hoop-earrings',
       title: '다이아 링귀걸이, 인사이드 아웃 세팅 고르는 법',
