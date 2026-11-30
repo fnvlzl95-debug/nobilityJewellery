@@ -61,6 +61,15 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/princess-cut-diamond-kite-setting': {
+    title: '프린세스컷 카이트 세팅 상담하기',
+    description: '손끝 방향을 표시한 정면 사진과 보유석 치수를 보내 주세요. 두 방향의 완성 폭과 꼭짓점을 보호할 구조를 확인합니다.',
+    type: 'custom',
+    kakaoLabel: '카이트 세팅 반지 카톡 상담',
+    prompts: ['보유석의 가로·세로·깊이', '손끝 방향을 표시한 정면 사진', '원하는 꼭짓점 보호 방식', '예산과 희망 수령일 · 제작은 최소 3주'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/ai-ring-design-existing-diamond-fit', label: '보유 다이아 치수 확인' }, { to: '/custom', label: '종로 주문제작 과정' }],
+  },
   '/guide/pearl-necklace-removable-enhancer-pendant': {
     title: '내 진주 목걸이에 맞는 펜던트 상담하기',
     description: '진주 알 사이와 펜던트 뒷면 사진을 보내 주세요. 기존 목걸이에 걸 수 있는 고리와 장식 방향을 확인합니다.',

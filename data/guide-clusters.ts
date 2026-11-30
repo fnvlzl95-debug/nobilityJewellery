@@ -238,6 +238,7 @@ export const guideClusters: GuideCluster[] = [
       { to: '/guide/tanzanite-necklace-blue-violet-color', label: '탄자나이트 목걸이, 파란빛과 보랏빛 고르는 법', description: '12월 탄생석 탄자나이트 목걸이에서 파란빛과 보랏빛이 함께 보이는 이유를 알아보세요' },
       { to: '/guide/inside-out-diamond-hoop-earrings', label: '다이아 링귀걸이, 인사이드 아웃 세팅 고르는 법', description: '다이아 링귀걸이의 앞쪽 바깥면과 뒤쪽 안쪽 면을 사진으로 구분해 보세요' },
       { to: '/guide/pearl-necklace-removable-enhancer-pendant', label: '진주 목걸이에 탈부착 펜던트를 달 수 있을까?', description: '진주 목걸이에 탈부착 펜던트를 달고 싶다면 알 사이 간격, 여닫는 고리의 폭, 잠금 위치를 확인하세요' },
+      { to: '/guide/princess-cut-diamond-kite-setting', label: '프린세스컷 반지, 카이트 세팅으로 맞추려면?', description: '프린세스컷 다이아를 45도 돌린 카이트 세팅의 정면 폭과 꼭짓점 보호 방식을 살펴보세요' },
     ],
   },
 ]

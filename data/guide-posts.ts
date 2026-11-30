@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'princess-cut-diamond-kite-setting',
+      path: '/guide/princess-cut-diamond-kite-setting',
+      title: '프린세스컷 반지, 카이트 세팅으로 맞추려면?',
+      description: '프린세스컷 다이아를 45도 돌린 카이트 세팅의 정면 폭과 꼭짓점 보호 방식을 살펴보세요. 같은 돌로 두 방향을 비교하고 종로에서 반지를 주문할 때 필요한 사진과 치수를 정리했습니다.',
+      keyword: '카이트 세팅',
+      image: '/Image/guide/princess-cut-diamond-kite-setting-hero.webp',
+      publishedAt: '2026-12-01',
+      category: '주문',
+    },
+  {
       slug: 'pearl-necklace-removable-enhancer-pendant',
       path: '/guide/pearl-necklace-removable-enhancer-pendant',
       title: '진주 목걸이에 탈부착 펜던트를 달 수 있을까?',
