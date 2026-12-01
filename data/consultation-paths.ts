@@ -61,6 +61,15 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/turquoise-bracelet-matrix-treatment': {
+    title: '원하는 무늬로 터키석 팔찌 상담하기',
+    description: '선호하는 무늬와 중심석 크기를 알려 주세요. 실제 후보석의 색과 확인된 처리 내역, 제작 가능한 팔찌 구성을 상담합니다.',
+    type: 'custom',
+    kakaoLabel: '터키석 팔찌 카톡 상담',
+    prompts: ['선호하는 바탕색과 무늬 사진', '원하는 중심석 크기와 방향', '손목 둘레와 팔찌 길이', '예산과 희망 수령일 · 제작은 최소 3주'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/bracelet-size-measuring-guide', label: '팔찌 치수 확인' }, { to: '/custom', label: '종로 주문제작 과정' }],
+  },
   '/guide/princess-cut-diamond-kite-setting': {
     title: '프린세스컷 카이트 세팅 상담하기',
     description: '손끝 방향을 표시한 정면 사진과 보유석 치수를 보내 주세요. 두 방향의 완성 폭과 꼭짓점을 보호할 구조를 확인합니다.',

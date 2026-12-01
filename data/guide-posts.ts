@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'turquoise-bracelet-matrix-treatment',
+      path: '/guide/turquoise-bracelet-matrix-treatment',
+      title: '터키석 팔찌, 검은 무늬와 안정화 처리 보는 법',
+      description: '터키석 팔찌에 보이는 검은 선은 무엇일까요? 매트릭스 무늬와 안정화·염색 표기를 읽고, 12월 탄생석 팔찌를 주문할 때 실제로 세팅할 돌을 확인하는 방법입니다.',
+      keyword: '터키석 팔찌',
+      image: '/Image/guide/turquoise-bracelet-matrix-treatment-hero.webp',
+      publishedAt: '2026-12-02',
+      category: '소재·보석',
+    },
+  {
       slug: 'princess-cut-diamond-kite-setting',
       path: '/guide/princess-cut-diamond-kite-setting',
       title: '프린세스컷 반지, 카이트 세팅으로 맞추려면?',
