@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'lost-couple-ring-single-remake-time',
+      path: '/guide/lost-couple-ring-single-remake-time',
+      title: '커플링 한쪽 분실, 다시 맞추는 데 걸리는 기간',
+      description: '커플링 한쪽을 잃어버렸다면 기존 모델의 낱개 주문 가능 여부부터 확인하세요. 종로 귀족에서 한 짝을 새로 맞출 때 필요한 사진과 호수, 최소 3주 제작 기준으로 수령일을 잡는 방법을 안내합니다.',
+      keyword: '커플링 한쪽 분실',
+      image: '/Image/guide/lost-couple-ring-single-remake-time-hero.webp',
+      publishedAt: '2026-12-03',
+      category: '기간',
+    },
+  {
       slug: 'turquoise-bracelet-matrix-treatment',
       path: '/guide/turquoise-bracelet-matrix-treatment',
       title: '터키석 팔찌, 검은 무늬와 안정화 처리 보는 법',

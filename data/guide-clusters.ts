@@ -240,6 +240,7 @@ export const guideClusters: GuideCluster[] = [
       { to: '/guide/pearl-necklace-removable-enhancer-pendant', label: '진주 목걸이에 탈부착 펜던트를 달 수 있을까?', description: '진주 목걸이에 탈부착 펜던트를 달고 싶다면 알 사이 간격, 여닫는 고리의 폭, 잠금 위치를 확인하세요' },
       { to: '/guide/princess-cut-diamond-kite-setting', label: '프린세스컷 반지, 카이트 세팅으로 맞추려면?', description: '프린세스컷 다이아를 45도 돌린 카이트 세팅의 정면 폭과 꼭짓점 보호 방식을 살펴보세요' },
       { to: '/guide/turquoise-bracelet-matrix-treatment', label: '터키석 팔찌, 검은 무늬와 안정화 처리 보는 법', description: '터키석 팔찌에 보이는 검은 선은 무엇일까요' },
+      { to: '/guide/lost-couple-ring-single-remake-time', label: '커플링 한쪽 분실, 다시 맞추는 데 걸리는 기간', description: '커플링 한쪽을 잃어버렸다면 기존 모델의 낱개 주문 가능 여부부터 확인하세요' },
     ],
   },
 ]

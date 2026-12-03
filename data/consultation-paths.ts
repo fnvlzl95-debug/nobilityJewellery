@@ -61,6 +61,15 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/lost-couple-ring-single-remake-time': {
+    title: '분실한 커플링 한 짝의 수령일 상담하기',
+    description: '남은 반지와 잃어버린 쪽의 특징, 필요한 날짜를 알려 주세요. 한 짝으로 제작할 수 있는 범위와 일정을 확인합니다.',
+    type: 'custom',
+    kakaoLabel: '커플링 한 짝 제작 카톡 상담',
+    prompts: ['남은 반지의 정면과 옆면 사진', '잃어버린 쪽의 폭과 착용자 호수', '다시 넣고 싶은 각인과 소재', '예산과 희망 수령일 · 제작은 최소 3주'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/ring-size-measuring-method', label: '착용자 호수 확인' }, { to: '/couple-ring', label: '종로 커플링 맞춤제작' }],
+  },
   '/guide/turquoise-bracelet-matrix-treatment': {
     title: '원하는 무늬로 터키석 팔찌 상담하기',
     description: '선호하는 무늬와 중심석 크기를 알려 주세요. 실제 후보석의 색과 확인된 처리 내역, 제작 가능한 팔찌 구성을 상담합니다.',
