@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'diamond-grading-time-before-ring-setting',
+      path: '/guide/diamond-grading-time-before-ring-setting',
+      title: '다이아몬드 감정 기간과 반지 수령일 잡는 법',
+      description: '다이아몬드 감정 기간과 반지 주문제작 기간을 어떻게 맞출까요? GIA 감정서가 있는 나석, 새 감정이 필요한 나석, 이미 반지에 물린 보석으로 나눠 종로 상담 전에 확인할 날짜를 정리했습니다.',
+      keyword: '다이아몬드 감정 기간',
+      image: '/Image/guide/diamond-grading-time-before-ring-setting-hero.webp',
+      publishedAt: '2026-12-05',
+      category: '기간',
+    },
+  {
       slug: 'inside-birthstone-wedding-band-cost',
       path: '/guide/inside-birthstone-wedding-band-cost',
       title: '반지 안쪽 탄생석, 추가 비용은 어떻게 비교할까?',

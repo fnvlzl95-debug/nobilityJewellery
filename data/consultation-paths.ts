@@ -61,6 +61,15 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/diamond-grading-time-before-ring-setting': {
+    title: '보석이 돌아오는 날에 맞춰 반지 제작 일정 상담',
+    description: '다이아몬드가 현재 어디에 있는지와 처음 착용할 날짜를 알려주세요. 실물을 받기 전에 준비할 부분과 세팅 후 수령 일정을 함께 확인합니다.',
+    type: 'custom',
+    kakaoLabel: '다이아 반지 제작 일정 카톡 상담',
+    prompts: ['나석 또는 기존 반지 사진', '감정서 보유 여부와 보석 반환 예정일', '원하는 반지 디자인과 호수', '처음 착용할 날과 희망 수령일 · 새 제작은 최소 3주'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/gemstone-grading-vs-identification-report', label: '가지고 있는 보고서 읽기' }, { to: '/custom', label: '귀족 주문제작 절차' }],
+  },
   '/guide/inside-birthstone-wedding-band-cost': {
     title: '내 반지에 탄생석을 넣을 때의 견적 문의',
     description: '한 짝에만 넣을지, 두 짝에 각각 넣을지 알려주세요. 원하는 보석과 밴드 디자인을 보고 가능한 구성과 비용을 안내합니다.',
