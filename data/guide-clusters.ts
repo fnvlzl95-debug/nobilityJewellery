@@ -241,6 +241,7 @@ export const guideClusters: GuideCluster[] = [
       { to: '/guide/princess-cut-diamond-kite-setting', label: '프린세스컷 반지, 카이트 세팅으로 맞추려면?', description: '프린세스컷 다이아를 45도 돌린 카이트 세팅의 정면 폭과 꼭짓점 보호 방식을 살펴보세요' },
       { to: '/guide/turquoise-bracelet-matrix-treatment', label: '터키석 팔찌, 검은 무늬와 안정화 처리 보는 법', description: '터키석 팔찌에 보이는 검은 선은 무엇일까요' },
       { to: '/guide/lost-couple-ring-single-remake-time', label: '커플링 한쪽 분실, 다시 맞추는 데 걸리는 기간', description: '커플링 한쪽을 잃어버렸다면 기존 모델의 낱개 주문 가능 여부부터 확인하세요' },
+      { to: '/guide/inside-birthstone-wedding-band-cost', label: '반지 안쪽 탄생석, 추가 비용은 어떻게 비교할까?', description: '웨딩밴드 안쪽에 탄생석을 넣을 때 한 짝과 한 쌍의 추가 비용을 비교하는 법을 알아보세요' },
     ],
   },
 ]

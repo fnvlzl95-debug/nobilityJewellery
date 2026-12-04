@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'inside-birthstone-wedding-band-cost',
+      path: '/guide/inside-birthstone-wedding-band-cost',
+      title: '반지 안쪽 탄생석, 추가 비용은 어떻게 비교할까?',
+      description: '웨딩밴드 안쪽에 탄생석을 넣을 때 한 짝과 한 쌍의 추가 비용을 비교하는 법을 알아보세요. 보석값과 세팅 공임, 각인 공간, 기존 반지의 가공 가능 여부까지 종로 주문제작 상담 전에 확인할 수 있습니다.',
+      keyword: '반지 안쪽 탄생석',
+      image: '/Image/guide/inside-birthstone-wedding-band-cost-hero.webp',
+      publishedAt: '2026-12-04',
+      category: '비용',
+    },
+  {
       slug: 'lost-couple-ring-single-remake-time',
       path: '/guide/lost-couple-ring-single-remake-time',
       title: '커플링 한쪽 분실, 다시 맞추는 데 걸리는 기간',

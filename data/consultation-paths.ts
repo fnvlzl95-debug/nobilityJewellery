@@ -61,6 +61,15 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/inside-birthstone-wedding-band-cost': {
+    title: '내 반지에 탄생석을 넣을 때의 견적 문의',
+    description: '한 짝에만 넣을지, 두 짝에 각각 넣을지 알려주세요. 원하는 보석과 밴드 디자인을 보고 가능한 구성과 비용을 안내합니다.',
+    type: 'custom',
+    kakaoLabel: '안쪽 탄생석 카톡 상담',
+    prompts: ['탄생석을 넣을 반지와 각 호수', '원하는 보석의 종류와 수량', '참고 디자인 또는 기존 반지 안쪽·옆면 사진', '예산과 희망 수령일 · 새 제작은 최소 3주'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/family-birthstone-ring-custom-order', label: '가족 탄생석 고르기' }, { to: '/custom', label: '종로 주문제작 과정' }],
+  },
   '/guide/lost-couple-ring-single-remake-time': {
     title: '분실한 커플링 한 짝의 수령일 상담하기',
     description: '남은 반지와 잃어버린 쪽의 특징, 필요한 날짜를 알려 주세요. 한 짝으로 제작할 수 있는 범위와 일정을 확인합니다.',
