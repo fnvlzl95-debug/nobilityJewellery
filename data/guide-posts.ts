@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'opal-doublet-triplet-price-comparison',
+      path: '/guide/opal-doublet-triplet-price-comparison',
+      title: '오팔 가격, 더블릿·트리플릿은 어떻게 비교할까?',
+      description: '오팔 펜던트 견적을 볼 때 통오팔·더블릿·트리플릿의 층 구성부터 확인하세요. 같은 크기와 캐럿에서도 색이 보이는 면적, 받침 재료, 체인 포함 여부가 가격 비교에 어떤 영향을 주는지 설명합니다.',
+      keyword: '오팔 가격',
+      image: '/Image/guide/opal-doublet-triplet-price-comparison-hero.webp',
+      publishedAt: '2026-12-06',
+      category: '가격',
+    },
+  {
       slug: 'diamond-grading-time-before-ring-setting',
       path: '/guide/diamond-grading-time-before-ring-setting',
       title: '다이아몬드 감정 기간과 반지 수령일 잡는 법',

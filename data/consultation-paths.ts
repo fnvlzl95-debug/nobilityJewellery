@@ -61,6 +61,15 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/opal-doublet-triplet-price-comparison': {
+    title: '오팔 펜던트 견적 문의',
+    description: '원하는 색과 크기, 체인을 포함할지 알려주세요. 가지고 있는 오팔이 있다면 구입 당시 설명과 옆면 사진도 도움이 됩니다.',
+    type: 'custom',
+    kakaoLabel: '오팔 펜던트 카톡 상담',
+    prompts: ['오팔 정면과 옆면 사진 또는 참고 디자인', '접합 여부와 원하는 정면 크기', '펜던트 단품 또는 체인 포함 예산', '희망 수령일 · 새 제작은 최소 3주'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/opal-types-guide', label: '오팔 종류 확인' }, { to: '/custom', label: '귀족 주문제작 안내' }],
+  },
   '/guide/diamond-grading-time-before-ring-setting': {
     title: '보석이 돌아오는 날에 맞춰 반지 제작 일정 상담',
     description: '다이아몬드가 현재 어디에 있는지와 처음 착용할 날짜를 알려주세요. 실물을 받기 전에 준비할 부분과 세팅 후 수령 일정을 함께 확인합니다.',
