@@ -61,6 +61,15 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/gold-bracelet-safety-chain-cost': {
+    title: '금팔찌 안전체인 견적 문의',
+    description: '팔찌 잠금을 열었을 때와 닫았을 때의 사진을 보내주세요. 원하는 착용 방식에 맞춰 보조 체인의 연결 위치와 부품을 확인합니다.',
+    type: 'custom',
+    kakaoLabel: '팔찌 안전체인 카톡 상담',
+    prompts: ['팔찌 전체와 주 잠금 양끝 사진', '양쪽 고정 또는 한쪽 탈착 희망 여부', '알고 있는 소재와 현재 팔찌 길이', '새 주문제작 또는 기존 팔찌에 추가'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/custom-gold-bracelet-order', label: '금팔찌 주문 사양' }, { to: '/custom', label: '귀족 주문제작 안내' }],
+  },
   '/guide/opal-doublet-triplet-price-comparison': {
     title: '오팔 펜던트 견적 문의',
     description: '원하는 색과 크기, 체인을 포함할지 알려주세요. 가지고 있는 오팔이 있다면 구입 당시 설명과 옆면 사진도 도움이 됩니다.',

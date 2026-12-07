@@ -244,6 +244,7 @@ export const guideClusters: GuideCluster[] = [
       { to: '/guide/inside-birthstone-wedding-band-cost', label: '반지 안쪽 탄생석, 추가 비용은 어떻게 비교할까?', description: '웨딩밴드 안쪽에 탄생석을 넣을 때 한 짝과 한 쌍의 추가 비용을 비교하는 법을 알아보세요' },
       { to: '/guide/diamond-grading-time-before-ring-setting', label: '다이아몬드 감정 기간과 반지 수령일 잡는 법', description: '다이아몬드 감정 기간과 반지 주문제작 기간을 어떻게 맞출까요' },
       { to: '/guide/opal-doublet-triplet-price-comparison', label: '오팔 가격, 더블릿·트리플릿은 어떻게 비교할까?', description: '오팔 펜던트 견적을 볼 때 통오팔·더블릿·트리플릿의 층 구성부터 확인하세요' },
+      { to: '/guide/gold-bracelet-safety-chain-cost', label: '금팔찌 안전체인 추가 비용, 무엇이 달라질까?', description: '금팔찌에 안전체인을 달 때는 체인값과 연결 고리, 보조 잠금장식, 부착 공임을 함께 비교하세요' },
     ],
   },
 ]

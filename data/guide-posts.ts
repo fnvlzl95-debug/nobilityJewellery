@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'gold-bracelet-safety-chain-cost',
+      path: '/guide/gold-bracelet-safety-chain-cost',
+      title: '금팔찌 안전체인 추가 비용, 무엇이 달라질까?',
+      description: '금팔찌에 안전체인을 달 때는 체인값과 연결 고리, 보조 잠금장식, 부착 공임을 함께 비교하세요. 양쪽 고정형과 한쪽 탈착형의 차이, 종로에서 견적을 물을 때 필요한 사진을 정리했습니다.',
+      keyword: '금팔찌 안전체인 추가 비용',
+      image: '/Image/guide/gold-bracelet-safety-chain-cost-hero.webp',
+      publishedAt: '2026-12-07',
+      category: '비용',
+    },
+  {
       slug: 'opal-doublet-triplet-price-comparison',
       path: '/guide/opal-doublet-triplet-price-comparison',
       title: '오팔 가격, 더블릿·트리플릿은 어떻게 비교할까?',
