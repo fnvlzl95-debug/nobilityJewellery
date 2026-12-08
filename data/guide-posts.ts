@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'fingerprint-ring-custom-order-timeline',
+      path: '/guide/fingerprint-ring-custom-order-timeline',
+      title: '지문 각인 반지 제작 기간, 언제 주문할까?',
+      description: '지문 각인 반지를 기념일에 맞추려면 원본 준비, 반지 폭에 맞춘 시안 확인, 실제 수령일을 따로 살펴보세요. 종로 귀족의 새 주문제작 최소 3주 기준과 커플링 두 짝의 상담 예시를 담았습니다.',
+      keyword: '지문 각인 반지 제작 기간',
+      image: '/Image/guide/fingerprint-ring-custom-order-timeline-hero.webp',
+      publishedAt: '2026-12-09',
+      category: '기간',
+    },
+  {
       slug: 'gold-bracelet-safety-chain-cost',
       path: '/guide/gold-bracelet-safety-chain-cost',
       title: '금팔찌 안전체인 추가 비용, 무엇이 달라질까?',

@@ -61,6 +61,15 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/fingerprint-ring-custom-order-timeline': {
+    title: '기념일에 맞춘 지문 각인 반지 일정 문의',
+    description: '원본 준비 여부와 반지 안쪽·겉면 중 원하는 위치를 알려주세요. 처음 착용할 날에 맞춰 제작 가능 범위와 시안 확인 일정을 살펴봅니다.',
+    type: 'custom',
+    kakaoLabel: '지문 각인 반지 일정 카톡 상담',
+    prompts: ['원본 준비 여부와 시안 확인 가능일', '반지별 호수와 원하는 각인 위치', '참고 디자인과 희망 폭', '희망 수령일 · 새 주문제작은 최소 3주'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/couple-ring-engraving-guide', label: '커플링 각인 위치 고르기' }, { to: '/custom', label: '귀족 주문제작 안내' }],
+  },
   '/guide/gold-bracelet-safety-chain-cost': {
     title: '금팔찌 안전체인 견적 문의',
     description: '팔찌 잠금을 열었을 때와 닫았을 때의 사진을 보내주세요. 원하는 착용 방식에 맞춰 보조 체인의 연결 위치와 부품을 확인합니다.',
