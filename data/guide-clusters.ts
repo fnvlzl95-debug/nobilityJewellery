@@ -42,6 +42,7 @@ export const guideClusters: GuideCluster[] = [
       { to: '/guide/ring-personal-engraving-removal', label: '반지 각인 지우기, 깊이·두께부터 확인합니다', description: '반지 안쪽 개인 문구를 연마로 지우는 원리와 각인 깊이·밴드 두께·안쪽 장식을 먼저 보는 이유, 새 문구 위치를 정하는 기준과 상담 때 보낼 사진을 정리했습니다' },
       { to: '/guide/thin-gold-ring-shank-repair', label: '금반지 얇아짐, 밴드 보강 수리 상담 기준', description: '금반지 손바닥 쪽이 얇아지거나 반복해서 휘면 밴드의 남은 두께와 손상 범위를 확인하세요' },
       { to: '/guide/pierced-earrings-to-clip-on-remodel', label: '귀걸이 귀찌로 바꾸기, 리폼 전 확인할 것', description: '귀걸이를 귀찌로 바꾸고 싶다면 침과 장식의 연결 구조부터 확인하세요' },
+      { to: '/guide/oxidized-silver-ring-cleaning', label: '유화 은반지 세척, 검은 홈도 닦아야 할까?', description: '유화 은반지의 검은 홈을 닦기 전 구입 당시 사진과 마감 표시를 확인하세요' },
     ],
   },
   {

@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'oxidized-silver-ring-cleaning',
+      path: '/guide/oxidized-silver-ring-cleaning',
+      title: '유화 은반지 세척, 검은 홈도 닦아야 할까?',
+      description: '유화 은반지의 검은 홈을 닦기 전 구입 당시 사진과 마감 표시를 확인하세요. 밝은 면의 지문을 닦는 방법, 은 세척액을 피하는 이유, 이미 무늬가 옅어졌을 때의 대처를 정리했습니다.',
+      keyword: '유화 은반지 세척',
+      image: '/Image/guide/oxidized-silver-ring-cleaning-hero.webp',
+      publishedAt: '2026-12-10',
+      category: '관리',
+    },
+  {
       slug: 'fingerprint-ring-custom-order-timeline',
       path: '/guide/fingerprint-ring-custom-order-timeline',
       title: '지문 각인 반지 제작 기간, 언제 주문할까?',

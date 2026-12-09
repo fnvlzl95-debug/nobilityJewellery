@@ -61,6 +61,15 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/oxidized-silver-ring-cleaning': {
+    title: '은반지에 남기고 싶은 유화 무늬가 있나요?',
+    description: '밝아진 홈과 원래 색이 남은 부분을 함께 보여주세요. 기존 마감을 살펴 가능한 관리 방법이나 작업 범위를 안내합니다.',
+    type: 'repair',
+    kakaoLabel: '유화 은반지 마감 카톡 상담',
+    prompts: ['구입 당시와 현재 반지 사진', '남기고 싶은 검은 무늬의 위치', '사용한 세척제나 광택천', '소재·도금·보석 정보'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/silver-ring-rhodium-plating-guide', label: '은반지 도금 구분하기' }, { to: '/repair', label: '귀족 수리 상담 안내' }],
+  },
   '/guide/fingerprint-ring-custom-order-timeline': {
     title: '기념일에 맞춘 지문 각인 반지 일정 문의',
     description: '원본 준비 여부와 반지 안쪽·겉면 중 원하는 위치를 알려주세요. 처음 착용할 날에 맞춰 제작 가능 범위와 시안 확인 일정을 살펴봅니다.',
