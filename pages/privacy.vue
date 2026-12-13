@@ -43,7 +43,7 @@ useHead({
     <div class="main">
       <div class="container">
         <div class="back-link">
-          <NuxtLink to="/">&larr; 메인으로</NuxtLink>
+          <NuxtLink to="/" prefetch-on="interaction">&larr; 메인으로</NuxtLink>
         </div>
 
         <h1 class="page-title">개인정보처리방침</h1>

@@ -7,7 +7,7 @@ const pageTitle = '금 585는 14K, 750은 18K: 각인 뜻과 선택 기준 | 귀
 const pageDescription = '금 585는 금 함량 58.5%인 14K, 750은 75.0%인 18K를 뜻하는 천분율 각인입니다. 두 표기의 금 함량 차이와 착용 목적에 따른 선택 기준을 정리했습니다.'
 const ogImage = `${siteConfig.url}/Image/guide/gold-585-vs-750-selection-hero.webp`
 const publishedAt = '2026-08-19'
-const updatedAt = ''
+const updatedAt = '2026-12-12'
 const faqItems = [
   {
     "question": "585는 몇 K로 읽나요?",
@@ -111,22 +111,17 @@ const gmArticleKeyword = '585 750 14K 18K 선택'
 const gmInquiryType = 'custom' as const
 const gmInquiryTopic = '585와 750 각인을 확인한 뒤 주문제작 주얼리의 금 함량과 착용 목적에 맞는 소재 선택 상담'
 const gmHeroAlt = '585와 750 각인이 보이는 14K와 18K 금 주얼리 비교 이미지'
-const gmSourceNote = '금 함량과 14K·18K 대응 관계는 Bureau of Indian Standards의 공식 자료를 바탕으로 정리했습니다. 제품별 가격, 중량, 제작 가능 여부와 세부 합금 정보는 해당 제품 상담 내용을 확인해야 합니다.'
+const gmSourceNote = '영국 홀마킹 위원회의 금 순도 대응표와 미국 연방거래위원회의 소비자 자료를 참고했습니다. 각인만으로 실물 순도나 국내 인증 여부를 확정할 수 없습니다. 제품별 가격, 중량, 제작 가능 여부와 세부 합금 정보는 해당 제품 상담 내용을 확인해야 합니다.'
 const gmSources = [
   {
-    "label": "Bureau of Indian Standards Hallmarking FAQ",
-    "url": "https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq/?lang=en",
-    "note": "14K(585)와 18K(750)의 공식 대응 관계 및 각인 제도 설명을 제공합니다."
+    "label": "British Hallmarking Council · 금 순도 표기 PDF",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7f05baed915d74e6227f54/bhc-guidance-on-fineness-april-2014.pdf",
+    "note": "2쪽의 금 순도 대응표에서 585와 14ct, 750과 18ct의 관계를 확인할 수 있습니다."
   },
   {
-    "label": "Bureau of Indian Standards Summary of Indian Standards",
-    "url": "https://www.services.bis.gov.in/tmp/tbl5_2024-11-10_1124.pdf",
-    "note": "금 제품의 순도 등급을 천분율로 표시하고, 금이 부드러워 합금으로 사용된다는 표준 설명을 제공합니다."
-  },
-  {
-    "label": "Bureau of Indian Standards Hallmarking implementation document",
-    "url": "https://www.bis.gov.in/qazwsx/hmd/Implementation_IS_1417_14122016.pdf",
-    "note": "18K750 및 14K585처럼 캐럿과 천분율을 함께 표시하는 방식을 설명합니다."
+    "label": "미국 연방거래위원회 · 금과 은 제품의 표시",
+    "url": "https://consumer.ftc.gov/articles/buying-platinum-gold-and-silver-jewelry",
+    "note": "금 함량과 캐럿 표시를 이해하기 위한 소비자 자료입니다. 국내 법적 인증이나 개별 제품의 순도를 보증하지 않습니다."
   }
 ]
 // guide-manager:data:end
@@ -166,8 +161,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {

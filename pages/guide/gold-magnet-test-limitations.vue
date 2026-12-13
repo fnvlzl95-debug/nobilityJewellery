@@ -171,8 +171,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -193,6 +193,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="소재와 관리에 관한 기준은 아래 자료에서 확인할 수 있습니다. 귀족의 작업 범위와 견적, 소요 기간은 제품 상태와 상담 시점에 따라 달라집니다."
+    :sources="[
+      { label: 'GIA · 주얼리 금 함량 확인 방법 PDF', url: 'https://www.gia.edu/dam/migrated-assets/docs/doc1/Methods-for-Determining-Gold-Content-of-Jewelry-Metals.pdf', note: '금 함량을 확인하는 여러 검사 방법과 그 한계를 설명합니다. 자석 반응만으로 순도를 확정할 수 없습니다.' },
+    ]"
     category="소재·보석"
     keyword="금 자석에 붙으면"
     inquiry-type="other"

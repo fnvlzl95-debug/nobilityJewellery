@@ -151,14 +151,14 @@ const gmSources = [
     "note": "가는 체인의 손상 고리를 제거하고 연결한 뒤 납땜하는 수리 절차와 작업상 주의점을 설명하는 공식 기술 자료입니다."
   },
   {
-    "label": "Jewelers of America, Jewelry Repair",
-    "url": "https://www.jewelers.org/buying-jewelry/jewelry-repair-and-care/jewelry-repair",
-    "note": "체인 수리의 일반적 결과, 수리 후 강도와 체인 종류별 난이도, 수리 전 확인 사항을 설명하는 공식 소비자 안내입니다."
+    "label": "Jewelers of America · Repairs",
+    "url": "https://www.jewelers.org/find-a-jeweler/repair-care/repair/",
+    "note": "일반적인 수리 작업과 사전 점검의 예시입니다. 개별 제품의 작업 범위와 일정은 실물 확인이 필요합니다."
   },
   {
-    "label": "Jewelers of America, Bench Professional Certification Program Sample Tests",
-    "url": "https://www.jewelers.org/images/careers/JA-BenchCertification-SampleTest-2023.pdf",
-    "note": "전문 보석 수리 실기 항목으로 체인과 잠금장식 재조립 및 재납땜, 박스 잠금장식 부품 수리를 제시합니다."
+    "label": "Jewelers of America · Bench Certification 실기 예시 PDF",
+    "url": "https://www.jewelers.org/wp-content/legacy/joomla/careers/JA-BenchCertification-SampleTest-2023.pdf",
+    "note": "체인과 잠금장식 수리의 예를 볼 수 있습니다. 시험 시간과 매장 작업 기간은 다릅니다."
   },
   {
     "label": "Gemological Institute of America, Graduate Jeweler Program",
@@ -203,8 +203,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {

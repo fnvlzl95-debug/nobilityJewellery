@@ -2,8 +2,11 @@
 import { siteConfig } from '~/config/site'
 import { buildBreadcrumbJsonLd } from '~/utils/seo'
 import { guideCategories, guidePosts } from '~/data/guide-posts'
+import { guideCardSrcset } from '~/utils/guide-card'
+import { guideShortcut, searchGuidePosts } from '~/utils/guide-search'
 
 const pagePath = '/guide'
+const firstPaint = useInitialLayout()
 const basePageTitle = '귀금속 가이드 | 가격·수리·제작기간·소재 비교 | 귀족'
 const pageDescription = '귀금속 가격과 비용, 제작 기간부터 수리·관리·선택·소재·보석·주문 기준까지 주제별로 정리했습니다.'
 const ogImage = `${siteConfig.url}/Image/ring/NN0701.webp`
@@ -26,7 +29,7 @@ const categoryContexts: Record<CategoryFilter, string> = {
 
 const route = useRoute()
 const router = useRouter()
-const { trackKakaoClick } = useGtag()
+const { trackKakaoClick, trackEvent } = useGtag()
 const listTop = ref<HTMLElement | null>(null)
 const categoryList = ref<HTMLElement | null>(null)
 
@@ -70,11 +73,28 @@ const contextualDescription = computed(() => activeCategory.value === '전체' ?
 const searchTerm = computed(() => String(Array.isArray(route.query.q) ? route.query.q[0] || '' : route.query.q || '').trim().slice(0, 100))
 const searchInput = ref(searchTerm.value)
 watch(searchTerm, value => { searchInput.value = value })
-const searchGuides = () => router.push({ path: pagePath, query: { ...guideQuery(1), q: searchInput.value.trim() || undefined } })
+const searchGuides = () => {
+  const q = searchInput.value.trim().slice(0, 100)
+  if (q) {
+    const count = searchGuidePosts(categoryPosts.value, q).length
+    // Never send free text. The analytics policy also disables pixels on ?q=.
+    trackEvent('guide_search_submit', {
+      result_group: count === 0 ? 'zero' : count <= 3 ? 'one_to_three' : 'many',
+      scope: activeCategory.value === '전체' ? 'all' : 'category',
+    })
+  }
+  return router.push({ path: pagePath, query: { ...guideQuery(1), q: q || undefined } })
+}
 const categoryPosts = computed(() => activeCategory.value === '전체'
   ? guidePosts
   : guidePosts.filter((post) => post.category === activeCategory.value))
-const filteredPosts = computed(() => categoryPosts.value.filter(post => !searchTerm.value || `${post.title} ${post.description} ${post.keyword}`.toLocaleLowerCase().includes(searchTerm.value.toLocaleLowerCase())))
+const searchResults = computed(() => searchGuidePosts(guidePosts, searchTerm.value))
+const filteredPosts = computed(() => activeCategory.value === '전체'
+  ? searchResults.value
+  : searchResults.value.filter(post => post.category === activeCategory.value))
+const shortcut = computed(() => guideShortcut(searchTerm.value))
+const allResultCount = computed(() => searchResults.value.length)
+const searchSuggestions = ['반지 사이즈', '도금 변색', '금 무게']
 const totalPages = computed(() => Math.max(1, Math.ceil(filteredPosts.value.length / postsPerPage)))
 const requestedPage = computed(() => {
   if (!rawPage.value || !/^\d+$/.test(rawPage.value)) {
@@ -86,6 +106,23 @@ const requestedPage = computed(() => {
 const currentPage = computed(() => Math.min(Math.max(requestedPage.value, 1), totalPages.value))
 const pageStartIndex = computed(() => (currentPage.value - 1) * postsPerPage)
 const paginatedPosts = computed(() => filteredPosts.value.slice(pageStartIndex.value, pageStartIndex.value + postsPerPage))
+const guidePreviewSizes = '(max-width: 640px) calc(100vw - 36px), (max-width: 900px) calc(100vw - 80px), (max-width: 1240px) calc(50vw - 49px), 569px'
+
+// Either image in the desktop first row can be the largest visible element.
+// Only hint the initial SSR results. Filtering in the app should keep native lazy loading.
+if (import.meta.server) {
+  useHead(() => ({
+    link: paginatedPosts.value.slice(0, 2).map((post, index) => ({
+      key: 'guide-preview-' + index,
+      rel: 'preload',
+      as: 'image',
+      media: '(min-width: 901px)',
+      fetchpriority: 'high' as const,
+      imagesrcset: guideCardSrcset(post.image),
+      imagesizes: guidePreviewSizes,
+    })),
+  }))
+}
 const visibleStart = computed(() => filteredPosts.value.length === 0 ? 0 : pageStartIndex.value + 1)
 const visibleEnd = computed(() => Math.min(pageStartIndex.value + postsPerPage, filteredPosts.value.length))
 
@@ -112,8 +149,8 @@ const guideUrl = (page: number, category: CategoryFilter = activeCategory.value)
 }
 
 const categoryCount = (category: CategoryFilter) => category === '전체'
-  ? guidePosts.length
-  : guidePosts.filter((post) => post.category === category).length
+  ? allResultCount.value
+  : searchResults.value.filter((post) => post.category === category).length
 
 const canonicalUrl = computed(() => guideUrl(currentPage.value))
 const contextualPageTitle = computed(() => {
@@ -230,7 +267,7 @@ useHead(() => ({
 </script>
 
 <template>
-  <div class="guide-list-page">
+  <div class="guide-list-page" :class="{ 'list-first-paint': firstPaint }">
 
     <section class="guide-list-wrap">
       <header class="guide-header">
@@ -245,14 +282,23 @@ useHead(() => ({
             class="guide-header-btn guide-header-btn-primary"
             @click="handleKakaoClick"
           >카톡 문의</a>
-          <NuxtLink to="/buy-gold" class="guide-header-btn">금·은 매입 안내</NuxtLink>
-          <NuxtLink to="/repair" class="guide-header-btn">수리·AS 안내</NuxtLink>
+          <NuxtLink to="/buy-gold" prefetch-on="interaction" class="guide-header-btn">금·은 매입 안내</NuxtLink>
+          <NuxtLink to="/repair" prefetch-on="interaction" class="guide-header-btn">수리·AS 안내</NuxtLink>
         </div>
       </header>
 
-      <form class="guide-search" role="search" @submit.prevent="searchGuides">
+      <form class="guide-search" action="/guide" method="get" role="search" @submit.prevent="searchGuides">
+        <input v-if="activeCategory !== '전체'" type="hidden" name="category" :value="activeCategory">
         <label for="guide-search-input">궁금한 내용을 검색하세요</label>
-        <div><input id="guide-search-input" v-model="searchInput" type="search" maxlength="100" placeholder="예: 반지 사이즈, 도금 변색, 금 무게"><button type="submit">검색</button></div>
+        <div><input id="guide-search-input" v-model="searchInput" name="q" type="search" maxlength="100" placeholder="예: 반지 사이즈, 도금 변색, 금 무게"><button type="submit">검색</button></div>
+        <p class="search-feedback" role="status">
+          <template v-if="searchTerm">
+            <strong>{{ activeCategory }}에서 {{ filteredPosts.length }}개</strong>
+            <NuxtLink v-if="allResultCount > filteredPosts.length" :to="categoryLink('전체')">전체 주제에서 {{ allResultCount }}개 보기</NuxtLink>
+            <NuxtLink v-if="shortcut" :to="shortcut.to">{{ shortcut.label }}</NuxtLink>
+            <NuxtLink :to="activeCategory === '전체' ? pagePath : { path: pagePath, query: { category: activeCategory } }">검색 지우기</NuxtLink>
+          </template>
+        </p>
       </form>
       <nav class="guide-categories" aria-label="가이드 종류">
         <p class="guide-categories-label">주제별 보기</p>
@@ -292,13 +338,24 @@ useHead(() => ({
 
       <div v-if="filteredPosts.length === 0" class="guide-empty" role="status">
         <h2>검색 결과가 없습니다</h2>
-        <p>검색어를 짧게 바꾸거나 다른 주제에서 찾아보세요.</p>
+        <p v-if="allResultCount"><NuxtLink :to="categoryLink('전체')">같은 검색어로 전체 주제에서 {{ allResultCount }}개 보기</NuxtLink></p>
+        <p v-else>품목이나 작업 이름을 짧게 입력해 보세요. 아래 가이드부터 살펴보셔도 좋습니다.</p>
+        <div class="search-suggestions">
+          <NuxtLink v-for="term in searchSuggestions" :key="term" :to="{ path: pagePath, query: { q: term } }">{{ term }}</NuxtLink>
+        </div>
         <NuxtLink to="/guide">전체 가이드로 돌아가기</NuxtLink>
+        <p v-if="!shortcut"><NuxtLink to="/custom">원하는 디자인을 사진으로 상담하기</NuxtLink></p>
       </div>
 
       <div v-else :key="`${activeCategory}-${currentPage}`" class="guide-grid">
         <NuxtLink v-for="post in paginatedPosts" :key="post.slug" :to="post.path" class="guide-card">
-          <img :src="post.image" :alt="post.title" loading="lazy">
+          <img
+            :src="post.image"
+            :srcset="guideCardSrcset(post.image)"
+            :sizes="guidePreviewSizes"
+            width="768" height="432"
+            :alt="post.title" loading="lazy" decoding="async"
+          >
           <div class="guide-card-body">
             <span class="guide-badge">{{ post.category }}</span>
             <h2>{{ post.title }}</h2>
@@ -313,7 +370,7 @@ useHead(() => ({
           v-if="currentPage > 1"
           :to="pageLink(currentPage - 1)"
           class="guide-pagination-control"
-          aria-label="이전 페이지"
+          :aria-label="`이전 페이지, ${currentPage - 1}페이지`"
         >
           <span aria-hidden="true">←</span>
           <span>이전</span>
@@ -331,7 +388,7 @@ useHead(() => ({
               :to="pageLink(item)"
               class="guide-pagination-page"
               :class="{ 'is-current': item === currentPage }"
-              :aria-label="`${item}페이지`"
+              :aria-label="`${item}페이지${item === currentPage ? ', 현재 페이지' : ''}`"
               :aria-current="item === currentPage ? 'page' : undefined"
             >
               {{ item }}
@@ -339,13 +396,13 @@ useHead(() => ({
           </template>
         </div>
 
-        <span class="guide-pagination-status" aria-live="polite">{{ currentPage }} / {{ totalPages }}</span>
+        <span class="guide-pagination-status" aria-live="polite"><span class="sr-only">현재 </span>{{ currentPage }}<span class="sr-only">페이지, 전체 </span> / {{ totalPages }}<span class="sr-only">페이지</span></span>
 
         <NuxtLink
           v-if="currentPage < totalPages"
           :to="pageLink(currentPage + 1)"
           class="guide-pagination-control"
-          aria-label="다음 페이지"
+          :aria-label="`다음 페이지, ${currentPage + 1}페이지`"
         >
           <span>다음</span>
           <span aria-hidden="true">→</span>
@@ -373,7 +430,20 @@ useHead(() => ({
 </template>
 
 <style scoped>
+@media screen and (scripting: enabled) {
+  /* The badge, two title lines, two description lines and date occupy
+     the same space on both the one-column and two-column layouts. */
+  .list-first-paint:not(:has(:target)) .guide-card:nth-child(n+3) .guide-card-body {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 186.56px;
+  }
+}
+
 .guide-search { margin:28px 0; }
+.guide-search .search-feedback, .search-suggestions { display:flex; align-items:center; flex-wrap:wrap; gap:4px 20px; margin:10px 0 0; font-size:15px; }
+.guide-search .search-feedback:empty { margin:0; }
+.search-feedback a, .search-suggestions a { display:inline-flex; align-items:center; min-height:44px; color:#d4b44a; text-decoration:underline; text-underline-offset:4px; }
+.guide-search input::placeholder { color:#c3b9ae; opacity:1; }
 .guide-search label { display:block; margin-bottom:10px; color:#f5f0e6; }
 .guide-search div { display:flex; gap:10px; }
 .guide-search input { flex:1; min-width:0; padding:12px; border:1px solid #7c7047; background:#26211e; color:#f5f0e6; }
@@ -585,6 +655,7 @@ useHead(() => ({
 
 .guide-card img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
@@ -671,7 +742,9 @@ useHead(() => ({
 }
 
 .guide-pagination-control.is-disabled {
-  opacity: 0.3;
+  color: #aaa095;
+  border-color: rgba(245, 240, 230, .12);
+  opacity: 1;
 }
 
 .guide-pagination-pages {

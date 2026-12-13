@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { inquiryLink } from '~/utils/inquiry-link'
 import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { getItemBySlug, getRelatedItems, getLandingLinkForItem, categories } from '~/data/gallery-items'
 import { siteConfig } from '~/config/site'
@@ -18,9 +19,28 @@ if (!item) {
 }
 
 const product = item
+const detailPhoto = {
+  width: 1024, height: 1024, format: 'webp', quality: 85,
+  sizes: 'xs:100vw 400:100vw sm:100vw md:100vw lg:50vw xl:660px',
+  densities: '1 2',
+} as const
+
+// The browser chooses the same file for the hint and the first photo.
+// A fixed href would also fetch the largest size on some small screens.
+if (import.meta.server && product.images[0]) {
+  const { sizes, densities, ...modifiers } = detailPhoto
+  const lead = useImage().getSizes(product.images[0], { sizes, densities, modifiers })
+  useHead({
+    link: [{
+      rel: 'preload', as: 'image', fetchpriority: 'high',
+      imagesrcset: lead.srcset, imagesizes: lead.sizes,
+    }],
+  })
+}
+
 const consultation = getGalleryConsultation(product)
 const sourcePath = `/gallery/${product.slug}`
-const contactLink = { path: '/contact', hash: '#inquiry-form', query: { type: 'custom', source: 'gallery', topic: product.title, from: sourcePath } }
+const contactLink = inquiryLink('custom', sourcePath)
 const category = categories.find((c) => c.id === product.category)
 const categoryLabel = category?.label ?? '컬렉션'
 const relatedItems = getRelatedItems(product, 3)
@@ -128,26 +148,31 @@ const handleRelated = (target: { id: number; title: string; category: string }) 
 
 const briefCopied = ref(false)
 const briefCopyError = ref(false)
+const briefField = ref<HTMLTextAreaElement | null>(null)
+const brief = [
+  `${product.title} 디자인 상담`,
+  pageUrl,
+  '',
+  '유지하거나 바꾸고 싶은 디자인: ',
+  '희망 소재·색상: ',
+  '착용 또는 선물 용도: ',
+  '사이즈·각인 희망 사항: ',
+  '희망 수령일과 예산: ',
+].join('\n')
 const copyConsultationBrief = async () => {
-  const brief = [
-    `${product.title} 디자인 상담`,
-    pageUrl,
-    '',
-    '유지하거나 바꾸고 싶은 디자인: ',
-    '희망 소재·색상: ',
-    '착용 또는 선물 용도: ',
-    '사이즈·각인 희망 사항: ',
-    '희망 수령일과 예산: ',
-  ].join('\n')
   try {
     await navigator.clipboard.writeText(brief)
-    briefCopied.value = true
-    briefCopyError.value = false
-    trackEvent('consultation_brief_copy', { source_path: sourcePath, item_id: String(product.id), placement: 'gallery_detail' })
   } catch {
     briefCopied.value = false
     briefCopyError.value = true
+    await nextTick()
+    briefField.value?.focus()
+    briefField.value?.select()
+    return
   }
+  briefCopied.value = true
+  briefCopyError.value = false
+  trackEvent('consultation_brief_copy', { source_path: sourcePath, item_id: String(product.id), placement: 'gallery_detail' })
 }
 
 const handleConsultationLink = (targetPath: string) => {
@@ -168,6 +193,21 @@ const prevImage = () => {
   if (hasMultiple) {
     activeIndex.value = activeIndex.value === 0 ? product.images.length - 1 : activeIndex.value - 1
   }
+}
+
+const handleThumbKey = (event: KeyboardEvent, index: number) => {
+  const last = product.images.length - 1
+  const targetIndex = {
+    ArrowLeft: index === 0 ? last : index - 1,
+    ArrowRight: index === last ? 0 : index + 1,
+    Home: 0,
+    End: last,
+  }[event.key]
+  if (targetIndex === undefined || event.altKey || event.ctrlKey || event.metaKey) return
+  event.preventDefault()
+  selectImage(targetIndex)
+  const group = (event.currentTarget as HTMLButtonElement).parentElement
+  group?.querySelectorAll<HTMLButtonElement>('.thumb')[targetIndex]?.focus()
 }
 
 const isLightboxOpen = ref(false)
@@ -202,6 +242,7 @@ onMounted(() => {
     content_id: String(product.id),
   })
 
+  if (typeof IntersectionObserver !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -224,7 +265,7 @@ onUnmounted(() => {
     <div class="detail-container">
       <nav class="breadcrumb" aria-label="현재 위치">
         <ol>
-          <li class="breadcrumb-home"><NuxtLink to="/">홈</NuxtLink></li>
+          <li class="breadcrumb-home"><NuxtLink to="/" prefetch-on="interaction">홈</NuxtLink></li>
           <li><NuxtLink to="/gallery">갤러리</NuxtLink></li>
           <li class="breadcrumb-current">
             <NuxtLink :to="`/gallery#category-${product.category}`" aria-current="location">{{ categoryLabel }}</NuxtLink>
@@ -247,12 +288,7 @@ onUnmounted(() => {
               :key="image"
               :src="image"
               :alt="altFor(index)"
-              width="1024"
-              height="1024"
-              sizes="xs:100vw 400:100vw sm:100vw md:100vw lg:50vw xl:660px"
-              densities="1 2"
-              format="webp"
-              quality="85"
+              v-bind="detailPhoto"
               :loading="activeIndex === index ? 'eager' : 'lazy'"
               :fetchpriority="activeIndex === index ? 'high' : 'auto'"
               decoding="async"
@@ -267,15 +303,15 @@ onUnmounted(() => {
 
           <p v-if="activeImageCaption" class="media-caption" aria-live="polite">{{ activeImageCaption }}</p>
 
-          <div v-if="hasMultiple" class="thumbs" role="tablist" aria-label="제품 이미지 선택">
+          <div v-if="hasMultiple" class="thumbs" role="group" aria-label="제품 이미지 선택">
             <button
               v-for="(image, index) in product.images"
               :key="image"
               type="button"
-              role="tab"
               class="thumb"
               :class="{ 'thumb-active': index === activeIndex }"
-              :aria-selected="index === activeIndex"
+              :aria-pressed="index === activeIndex"
+              @keydown="handleThumbKey($event, index)"
               :aria-label="altFor(index)"
               @click="selectImage(index)"
             >
@@ -329,7 +365,21 @@ onUnmounted(() => {
             </nav>
           </section>
 
-          <div class="cta">
+          <div id="design-inquiry" class="cta" tabindex="-1">
+            <h2>이 디자인으로 카톡 상담</h2>
+            <p class="cta-instructions">디자인은 자동 전송되지 않습니다. 이름과 주소를 복사한 뒤 카톡 대화창에 붙여넣어 주세요.</p>
+            <button type="button" class="brief-copy" @click="copyConsultationBrief">
+              {{ briefCopied ? '디자인 이름과 주소 복사됨' : '디자인 이름·주소와 상담 항목 복사' }}
+            </button>
+            <p class="brief-status" role="status">
+              <template v-if="briefCopyError">자동 복사가 차단됐습니다. 아래 내용을 선택해 직접 복사해 주세요.</template>
+              <template v-else-if="briefCopied">복사했습니다. 카톡에 붙여넣고 원하는 조건을 적어 보내주세요.</template>
+            </p>
+            <textarea
+              v-if="briefCopyError" ref="briefField" class="brief-text" readonly
+              :value="brief" aria-label="직접 복사할 디자인 이름과 주소, 상담 항목" rows="8"
+              @focus="briefField?.select()"
+            ></textarea>
             <a
               :href="siteConfig.social.kakaoOpenChat"
               target="_blank"
@@ -337,7 +387,7 @@ onUnmounted(() => {
               class="cta-primary"
               @click="handleKakao"
             >
-              <span>이 디자인으로 카톡 상담</span>
+              <span>카톡 대화창 열기</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
@@ -352,8 +402,6 @@ onUnmounted(() => {
               가격은 금시세에 따라 달라져 상담으로 안내드립니다.<br>
               이 페이지 주소와 원하는 변경 사항, 희망 수령일을 함께 보내주세요.
             </p>
-            <button type="button" class="brief-copy" @click="copyConsultationBrief">{{ briefCopied ? '상담 내용 복사됨' : '디자인 주소와 상담 항목 복사' }}</button>
-            <p v-if="briefCopied || briefCopyError" class="cta-note" role="status">{{ briefCopyError ? '복사하지 못했습니다. 페이지 주소와 위 상담 항목을 카톡에 직접 보내주세요.' : '카톡에 붙여넣고 원하는 조건을 채워 보내주세요.' }}</p>
             <NuxtLink :to="landingLink.to" class="cta-guide-link" @click="handleLanding">
               {{ landingLink.label }} 보기
             </NuxtLink>
@@ -439,7 +487,15 @@ onUnmounted(() => {
 .consultation-scope { color:var(--gray); font-size:13px; line-height:1.8; margin-top:14px; }
 .consultation-links { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:12px; }
 .consultation-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--gold); font-size:13px; line-height:1.6; text-underline-offset:4px; }
-.brief-copy { margin-top:12px; padding:10px 0; min-height:44px; border:0; background:transparent; color:var(--gold); font:inherit; font-size:13px; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.cta { scroll-margin-block: 104px; }
+.cta h2 { font-size: 20px; line-height: 1.4; font-weight: 600; }
+.cta-instructions, .brief-status { font-size: 15px; line-height: 1.65; color: #e7ded0; word-break: keep-all; }
+.cta-instructions { margin: 10px 0 16px; }
+.brief-copy { width: 100%; padding: 12px; min-height: 48px; border: 1px solid var(--gold); background: transparent; color: #dfc487; font-size: 15px; font-weight: 600; cursor: pointer; }
+.brief-copy:hover { background: rgba(201, 162, 39, .08); }
+.brief-text { display: block; width: 100%; min-height: 12em; padding: 12px; font-size: 16px; line-height: 1.6; color: var(--white); background: var(--black-light); border: 1px solid var(--gold); resize: vertical; }
+.brief-status:not(:empty) { margin: 12px 0; color: #dfc487; }
+.thumb:focus-visible, .brief-text:focus-visible, .cta-primary:focus-visible,
 .brief-copy:focus-visible,.consultation-links a:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
 .page {
   background: var(--black);
@@ -718,6 +774,7 @@ onUnmounted(() => {
 
 .cta-primary {
   display: flex;
+  margin-top: 12px;
   align-items: center;
   justify-content: center;
   gap: 10px;
@@ -747,6 +804,7 @@ onUnmounted(() => {
 
 .cta-actions {
   display: grid;
+  gap: 12px;
   grid-template-columns: minmax(0, 1fr);
   margin-top: 10px;
 }
@@ -958,25 +1016,7 @@ onUnmounted(() => {
   opacity: 0;
 }
 
-/* ── Reveal ─────────────────────────────────────────────────── */
-.js-enabled .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
-}
-
-.js-enabled .reveal.revealed {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .js-enabled .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
   .media-stage img,
   .related-image img,
   .cta-primary svg {
@@ -991,6 +1031,14 @@ onUnmounted(() => {
 }
 
 /* ── Responsive ─────────────────────────────────────────────── */
+/* The desktop chat shortcut stays outside the text and keyboard targets. */
+@media (min-width: 900px) {
+  .detail-container {
+    padding-right: max(40px, calc(232px - max(0px, (100vw - 1400px) / 2)));
+  }
+  .detail-layout { gap: clamp(32px, 4vw, 64px); }
+}
+
 @media (max-width: 1024px) {
   .detail-container {
     padding-top: 112px;
@@ -1024,7 +1072,7 @@ onUnmounted(() => {
     display: none;
   }
 
-  .breadcrumb-home + li::before {
+  .breadcrumb .breadcrumb-home + li::before {
     display: none;
   }
 

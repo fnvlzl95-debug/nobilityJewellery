@@ -40,6 +40,7 @@ const quickAnswers = [
 const sections = [
   {
     title: '수리인지 한짝 재제작인지 먼저 구분하세요',
+    links: [{ to: '/guide/single-earring-to-pendant-remodel', label: '한 짝을 더 만드는 대신 남은 귀걸이를 목걸이로 쓰는 방법' }],
     paragraphs: [
       '귀걸이 한쪽이 남아 있어도 모든 문제에 새 제작이 필요한 것은 아닙니다. 침이 휘거나 뒷마개를 잃어버린 경우에는 기존 제품을 수리하거나 부속만 교체하는 편이 범위가 작습니다. 반대로 몸체 전체를 분실했다면 남은 한쪽을 기준으로 새 귀걸이를 만드는 작업이 됩니다.',
       '상담할 때는 “한짝 제작”이라는 말만 하기보다 몸체, 보석, 침, 뒷마개 중 무엇이 없는지 알려주세요. 남은 제품을 직접 복제할지, 비슷한 기성 디자인으로 새 한 쌍을 맞출지도 비용과 완성도를 비교해 결정할 수 있습니다.',
@@ -177,8 +178,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -199,6 +200,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="귀족의 매장 상담과 작업 절차를 기준으로 정리했습니다. 개별 제품의 조건은 상담할 때 다시 확인하세요."
+    :sources="[
+      { label: '귀족 · 귀걸이 제작 상담', url: 'https://noblessegold.com/custom', note: '남은 귀걸이와 부품의 규격에 따라 제작 가능한 범위가 달라집니다.' },
+    ]"
     category="비용"
     keyword="귀걸이 한짝 제작 비용"
     inquiry-type="custom"

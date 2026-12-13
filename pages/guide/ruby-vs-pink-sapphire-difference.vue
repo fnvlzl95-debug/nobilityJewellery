@@ -171,8 +171,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -193,6 +193,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="이 글의 용어와 선택 기준은 아래 자료를 참고하세요. 귀족에서 상담할 때는 실제 제품의 사양과 희망 조건을 함께 확인합니다."
+    :sources="[
+      { label: 'GIA · 루비의 색상과 품질', url: 'https://www.gia.edu/ruby-quality-factor', note: '루비와 핑크 사파이어를 구분할 때 고려하는 색상과 농도를 설명합니다.' },
+    ]"
     category="소재·보석"
     keyword="루비 핑크 사파이어 차이"
     inquiry-type="custom"

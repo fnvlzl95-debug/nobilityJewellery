@@ -5,10 +5,21 @@ import { galleryItems, categories, getItemsByCategory, getLandingLinkForCategory
 import { siteConfig } from '~/config/site'
 import { buildBreadcrumbJsonLd } from '~/utils/seo'
 import { filterGalleryItems } from '~/utils/gallery-search'
+import { galleryCardImage, galleryCardSizes, galleryCardSrcset } from '~/utils/gallery-card'
 
 const { trackPageInquiryClick, trackEvent, trackMetaEvent } = useGtag()
 
 const availableCategoryData = categories.filter((category) => getItemsByCategory(category.id).length > 0)
+const firstPhoto = galleryItems.find(item => item.category === availableCategoryData[0]?.id)?.images[0]
+// The preload and img must agree on the candidate, including on 2x phones.
+if (import.meta.server && firstPhoto) {
+  useHead({
+    link: [{
+      rel: 'preload', as: 'image', fetchpriority: 'high',
+      imagesrcset: galleryCardSrcset(firstPhoto), imagesizes: galleryCardSizes,
+    }],
+  })
+}
 
 const consultationChecks = [
   '원하시는 카테고리와 비슷한 디자인 사진',
@@ -17,13 +28,13 @@ const consultationChecks = [
   '희망 수령일과 예산 범위',
 ]
 
-const buildGalleryInquiryLink = (topic?: string) => ({
+const buildGalleryInquiryLink = (collection?: string) => ({
   path: '/contact',
   hash: '#inquiry-form',
   query: {
     type: 'custom',
-    source: 'gallery',
-    ...(topic ? { topic } : {}),
+    from: '/gallery',
+    ...(collection ? { collection } : {}),
   },
 })
 
@@ -150,6 +161,7 @@ const handleCardClick = (item: GalleryItem) => {
   })
 }
 
+const firstPaint = useInitialLayout()
 onMounted(() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -190,19 +202,13 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="page">
+  <div class="page" :class="{ 'gallery-first-paint': firstPaint }">
 
     <div class="main">
       <div class="gallery-container">
         <header class="gallery-header">
-          <div>
-            <p class="gallery-label">Collection</p>
-            <h1 class="gallery-title">귀금속 갤러리</h1>
-          </div>
-          <div class="gallery-header-meta">
-            <span class="gallery-count">{{ galleryItems.length }} Items</span>
-            <span class="gallery-count-copy">반지 · 목걸이 · 팔찌 · 세트</span>
-          </div>
+          <h1 class="gallery-title">귀금속 갤러리</h1>
+          <p id="gallery-search-results" role="status" aria-live="polite">{{ resultCount }}개 디자인</p>
         </header>
 
         <section class="gallery-search" aria-label="디자인 검색">
@@ -211,8 +217,7 @@ onUnmounted(() => {
             <input id="gallery-search" ref="searchInput" v-model="searchQuery" type="search" maxlength="80" autocomplete="off" placeholder="예: 커플링, 볼 비즈, 로즈골드" aria-describedby="gallery-search-help gallery-search-results">
             <button v-if="searchQuery" type="button" @click="clearSearch">검색 지우기</button>
           </div>
-          <p id="gallery-search-help">상품명·디자인 설명·소재·색상으로 찾아보세요. 가격과 제작 사양은 디자인별로 상담해 드립니다.</p>
-          <p id="gallery-search-results" role="status" aria-live="polite">{{ resultCount }}개 디자인</p>
+          <p id="gallery-search-help">상품명·디자인 설명·소재·색상으로 찾아보세요.</p>
           <p v-if="!resultCount" class="gallery-search-empty">일치하는 디자인이 없습니다. 다른 단어로 검색하거나 검색을 지워 전체 디자인을 확인해 주세요.</p>
         </section>
 
@@ -238,19 +243,13 @@ onUnmounted(() => {
             <div>
               <h2 class="category-title">{{ section.label }}</h2>
             </div>
-            <NuxtLink :to="section.cta.to" class="category-link">
+            <NuxtLink :to="section.cta.to" class="category-link" prefetch-on="interaction">
               {{ section.cta.label }}
             </NuxtLink>
           </div>
 
-          <p class="category-description">{{ section.description }}</p>
-
-          <div class="category-meta">
-            <span>{{ section.items.length }}개 디자인</span>
-            <span>상담 전 비교용 대표 컬렉션</span>
-          </div>
-
           <div class="product-grid">
+            <p class="category-description">{{ section.description }}</p>
             <article
               v-for="(item, itemIndex) in section.items"
               :key="item.id"
@@ -262,15 +261,13 @@ onUnmounted(() => {
                 @click="handleCardClick(item)"
               >
                 <div class="card-image">
-                  <NuxtImg
-                    :src="item.images[0]"
+                  <img
+                    :src="galleryCardImage(item.images[0], 530)"
+                    :srcset="galleryCardSrcset(item.images[0])"
+                    :sizes="galleryCardSizes"
                     :alt="item.imageAlts[0] ?? item.title"
                     width="530"
                     height="530"
-                    sizes="xs:50vw 480:33vw lg:25vw xl:265px"
-                    densities="1 2"
-                    format="webp"
-                    quality="80"
                     decoding="async"
                     :loading="section.id === availableCategories[0]?.id && itemIndex < 2 ? 'eager' : 'lazy'"
                     :fetchpriority="section.id === availableCategories[0]?.id && itemIndex === 0 ? 'high' : 'auto'"
@@ -300,7 +297,7 @@ onUnmounted(() => {
 
           <div class="category-actions">
             <NuxtLink
-              :to="buildGalleryInquiryLink(section.label)"
+              :to="buildGalleryInquiryLink(section.id)"
               class="category-inquiry"
               @click="handleInquiryAction('section_cta', section.label)"
             >
@@ -312,6 +309,7 @@ onUnmounted(() => {
         <section class="gallery-help">
           <div class="gallery-help-card">
             <h2>상담 전에 알려주시면 좋은 내용</h2>
+            <p>가격과 제작 사양은 디자인별로 상담해 드립니다.</p>
             <ul>
               <li v-for="check in consultationChecks" :key="check">{{ check }}</li>
             </ul>
@@ -320,15 +318,15 @@ onUnmounted(() => {
             <h2>갤러리 다음 단계</h2>
             <p>마음에 드는 스타일을 2~3개 정도 고른 뒤 예산과 수령일을 알려주시면 비교 상담이 훨씬 빨라집니다.</p>
             <div class="gallery-help-links">
-              <NuxtLink to="/custom">주문제작 안내</NuxtLink>
-              <NuxtLink to="/wedding">예물 안내</NuxtLink>
+              <NuxtLink to="/custom" prefetch-on="interaction">주문제작 안내</NuxtLink>
+              <NuxtLink to="/wedding" prefetch-on="interaction">예물 안내</NuxtLink>
               <NuxtLink :to="buildGalleryInquiryLink()" @click="handleInquiryAction('section_cta', '갤러리 상담')">문의하기</NuxtLink>
             </div>
             <p class="gallery-help-guides">
               가격과 기간이 궁금하시면
-              <NuxtLink to="/guide/couple-ring-14k-18k-price-difference">커플링 14K·18K 가격 차이</NuxtLink>,
-              <NuxtLink to="/guide/baby-ring-price">돌반지 가격 기준</NuxtLink>,
-              <NuxtLink to="/guide/wedding-ring-production-time">결혼반지 제작기간</NuxtLink>
+              <NuxtLink to="/guide/couple-ring-14k-18k-price-difference" prefetch-on="interaction">커플링 14K·18K 가격 차이</NuxtLink>,
+              <NuxtLink to="/guide/baby-ring-price" prefetch-on="interaction">돌반지 가격 기준</NuxtLink>,
+              <NuxtLink to="/guide/wedding-ring-production-time" prefetch-on="interaction">결혼반지 제작기간</NuxtLink>
               가이드를 먼저 읽어보세요.
             </p>
           </div>
@@ -353,10 +351,12 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.gallery-search { margin-bottom: 28px; padding: 20px; border: 1px solid #453e39; border-radius: 12px; }
+.gallery-search { margin-bottom: 18px; }
+.gallery-search input::placeholder { color: #c2b7a8; opacity: 1; }
+#gallery-search-results { margin: 0; color: #dfc487; font-size: 14px; white-space: nowrap; }
 .gallery-search label { display: block; margin-bottom: 10px; font-weight: 600; }
 .gallery-search-controls { display: flex; flex-wrap: wrap; gap: 10px; }
-.gallery-search input { flex: 1 1 220px; min-width: 0; width: 100%; padding: 12px; border: 1px solid #6a645c; border-radius: 6px; color: #f5f0e6; background: #28231f; font-size: 16px; }
+.gallery-search input { flex: 1 1 0; min-width: 0; width: 100%; padding: 12px; border: 1px solid #6a645c; border-radius: 6px; color: #f5f0e6; background: #28231f; font-size: 16px; }
 .gallery-search button { padding: 10px 14px; min-height: 44px; border: 1px solid #bfa26c; border-radius: 6px; color: #f5f0e6; background: #38322d; }
 .gallery-search input:focus-visible, .gallery-search button:focus-visible { outline: 2px solid #dfc487; outline-offset: 3px; }
 .gallery-search p { margin: 10px 0 0; color: #c2b7a8; font-size: 14px; line-height: 1.6; }
@@ -512,7 +512,9 @@ onUnmounted(() => {
 }
 
 .category-description {
-  margin: 0 0 12px;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 4px 0 16px;
   max-width: 900px;
   font-size: 15px;
   line-height: 1.9;
@@ -615,6 +617,38 @@ onUnmounted(() => {
   flex-direction: column;
   flex: 1;
   padding: 16px;
+}
+
+/* Keep the images and links in normal flow. Only the offscreen captions can
+   skip layout. The first row and the last, possibly unpaired card stay live.
+   These are content-box estimates, not fixed heights or line limits. */
+@media screen {
+  .product-card:nth-child(n+5):not(:last-child) .card-body {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--caption-space, 210.75px);
+  }
+}
+
+@media (max-width: 1023px) { .product-grid { --caption-space: 203.08px; } }
+@media (max-width: 620px) { .product-grid { --caption-space: 241px; } }
+@media (max-width: 480px) { .product-grid { --caption-space: 244.56px; } }
+@media (max-width: 420px) { .product-grid { --caption-space: 263.75px; } }
+@media (max-width: 344px) { .product-grid { --caption-space: 284.55px; } }
+
+/* Only during the initial phone layout, reserve one square image and
+   the caption plus its vertical padding. Later rows stay in the HTML,
+   and restore their natural heights for filtering and anchor navigation. */
+@media screen and (scripting: enabled) and (max-width: 480px) {
+  .gallery-first-paint:not(:has(:target)) .product-card:nth-of-type(n+5):not(:last-child),
+  .gallery-first-paint:not(:has(:target)) .category-section ~ .category-section .product-card:not(:last-child) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto calc(50vw - 23px + var(--caption-space) + 24px);
+  }
+
+  .gallery-first-paint:not(:has(:target)) .gallery-help {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 523px;
+  }
 }
 
 .card-badge {
@@ -854,13 +888,15 @@ onUnmounted(() => {
     padding: 16px 16px 80px;
   }
 
-  .gallery-title {
-    font-size: 20px;
-  }
-
-  .gallery-header-meta {
-    align-items: flex-start;
-  }
+  .gallery-header { gap: 10px; align-items: baseline; }
+  .gallery-title { font-size: clamp(23px, 6.6vw, 30px); }
+  .gallery-search label { font-size: 15px; margin-bottom: 8px; }
+  .gallery-search p { font-size: 13px; }
+  .tab-bar { gap: 6px; margin-bottom: 16px; padding-bottom: 12px; }
+  .tab-btn { min-height: 44px; padding: 9px 10px; gap: 6px; font-size: 14px; }
+  .category-header { align-items: center; gap: 8px; }
+  .category-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .category-description { line-height: 1.7; font-size: 14px; margin-bottom: 8px; }
 
   .category-title {
     font-size: 24px;

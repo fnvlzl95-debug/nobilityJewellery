@@ -78,6 +78,7 @@ const sections = [
   },
   {
     "title": "상담과 계약에서 확인할 항목",
+    "links": [{"to": "/guide/eternity-ring-half-full-selection", "label": "결혼반지의 하프·풀 이터니티 배열과 호수 변경 조건"}],
     "paragraphs": [
       "실제 제품 표시와 계약 내용을 확인할 때는 반지 명칭만 기준으로 삼지 않는 것이 중요합니다. Federal Trade Commission은 귀금속의 소재와 품질, 내구성, 서비스 가능 여부 등에 관한 표시가 정확해야 한다고 안내합니다.",
       "상담에서 들은 내용은 계약서에 적힌 내용과 대조해 같은지 확인해야 합니다. 보증이나 수리 조건의 경우에는 판매처가 구체적으로 안내한 내용을 기준으로 확인해야 합니다."
@@ -132,7 +133,7 @@ const gmArticleKeyword = '예물반지 커플링 차이'
 const gmInquiryType = 'custom' as const
 const gmInquiryTopic = '예물반지와 커플링의 역할 및 구매 순서 상담'
 const gmHeroAlt = '결혼 준비를 위해 예물반지와 커플링을 비교하는 두 사람의 손과 상담 테이블'
-const gmSourceNote = '반지 명칭의 일반적 의미와 구매 확인 항목은 승인된 공식 자료를 바탕으로 정리했습니다. 예물반지와 커플링의 구분 및 구매 순서에 관한 내용은 고정된 표준이 아닌 실무적 선택 기준으로 제시합니다.'
+const gmSourceNote = '반지 명칭의 일반적 의미와 구매 확인 항목은 아래 자료를 바탕으로 정리했습니다. 예물반지와 커플링의 구분 및 구매 순서에 관한 내용은 고정된 표준이 아닌 실무적 선택 기준으로 제시합니다.'
 const gmSources = [
   {
     "label": "Gemological Institute of America, How to Wear Your Engagement Ring and Wedding Band",
@@ -140,9 +141,9 @@ const gmSources = [
     "note": "약혼반지와 결혼반지의 상징적 역할, 두 반지를 함께 착용할지 여부가 개인 선택이라는 점을 설명합니다."
   },
   {
-    "label": "Gemological Institute of America, Five Tips to Plan the Perfect Engagement Proposal this Holiday",
-    "url": "https://4cs.gia.edu/en-us/blog/holiday-buying-guide-five-tips-plan-perfect-proposal/",
-    "note": "약혼반지는 제안 단계에서 준비하고 결혼반지는 커플이 함께 선택할 수 있다는 구매 시점 관련 설명을 제공합니다."
+    "label": "GIA · 청혼과 반지 준비",
+    "url": "https://4cs.gia.edu/en-us/blog/holiday-buying-guide-five-tips-plan-perfect-engagement-proposal/",
+    "note": "청혼을 준비할 때 고려할 시점과 반지를 고르는 과정의 예시입니다."
   },
   {
     "label": "Federal Trade Commission, Jewelry Guides",
@@ -192,8 +193,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {

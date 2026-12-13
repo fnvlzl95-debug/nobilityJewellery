@@ -1,28 +1,43 @@
 <script setup lang="ts">
-import { consultationPaths, type ConsultationPath } from '~/data/consultation-paths'
+import { inquiryLink } from '~/utils/inquiry-link'
+import { consultationPaths, guideConsultation, type ConsultationPath } from '~/data/consultation-paths'
 import { getItemBySlug } from '~/data/gallery-items'
 import { siteConfig } from '~/config/site'
 import { normalizeGuidePath } from '~/data/guide-clusters'
 const props = defineProps<{ path: string; inquiryType?: 'custom' | 'repair' | 'wholesale' | 'other'; topic?: string }>()
 const sourcePath = computed(() => normalizeGuidePath(props.path))
-const context = computed<(Omit<ConsultationPath, 'type'> & { type: 'custom' | 'repair' | 'wholesale' | 'other' }) | null>(() => {
+const context = computed<ConsultationPath | null>(() => {
   const existing = consultationPaths[sourcePath.value]
-  if (existing) return { ...existing, type: props.inquiryType || existing.type }
-  if (!props.path.startsWith('/guide/')) return null
-  return { title: props.topic ? props.topic.replace(/\s*상담$/, '') + ' 상담 준비' : '상담 전에 준비해 주세요', description: '제품 상태와 원하는 작업을 알려주시면 확인할 사항을 안내합니다.', type: props.inquiryType || 'other', prompts: ['제품 전체 사진과 소재·각인', '궁금한 점 또는 원하는 작업', '희망 방문일이나 수령일'], gallerySlugs: [], links: [] }
+  if (!sourcePath.value.startsWith('/guide/')) return existing || null
+  return guideConsultation(sourcePath.value, props.inquiryType || existing?.type || 'other', props.topic)
 })
 const items = computed(() => context.value?.gallerySlugs.map(getItemBySlug).filter(item => !!item) || [])
 const contextLinks = computed(() => context.value?.links?.filter(link => normalizeGuidePath(link.to) !== sourcePath.value) || [])
 const { trackKakaoClick, trackInquiryClick, trackEvent } = useGtag()
 const source = computed(() => sourcePath.value.startsWith('/guide/') ? 'guide_article' : 'service')
-const contactLink = computed(() => ({ path: '/contact', hash: '#inquiry-form', query: { source: source.value, type: context.value?.type, topic: context.value?.title, from: sourcePath.value } }))
+const contactLink = computed(() => inquiryLink(context.value?.type || 'other', sourcePath.value))
 const brief = computed(() => context.value ? `${context.value.title}\n${siteConfig.url}${sourcePath.value}\n\n${context.value.prompts.map(p => `${p}: `).join('\n')}` : '')
 const copied = ref(false)
 const copyError = ref(false)
-watch(sourcePath, () => { copied.value = false; copyError.value = false })
+const briefField = ref<HTMLTextAreaElement | null>(null)
+watch([sourcePath, () => props.inquiryType], () => { copied.value = false; copyError.value = false })
 const copyBrief = async () => {
-  try { await navigator.clipboard.writeText(brief.value); copied.value = true; copyError.value = false; trackEvent('consultation_brief_copy', { source_path: sourcePath.value, placement: 'consultation_next' }) }
-  catch { copied.value = false; copyError.value = true }
+  const value = brief.value
+  try {
+    await navigator.clipboard.writeText(value)
+  } catch {
+    if (brief.value !== value) return
+    copied.value = false
+    copyError.value = true
+    await nextTick()
+    briefField.value?.focus()
+    briefField.value?.select()
+    return
+  }
+  if (brief.value !== value) return
+  copied.value = true
+  copyError.value = false
+  trackEvent('consultation_brief_copy', { source_path: sourcePath.value, placement: 'consultation_next' })
 }
 </script>
 
@@ -50,7 +65,12 @@ const copyBrief = async () => {
       <NuxtLink :to="contactLink" @click="trackInquiryClick(source, { placement: 'consultation_next', intent: context.type, topic: context.title })">문의 남기기</NuxtLink>
       <button type="button" @click="copyBrief">{{ copied ? '상담 내용 복사됨' : '상담 내용 복사' }}</button>
     </div>
-    <p v-if="copied || copyError" class="copy-note" role="status">{{ copyError ? '복사하지 못했습니다. 위 항목을 카톡에 함께 보내주세요.' : '복사한 내용을 카톡에 붙여넣고 작성해주세요.' }}</p>
+    <p v-if="copied || copyError" class="copy-note" role="status">{{ copyError ? '아래 내용을 직접 복사해 카톡에 붙여넣어 주세요.' : '복사한 내용을 카톡에 붙여넣고 작성해주세요.' }}</p>
+    <textarea
+      v-if="copyError" ref="briefField" class="consultation-text"
+      readonly rows="7" aria-label="직접 복사할 상담 내용" :value="brief"
+      @focus="briefField?.select()"
+    />
   </section>
 </template>
 
@@ -74,5 +94,11 @@ ul { padding-left:20px; list-style:disc; margin:20px 0; }
 .price-guidance h3 { font-size:17px; margin:0 0 10px; }
 .price-guidance p { margin:8px 0; }
 .copy-note { font-size:13px; margin-bottom:0; }
+.consultation-text {
+  display:block; width:100%; margin-top:10px; padding:14px; resize:vertical;
+  color:inherit; font:inherit; font-size:16px; line-height:1.6;
+  background:#211d19; border:1px solid #a68820; overflow-wrap:anywhere;
+}
+.consultation-text:focus-visible { outline:2px solid #d4b44a; outline-offset:3px; }
 @media(max-width:400px) { .designs { gap:10px; } .designs strong { font-size:14px; } }
 </style>

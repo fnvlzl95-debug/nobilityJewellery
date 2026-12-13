@@ -171,8 +171,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -193,6 +193,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="소재와 관리에 관한 기준은 아래 자료에서 확인할 수 있습니다. 귀족의 작업 범위와 견적, 소요 기간은 제품 상태와 상담 시점에 따라 달라집니다."
+    :sources="[
+      { label: '미국 연방거래위원회 · 금 제품의 표시', url: 'https://consumer.ftc.gov/articles/buying-platinum-gold-and-silver-jewelry', note: '구조와 금 함량 표시의 차이를 이해하기 위한 소비자 자료입니다.' },
+    ]"
     category="선택"
     keyword="중공 금목걸이 솔리드 차이"
     inquiry-type="custom"

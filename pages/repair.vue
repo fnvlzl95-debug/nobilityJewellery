@@ -156,7 +156,7 @@ const repairServices = [
           </div>
           <div class="notice-content">
             <p><strong>수리 전 안내</strong></p>
-            <p>수리 내용에 따라 소요 시간과 비용이 다를 수 있습니다.<br>방문 전 제품 사진을 카톡으로 보내주세요.</p>
+            <p>수리 내용에 따라 소요 시간과 비용이 다를 수 있습니다. 당일 접수해도 완료일은 제품 상태를 확인한 뒤 안내합니다.<br>방문 전 제품 사진을 카톡으로 보내주세요.</p>
             <a
               :href="siteConfig.social.kakaoOpenChat"
               target="_blank"
@@ -168,7 +168,8 @@ const repairServices = [
         </div>
 
         <!-- Services Grid -->
-        <div class="services-grid">
+        <h2 class="sr-only">제품별 수리 안내</h2>
+          <div class="services-grid">
           <NuxtLink
             v-for="(service, index) in repairServices"
             :key="index"
@@ -731,10 +732,6 @@ const repairServices = [
   .btn-outline {
     width: 100%;
     justify-content: center;
-  }
-
-  .location-info {
-    padding: 24px 16px;
   }
 }
 </style>

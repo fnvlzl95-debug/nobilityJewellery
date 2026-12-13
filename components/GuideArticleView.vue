@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { siteConfig } from '~/config/site'
-import { findGuideClusterForPath } from '~/data/guide-clusters'
+import { inquiryLink } from '~/utils/inquiry-link'
+import { findGuideClusterForPath, normalizeGuidePath } from '~/data/guide-clusters'
 
 interface ArticleSection {
   title: string
@@ -81,7 +82,34 @@ const optimizedHero = computed(() => {
 })
 const selectedPurpose = useState<'custom' | 'repair' | 'wholesale' | 'other' | null>('guide-consultation-purpose', () => null)
 const purposeTypes = [ { type: 'other' as const, label: '금·은 매입' }, { type: 'custom' as const, label: '돌 선물·맞춤 제작' }, { type: 'repair' as const, label: '제품 수리' } ]
-const effectiveType = computed(() => route.path === '/guide/gold-one-don-gram' ? selectedPurpose.value || 'other' : props.inquiryType)
+const articlePath = normalizeGuidePath(route.path)
+const firstPaint = useInitialLayout()
+// Match the article's mainEntityOfPage and keep the reviewing team
+// distinct from its parent organization, the publisher.
+const articleUrl = siteConfig.url + articlePath
+useHead(() => ({
+  script: [{
+    key: 'guide-reviewed-page',
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': articleUrl,
+      url: articleUrl,
+      name: props.title,
+      reviewedBy: {
+        '@type': 'Organization',
+        name: props.reviewedBy,
+        parentOrganization: { '@id': siteConfig.url + '/#organization' },
+      },
+    }).replace(/</g, '\\u003c'),
+  }],
+}))
+const effectiveType = computed(() => articlePath === '/guide/gold-one-don-gram' ? selectedPurpose.value || 'other' : props.inquiryType)
+const guideInquiry = useGuideInquiry()
+watch(effectiveType, (type) => {
+  guideInquiry.value = { path: articlePath, type }
+}, { immediate: true, flush: 'sync' })
 const guideCluster = computed(() => findGuideClusterForPath(route.path))
 const servicePaths = new Set(['/wedding', '/buy-gold', '/repair', '/custom', '/couple-ring', '/baby-gold', '/wholesale', '/gallery'])
 
@@ -101,36 +129,27 @@ const inquiryActionLabel = computed(() => {
   }
   return '주문 상담'
 })
-const contactLink = computed(() => ({
-  path: '/contact',
-  hash: '#inquiry-form',
-  query: {
-    type: effectiveType.value,
-    source: 'guide_article',
-    topic: props.inquiryTopic || props.keyword,
-    from: route.path,
-  },
-}))
+const contactLink = computed(() => inquiryLink(effectiveType.value, articlePath))
 
-const handlePhoneClick = () => {
+const handlePhoneClick = (placement: 'section_cta' | 'guide_bottom') => {
   trackPhoneClick('guide_article', {
-    placement: 'section_cta',
+    placement,
     intent: effectiveType.value,
     topic: props.inquiryTopic || props.keyword,
   })
 }
 
-const handleKakaoClick = () => {
+const handleKakaoClick = (placement: 'section_cta' | 'guide_bottom') => {
   trackKakaoClick('guide_article', {
-    placement: 'section_cta',
+    placement,
     intent: effectiveType.value,
     topic: props.inquiryTopic || props.keyword,
   })
 }
 
-const handleInquiryClick = () => {
+const handleInquiryClick = (placement: 'section_cta' | 'guide_bottom') => {
   trackInquiryClick('guide_article', {
-    placement: 'section_cta',
+    placement,
     intent: effectiveType.value,
     topic: props.inquiryTopic || props.keyword,
   })
@@ -167,10 +186,10 @@ const handleGuideLinkClick = (event: MouseEvent) => {
 </script>
 
 <template>
-  <div class="guide-page" @click="handleGuideLinkClick">
+  <div class="guide-page" :class="{ 'article-first-paint': firstPaint }" @click="handleGuideLinkClick">
 
     <div class="guide-wrap">
-      <NuxtLink to="/guide" class="guide-back">
+      <NuxtLink to="/guide" class="guide-back" prefetch-on="interaction">
         <span aria-hidden="true">←</span> 귀금속 가이드 전체보기
       </NuxtLink>
 
@@ -180,7 +199,7 @@ const handleGuideLinkClick = (event: MouseEvent) => {
         <p class="guide-lead">{{ props.lead }}</p>
         <div class="guide-meta">
           <span>{{ props.publishedAt }} 최초 작성</span>
-          <span>{{ props.updatedAt || props.publishedAt }} 최종 검토</span>
+          <span>{{ props.updatedAt || props.publishedAt }} {{ props.updatedAt ? '최종 수정' : '최종 검토' }}</span>
           <span>{{ props.reviewedBy }} 검토</span>
         </div>
         <slot name="hero-summary" />
@@ -188,6 +207,12 @@ const handleGuideLinkClick = (event: MouseEvent) => {
           <legend>무게 확인 후 어떤 상담이 필요하세요?</legend>
           <button v-for="purpose in purposeTypes" :key="purpose.type" type="button" :aria-pressed="effectiveType === purpose.type" @click="selectedPurpose = purpose.type">{{ purpose.label }}</button>
         </fieldset>
+        <section class="quick-answer">
+          <h2>먼저 확인하세요</h2>
+          <ul>
+            <li v-for="answer in props.quickAnswers" :key="answer">{{ answer }}</li>
+          </ul>
+        </section>
         <NuxtImg
           :src="optimizedHero"
           :alt="props.heroAlt"
@@ -196,29 +221,21 @@ const handleGuideLinkClick = (event: MouseEvent) => {
           sizes="sm:100vw md:100vw lg:960px"
           class="guide-hero-image"
           loading="eager"
-          fetchpriority="high"
-          preload
+          decoding="async"
         />
-        <p v-if="props.heroCaption" class="guide-hero-caption">{{ props.heroCaption }}</p>
+        <p class="guide-hero-caption">{{ props.heroCaption || '본문을 이해하기 위한 참고 이미지입니다. 실제 제작 사양과 수리 범위는 제품별로 확인합니다.' }}</p>
       </header>
-
-      <section class="quick-answer">
-        <h2>먼저 확인하세요</h2>
-        <ul>
-          <li v-for="answer in props.quickAnswers" :key="answer">{{ answer }}</li>
-        </ul>
-      </section>
 
       <div class="guide-cta-inline">
         <span class="guide-cta-inline-label">{{ props.inquiryTopic || props.keyword }} {{ inquiryActionLabel }}</span>
         <div class="guide-cta-inline-links">
-          <a :href="siteConfig.social.kakaoOpenChat" target="_blank" rel="noopener" class="cta-pill cta-pill-primary" @click="handleKakaoClick">
+          <a :href="siteConfig.social.kakaoOpenChat" target="_blank" rel="noopener" class="cta-pill cta-pill-primary" @click="handleKakaoClick('section_cta')">
             카톡 상담
           </a>
-          <a :href="`tel:${siteConfig.phone}`" class="cta-pill" @click="handlePhoneClick">
+          <a :href="`tel:${siteConfig.phone}`" class="cta-pill" @click="handlePhoneClick('section_cta')">
             전화
           </a>
-          <NuxtLink :to="contactLink" class="cta-pill" @click="handleInquiryClick">
+          <NuxtLink :to="contactLink" class="cta-pill" @click="handleInquiryClick('section_cta')">
             문의 남기기
           </NuxtLink>
         </div>
@@ -267,6 +284,7 @@ const handleGuideLinkClick = (event: MouseEvent) => {
             />
             <figcaption>{{ section.image.caption }}</figcaption>
           </figure>
+          <slot name="section-example" :index="index" />
           <ConsultationNextStep v-if="props.consultationAfterSection === index + 1" :path="route.path" :inquiry-type="effectiveType" :topic="props.inquiryTopic || props.keyword" />
         </section>
       </article>
@@ -320,16 +338,18 @@ const handleGuideLinkClick = (event: MouseEvent) => {
         v-if="props.showGuideCluster && guideCluster"
         :cluster-id="guideCluster.id"
         :current-path="route.path"
+        :initial-visible="guideCluster.links.length > 24 ? 6 : undefined"
       />
 
       <section class="guide-bottom-cta">
         <h2>이것만 알려주시면 상담이 빨라져요</h2>
         <p v-if="effectiveType === 'repair'">제품 전체와 불편한 부분의 사진, 증상이 생기는 상황, 이전 수리 이력을 알려주세요. 작업 가능 여부와 일정은 제품 상태를 확인한 뒤 안내합니다.</p>
+        <p v-else-if="articlePath === '/guide/gold-one-don-gram' && effectiveType === 'other'">매입할 제품의 전체 사진과 각인, 방문 희망일을 알려주세요. 최종 금액은 실물 확인 후 안내합니다.</p>
         <p v-else>예산 범위, 희망 수령일, 원하는 스타일(사진도 좋아요)을 알려주시면 상담이 수월합니다.</p>
         <div class="guide-bottom-links">
-          <a :href="siteConfig.social.kakaoOpenChat" target="_blank" rel="noopener" @click="handleKakaoClick">카톡으로 {{ inquiryActionLabel }}</a>
-          <a :href="`tel:${siteConfig.phone}`" @click="handlePhoneClick">전화로 문의하기</a>
-          <NuxtLink :to="contactLink" @click="handleInquiryClick">문의 남기기</NuxtLink>
+          <a :href="siteConfig.social.kakaoOpenChat" target="_blank" rel="noopener" @click="handleKakaoClick('guide_bottom')">카톡으로 {{ inquiryActionLabel }}</a>
+          <a :href="`tel:${siteConfig.phone}`" @click="handlePhoneClick('guide_bottom')">전화로 문의하기</a>
+          <NuxtLink :to="contactLink" @click="handleInquiryClick('guide_bottom')">문의 남기기</NuxtLink>
         </div>
       </section>
 
@@ -341,6 +361,20 @@ const handleGuideLinkClick = (event: MouseEvent) => {
 </template>
 
 <style scoped>
+/* Keep the answer, photo, contents and opening sections in the first
+   layout. These estimates apply only while a section is off screen. */
+@media screen and (scripting: enabled) {
+  .article-first-paint:not(:has(:target)) .guide-article .article-section:nth-of-type(n+3),
+  .article-first-paint:not(:has(:target)) .guide-wrap > :is(.guide-caution, .guide-sources, .guide-related, .guide-bottom-cta),
+  .article-first-paint:not(:has(:target)) .guide-wrap > :is(.guide-faq, .guide-cluster, .consultation-next) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--article-space, 280px);
+  }
+  .article-first-paint .article-section { --article-space: 520px; }
+  .article-first-paint :is(.guide-faq, .consultation-next) { --article-space: 760px; }
+  .article-first-paint .guide-cluster { --article-space: 740px; }
+}
+
 .guide-purpose { margin:24px 0; padding:16px 0; border:0; color:#f5f0e6; }
 .guide-purpose legend { margin-bottom:12px; }
 .guide-purpose button { padding:10px 14px; margin:0 8px 8px 0; border:1px solid #c9a227; background:transparent; color:inherit; min-height:44px; cursor:pointer; }

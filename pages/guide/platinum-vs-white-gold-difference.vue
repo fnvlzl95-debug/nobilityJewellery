@@ -58,8 +58,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -143,7 +143,8 @@ useHead({
         <h2 id="metal-summary-title">색은 비슷하지만 소재와 관리법은 다릅니다</h2>
         <p>화이트골드는 금 합금에 로듐 도금을 하는 경우가 많고, 백금(플래티넘)은 금과 다른 자연 은백색 금속입니다.</p>
 
-        <div class="metal-table-wrap">
+        <p id="metal-scroll-help" class="metal-scroll-help">표를 좌우로 밀거나 표에 초점을 맞춰 방향키로 읽어보세요.</p>
+        <div class="metal-table-wrap" role="region" aria-label="화이트골드와 백금 핵심 비교표" aria-describedby="metal-scroll-help" tabindex="0">
           <table>
             <caption>화이트골드와 백금 핵심 비교</caption>
             <thead>
@@ -211,6 +212,22 @@ useHead({
 
 .metal-table-wrap {
   overflow-x: auto;
+  scroll-margin-block: 100px;
+}
+
+.metal-table-wrap:focus-visible {
+  outline: 2px solid #d4b44a;
+  outline-offset: 4px;
+}
+
+.metal-summary > .metal-scroll-help {
+  color: #d4b44a;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 720px) {
+  .metal-scroll-help { display: none; }
 }
 
 .metal-summary table {

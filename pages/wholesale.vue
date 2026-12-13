@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { storeDetails } from '~/utils/store-schema'
 import { siteConfig } from '~/config/site'
 import { buildBreadcrumbJsonLd } from '~/utils/seo'
 
@@ -42,16 +43,10 @@ useHead({
           streetAddress: siteConfig.address.street,
           addressLocality: siteConfig.address.city,
           addressRegion: siteConfig.address.region,
+          postalCode: siteConfig.address.postalCode,
           addressCountry: siteConfig.address.country
         },
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: siteConfig.hours.days,
-            opens: siteConfig.hours.open,
-            closes: siteConfig.hours.close
-          }
-        ],
+        ...storeDetails(siteConfig),
         geo: {
           '@type': 'GeoCoordinates',
           latitude: siteConfig.geo.latitude,
@@ -133,12 +128,14 @@ const products: { category: string; items: { label: string; to?: string }[] }[] 
           <h1 class="title">도매 안내</h1>
           <p class="desc">
             30년 세공 경력의 종로 귀금속 도매 전문점 귀족입니다.<br>
-            소매상, 온라인 셀러, 기업 납품 모두 환영합니다.
+            소매상, 온라인 셀러, 기업 납품 모두 환영합니다.<br>
+            매장 운영 시간은 {{ siteConfig.hours.display }}입니다.
           </p>
         </div>
 
         <!-- Highlights - 가격과 주문제작 강조 -->
         <div class="highlights-section">
+          <h2 class="sr-only">도매 거래의 특징</h2>
           <div class="highlights-grid">
             <div
               v-for="(highlight, index) in highlights"

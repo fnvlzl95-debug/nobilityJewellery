@@ -7,6 +7,7 @@ const pageTitle = '결혼반지 제작 기간, 촬영·예식 날짜 맞추는 �
 const pageDescription = '결혼반지 제작 기간을 디자인 확정, CAD·모형, 주조, 세팅, 각인, 검수 단계로 나누고 웨딩촬영과 예식일에 맞춘 주문 일정과 지연 요인을 정리했습니다.'
 const ogImage = `${siteConfig.url}/Image/guide/wedding-ring-production-time-hero.webp`
 const publishedAt = '2026-07-30'
+const updatedAt = '2026-12-12'
 
 const faqItems = [
   {
@@ -32,7 +33,7 @@ const faqItems = [
 ]
 
 const quickAnswers = [
-  '결혼반지 제작 기간은 결제일보다 디자인·소재·호수·각인이 모두 확정된 날짜부터 계산하는지 확인해야 정확합니다.',
+  '귀족의 최소 제작 기간은 3주입니다. 디자인·소재·호수·각인을 확정할 때 실제 수령 가능일을 확인하세요.',
   '웨딩촬영에 반지를 착용한다면 예식일이 아니라 촬영일을 첫 마감일로 잡고, 안내받은 완성일 뒤에 수정 여유를 더하세요.',
   '신규 디자인, 별도 보석 수급, 복잡한 세팅, 특수 각인과 성수기 작업 대기는 제작 기간을 늘리는 대표 요인입니다.',
 ]
@@ -41,6 +42,7 @@ const sections = [
   {
     title: '제작 기간은 주문일이 아니라 사양 확정일에서 시작합니다',
     paragraphs: [
+      '귀족에서 결혼반지를 새로 맞출 때는 최소 3주를 잡으세요. 촬영에 낄 반지라면 예식일보다 촬영일을 먼저 알려주세요. 디자인 변경이나 별도 보석 수급이 필요할 때는 완성일과 수령일을 다시 확인합니다.',
       '결혼반지 상담을 시작한 날과 실제 제작이 시작되는 날은 다를 수 있습니다. 견적만 받은 상태, 샘플 디자인을 비교하는 상태, 계약금은 냈지만 호수나 각인이 미정인 상태라면 작업 지시가 확정되지 않습니다. 주문서에 디자인 번호, 소재, 색, 폭, 호수, 보석과 마감이 기록된 날짜를 기준으로 일정을 확인하세요.',
       '매장이 말하는 제작 기간이 영업일인지 달력일인지도 구분해야 합니다. 공휴일, 작업장 휴무와 택배 이동일이 포함되는지에 따라 같은 숫자라도 실제 수령일이 달라집니다. 상담할 때는 몇 주 걸리는지보다 연도·월·일이 적힌 완성 예정일과 방문 수령 가능일을 요청하는 편이 명확합니다.',
     ],
@@ -172,10 +174,10 @@ useHead({
         description: pageDescription,
         image: ogImage,
         datePublished: publishedAt,
-        dateModified: publishedAt,
+        dateModified: updatedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -196,13 +198,18 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="귀족의 매장 상담과 작업 절차를 기준으로 정리했습니다. 개별 제품의 조건은 상담할 때 다시 확인하세요."
+    :sources="[
+      { label: '귀족 · 결혼예물 제작 일정', url: 'https://noblessegold.com/wedding', note: '새 주문제작은 최소 3주가 필요합니다. 촬영일과 예식일 중 먼저 착용할 날짜를 알려주세요.' },
+    ]"
     category="기간"
     keyword="결혼반지 제작 기간"
     inquiry-type="custom"
     inquiry-topic="결혼반지 제작 일정"
     title="결혼반지 제작 기간, 촬영·예식 날짜 맞추는 주문 시점"
-    lead="결혼반지 제작 기간은 주문한 날보다 디자인·소재·호수·각인이 확정된 날부터 확인해야 정확합니다. 웨딩촬영과 예식일에 맞춰 공정을 역산하는 방법, 일정이 늘어나는 조건과 수령 전 검수 항목을 정리했습니다."
+    lead="귀족의 결혼반지 주문제작에는 최소 3주가 필요합니다. 결혼반지 제작 기간은 주문한 날보다 디자인·소재·호수·각인이 확정된 날부터 확인해야 정확합니다. 웨딩촬영과 예식일에 맞춰 공정을 역산하는 방법, 일정이 늘어나는 조건과 수령 전 검수 항목을 정리했습니다."
     :published-at="publishedAt"
+    :updated-at="updatedAt"
     hero-image="/Image/guide/wedding-ring-production-time-hero.webp"
     hero-alt="결혼반지 두 개와 캘리퍼 한 개, 빈 달력 한 장"
     :quick-answers="quickAnswers"

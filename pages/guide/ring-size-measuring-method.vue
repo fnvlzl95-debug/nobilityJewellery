@@ -163,8 +163,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -188,6 +188,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="이 글의 용어와 선택 기준은 아래 자료를 참고하세요. 귀족에서 상담할 때는 실제 제품의 사양과 희망 조건을 함께 확인합니다."
+    :sources="[
+      { label: 'GIA · 반지 사이즈 측정', url: 'https://4cs.gia.edu/en-us/blog/how-to-determine-ring-size-tips-and-ring-size-chart/', note: '손가락과 반지의 치수를 비교하고 측정 오차를 줄이는 방법입니다. 호수는 사용하는 규격을 확인하세요.' },
+    ]"
     category="주문"
     keyword="반지 사이즈 재는 법"
     inquiry-type="custom"

@@ -57,8 +57,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -82,6 +82,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="귀족의 매장 상담과 작업 절차를 기준으로 정리했습니다. 개별 제품의 조건은 상담할 때 다시 확인하세요."
+    :sources="[
+      { label: '귀족 · 목걸이 수리 접수', url: 'https://noblessegold.com/repair', note: '은목걸이의 연결부, 마모와 도금 상태는 제품별로 확인합니다.' },
+    ]"
     category="수리"
     keyword="은목걸이 수리 가능 여부"
     inquiry-type="repair"

@@ -58,8 +58,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -83,6 +83,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="귀족의 매장 상담과 작업 절차를 기준으로 정리했습니다. 개별 제품의 조건은 상담할 때 다시 확인하세요."
+    :sources="[
+      { label: '귀족 · 반지 수리 접수', url: 'https://noblessegold.com/repair', note: '반지 크기와 변형, 표면 마감을 보고 작업 범위를 정합니다.' },
+    ]"
     :updated-at="updatedAt"
     category="비용"
     keyword="은반지 수리 비용"

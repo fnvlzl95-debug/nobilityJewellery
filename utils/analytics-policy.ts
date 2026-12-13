@@ -22,7 +22,7 @@ export const isPrivatePath = (pathname: string) => {
 export const shouldTrackAnalytics = (production: boolean, hostname: string, search = '', pathname = '') =>
   production && isAnalyticsHost(hostname) && hasSafeAnalyticsQuery(search) && new URLSearchParams(search).get('analytics') !== 'off' && !isPrivatePath(pathname)
 
-export const analyticsEventVersion = '2026-11-03'
+export const analyticsEventVersion = '2026-12-12'
 
 export const analyticsOptOutKey = 'ng_analytics_off'
 export const analyticsOptOut = (search: string, storage?: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>): boolean => {
@@ -92,6 +92,7 @@ export const hasSafeAnalyticsQuery = (search: string) => {
     if (key === 'topic' && services.includes(value)) continue
     if (key === 'source' && ['home', 'gallery', 'guide_article', 'service', 'contact', 'wedding_overview'].includes(value)) continue
     if (key === 'from' && cleanPublicPath(value)) continue
+    if (key === 'collection' && ['ring', 'necklace', 'bracelet', 'earring', 'set'].includes(value)) continue
     if (key === 'page' && /^[1-9]\d{0,3}$/.test(value)) continue
     if (key === 'category' && ['전체', '가격', '비용', '기간', '수리', '관리', '선택', '소재·보석', '주문'].includes(value)) continue
     // Free search, personal fields and unknown parameters never reach pixels.

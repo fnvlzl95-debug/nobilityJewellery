@@ -130,7 +130,7 @@ const processSteps = [
 
         <!-- Hero Image -->
         <div class="hero-image">
-          <img src="/Image/ring/SB0101.webp" alt="24K 순금 돌반지 세트 - 돌잔치 선물용 말띠 아기반지" loading="eager" />
+          <ServiceImage src="/Image/ring/SB0101.webp" alt="24K 순금 돌반지 세트 - 돌잔치 선물용 말띠 아기반지" layout="banner" loading="eager" fetchpriority="high" />
         </div>
 
         <!-- Why Choose -->
@@ -229,16 +229,16 @@ const processSteps = [
           <h2 class="section-title">제품 갤러리</h2>
           <div class="gallery-grid">
             <NuxtLink to="/gallery/pure-gold-horse-baby-ring">
-              <img src="/Image/ring/SB0101.webp" alt="24K 순금 말띠 돌반지 - 돌잔치용 귀금속 선물" loading="lazy" />
+              <ServiceImage src="/Image/ring/SB0101.webp" alt="24K 순금 말띠 돌반지 - 돌잔치용 귀금속 선물" layout="square" loading="lazy" />
             </NuxtLink>
             <NuxtLink to="/gallery/pure-gold-horse-baby-ring">
-              <img src="/Image/ring/SB0102.webp" alt="순금 말띠 돌반지 각인 디테일 - 이름 각인 가능" loading="lazy" />
+              <ServiceImage src="/Image/ring/SB0102.webp" alt="순금 말띠 돌반지 각인 디테일 - 이름 각인 가능" layout="square" loading="lazy" />
             </NuxtLink>
             <NuxtLink to="/gallery/pure-gold-snake-baby-ring">
-              <img src="/Image/ring/pure-gold-snake-baby-ring-01.webp" alt="왕관을 쓴 뱀 캐릭터의 뱀띠 아기 돌반지" loading="lazy" />
+              <ServiceImage src="/Image/ring/pure-gold-snake-baby-ring-01.webp" alt="왕관을 쓴 뱀 캐릭터의 뱀띠 아기 돌반지" layout="square" loading="lazy" />
             </NuxtLink>
             <NuxtLink to="/gallery/pure-gold-snake-baby-ring">
-              <img src="/Image/ring/pure-gold-snake-baby-ring-02.webp" alt="입체 밴드를 조합한 왕관 뱀 캐릭터 돌반지" loading="lazy" />
+              <ServiceImage src="/Image/ring/pure-gold-snake-baby-ring-02.webp" alt="입체 밴드를 조합한 왕관 뱀 캐릭터 돌반지" layout="square" loading="lazy" />
             </NuxtLink>
           </div>
           <div class="gallery-cta">

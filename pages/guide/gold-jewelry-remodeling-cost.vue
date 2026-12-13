@@ -74,6 +74,7 @@ const sections = [
   },
   {
     title: '금 리폼 비용이 올라가는 대표 상황',
+    links: [{ to: '/guide/diamond-ring-lower-setting-remodel', label: '다이아를 살리고 세팅 높이만 낮출 때 확인할 구조' }],
     paragraphs: [
       '금 리폼 비용이 올라가는 가장 흔한 상황은 새 디자인에 필요한 금 양이 기존 제품보다 많은 경우입니다. 얇은 반지를 폭 넓은 반지로 바꾸거나, 작은 펜던트를 중량감 있는 목걸이로 바꾸려면 추가 금이 필요할 수 있습니다.',
       '보석 세팅도 비용에 영향을 줍니다. 다이아, 큐빅, 유색석을 새로 세팅하거나 기존 보석을 분리해 다시 물리는 작업은 세공 난이도가 올라갑니다. 표면 무광 처리, 각인, 체인 연결, 잠금장치 교체도 견적에 포함될 수 있습니다.',
@@ -88,6 +89,7 @@ const sections = [
   },
   {
     title: '반지·목걸이·팔찌 리폼 방식별 차이',
+    links: [{ to: '/guide/single-earring-to-pendant-remodel', label: '한 짝 귀걸이를 펜던트로 바꿀 때 남길 부분' }],
     paragraphs: [
       '반지 리폼은 기존 금반지를 녹여 새 반지로 만들거나, 기존 보석을 살려 디자인만 바꾸는 방식이 많습니다. 목걸이 리폼은 펜던트를 새로 만들거나 기존 체인을 활용할지에 따라 방향이 달라집니다. 팔찌 리폼은 중량과 잠금장치 구조가 중요합니다.',
       '리폼은 단순히 금을 녹이는 작업만이 아닙니다. 착용 목적, 디자인 균형, 내구성, 사후 수리 가능성까지 함께 봐야 합니다. 종로금은방에서 상담할 때는 원하는 완성품 사진을 보여주면 가능한 제작 방식과 비용 범위를 빠르게 좁힐 수 있습니다.',
@@ -168,8 +170,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -193,6 +195,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="귀족의 매장 상담과 작업 절차를 기준으로 정리했습니다. 개별 제품의 조건은 상담할 때 다시 확인하세요."
+    :sources="[
+      { label: '귀족 · 리폼과 주문제작 상담', url: 'https://noblessegold.com/custom', note: '보유 제품을 활용할 수 있는 범위에 따라 작업과 견적이 달라집니다.' },
+    ]"
     :updated-at="updatedAt"
     category="비용"
     keyword="금 리폼 비용"

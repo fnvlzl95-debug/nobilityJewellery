@@ -54,6 +54,7 @@ const sections = [
   },
   {
     "title": "펜던트 크기와 착용 위치를 함께 보기",
+    "links": [{"to": "/guide/mother-of-pearl-necklace-pendant-selection", "label": "자개 펜던트의 노출 폭과 고리 높이를 따로 확인하는 법"}],
     "paragraphs": [
       "체인 자체의 위치와 목 주변의 답답함은 펜던트가 없을 때 길이 선택에 크게 영향을 줍니다. 펜던트가 있는 경우에는 장식의 세로 길이와 무게에 따라 시선이 머무는 위치가 달라질 수 있으므로, 체인 길이와 함께 확인해야 합니다.",
       "우선 작은 펜던트는 42cm와 45cm를 비교해 볼 수 있습니다. 세로로 긴 펜던트나 존재감 있는 장식은 45cm와 50cm를 함께 대보는 방식이 실용적입니다. 최종 어울림은 펜던트의 실제 크기와 체인 구조까지 확인한 뒤 판단해야 합니다."
@@ -152,9 +153,9 @@ const gmHeroAlt = '42cm, 45cm, 50cm 길이의 금목걸이를 비교하는 모�
 const gmSourceNote = '목걸이 길이 분류와 착용 위치는 Jewelers of America 자료를 참고했으며, 금 순도 표시 확인 항목은 Federal Trade Commission의 소비자 안내를 참고했습니다. 42cm, 45cm, 50cm는 상담 시 비교하기 위한 실용적인 기준이며 개인별 착용 위치를 보장하는 수치는 아닙니다.'
 const gmSources = [
   {
-    "label": "Jewelers of America — Necklaces",
-    "url": "https://www.jewelers.org/buying-jewelry/jewelry-styles/necklaces",
-    "note": "목걸이 길이별 명칭과 일반적인 인치 범위, 목과 가슴에서의 착용 위치를 제시하는 국제 주얼리 업계 공식 기관 자료입니다."
+    "label": "Jewelers of America · Necklaces",
+    "url": "https://www.jewelers.org/find-a-jeweler/buying-guides/jewelry-styles/necklaces/",
+    "note": "길이에 따른 목걸이 명칭과 선택 기준을 소개합니다. 같은 길이도 체형에 따라 닿는 위치가 달라집니다."
   },
   {
     "label": "Federal Trade Commission — Buying Platinum, Gold, and Silver Jewelry",
@@ -199,8 +200,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {

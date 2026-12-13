@@ -7,7 +7,7 @@ const pageTitle = '금반지 얇아짐, 밴드 보강 수리 상담 기준 | 귀
 const pageDescription = '금반지 손바닥 쪽이 얇아지거나 반복해서 휘면 밴드의 남은 두께와 손상 범위를 확인하세요. 보강·부분 교체 상담 기준, 견적과 사진 준비, 종로 귀족 문의 방법을 안내합니다.'
 const ogImage = `${siteConfig.url}/Image/guide/thin-gold-ring-shank-repair-hero.webp`
 const publishedAt = '2026-11-15'
-const updatedAt = ''
+const updatedAt = '2026-12-12'
 const faqItems = [
   {
     "question": "금반지 아래쪽이 얇아져도 보강할 수 있나요?",
@@ -45,6 +45,7 @@ const sections: Array<{
   {
     "title": "금반지 아래쪽이 얇아졌다면 무엇을 확인하나요?",
     "paragraphs": [
+      "손바닥 쪽이 평평하게 눌렸는지, 금속이 닳아 얇아졌는지는 정면 한 장만으로 구별하기 어렵습니다. 반지를 같은 방향으로 세워 옆면과 밑면을 찍고, 폭이 가장 좁은 곳과 그 양옆이 함께 나오게 해주세요. 사진은 상담용이며 남은 두께와 보강 범위는 실물로 확인합니다.",
       "손가락을 감싸는 반지의 고리 부분을 밴드 또는 생크라고 부릅니다. 반지를 벗어 옆면에서 보았을 때 손바닥에 닿는 아래쪽이 얼마나 남아 있는지, 양옆으로 이어지는 부분과 비교해 보세요. 원래 아래로 갈수록 가늘어지는 디자인인지 살펴볼 수 있도록 구매 당시 사진이 있으면 함께 준비합니다.",
       "Stuller의 반지 수리 안내는 오랜 착용으로 밴드의 가장 아래쪽이 얇아질 수 있다고 설명합니다. “아래쪽이 가늘어졌다”, “같은 곳이 다시 휜다”, “작은 틈이 보인다”처럼 현재 보이는 변화를 적어 주세요. 사진을 보고 마모의 깊이나 수리 방식을 확정하기 어려운 부분은 실물로 확인합니다.",
       "밴드가 얇아 보이는 상태와 표면 색이 달라진 상태를 각각 보여 주세요. 색 변화가 함께 있으면 소재 표시와 도금 이력도 확인할 수 있습니다. 손으로 눌러 강도를 시험하거나 벌어진 부위를 맞추기 전에 현재 모양을 그대로 촬영하는 편이 좋습니다."
@@ -246,7 +247,6 @@ useHead({
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
         author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
-        reviewedBy: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: gmReviewedBy, url: siteConfig.url },
         publisher: {
           '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url,
           logo: { '@type': 'ImageObject', url: siteConfig.url + '/favicon.svg' },
@@ -292,5 +292,40 @@ useHead({
     :related-links="relatedLinks"
     :source-note="gmSourceNote"
     :sources="gmSources"
-  />
+  >
+    <template #section-example="{ index }">
+      <figure v-if="index === 0" class="shank-views">
+        <div>
+          <svg viewBox="0 0 120 108" fill="none" aria-hidden="true">
+            <circle cx="60" cy="52" r="39" stroke="currentColor" stroke-width="7"/>
+            <path d="M33 87 Q60 105 87 87" stroke="#f5f0e6" stroke-width="2" stroke-dasharray="3 3"/>
+          </svg>
+          <strong>정면</strong><span>전체 모양</span>
+        </div>
+        <div>
+          <svg viewBox="0 0 120 108" fill="none" aria-hidden="true">
+            <path d="M48 13 Q35 52 49 91 L71 91 Q85 52 72 13 Z" stroke="currentColor" stroke-width="3"/>
+            <path d="M34 86 H46 M74 86 H86 M34 81 V91 M86 81 V91" stroke="#f5f0e6" stroke-width="2"/>
+          </svg>
+          <strong>밑면</strong><span>닳은 구간의 폭</span>
+        </div>
+        <div>
+          <svg viewBox="0 0 120 108" fill="none" aria-hidden="true">
+            <ellipse cx="60" cy="51" rx="25" ry="40" stroke="currentColor" stroke-width="3"/>
+            <path d="M60 11 C106 9 106 93 60 91 M60 18 C84 18 84 87 60 87 C35 87 35 18 60 18Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M38 98 H82" stroke="#f5f0e6" stroke-width="2" stroke-dasharray="3 3"/>
+          </svg>
+          <strong>비스듬한 옆면</strong><span>양옆과 두께 차이</span>
+        </div>
+        <figcaption>상담 사진을 찍을 방향을 그린 예시입니다. 반지를 구부리거나 눌러 확인하지 마세요.</figcaption>
+      </figure>
+    </template>
+  </GuideArticleView>
 </template>
+
+<style scoped>
+.shank-views { margin: 24px 0; padding: 16px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; border-block: 1px solid rgba(201,162,39,.4); }
+.shank-views div { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 14px; line-height: 1.5; word-break: keep-all; }
+.shank-views svg { width: 100%; max-width: 132px; color: #dfc487; }
+.shank-views figcaption { grid-column: 1 / -1; color: #cfc6b9; font-size: 14px; line-height: 1.7; }
+</style>

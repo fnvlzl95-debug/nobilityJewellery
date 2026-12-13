@@ -129,9 +129,9 @@ const gmHeroAlt = '아기 이름과 날짜 각인을 준비한 돌반지 주문�
 const gmSourceNote = '주문제작 장신구에 여러 제작 작업이 포함될 수 있다는 일반적인 설명은 아래의 승인 출처를 참고했습니다. 귀족 돌반지의 최소 제작 기간과 정확한 수령일 안내 방식은 사업자 제공 사실을 바탕으로 작성했습니다.'
 const gmSources = [
   {
-    "label": "Jewelers of America Bench and Manufacturing Jeweler",
-    "url": "https://www.jewelers.org/jewelry-careers/career-pathways/bench-manufacturing-jeweler",
-    "note": "주문제작 장신구에 설계, 가공, 주조, 세팅, 연마 등 여러 제작 작업이 포함될 수 있음을 설명합니다."
+    "label": "Jewelers of America · Bench Jeweler",
+    "url": "https://www.jewelers.org/career-development/careers-guide/career-pathways/bench-jeweler/",
+    "note": "세공사의 제작·수리 업무 범위를 설명합니다. 귀족의 제작 기간은 매장 주문 안내를 기준으로 합니다."
   }
 ]
 // guide-manager:data:end
@@ -171,8 +171,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {

@@ -74,10 +74,26 @@ test('보호 가이드 2개는 진단되지만 수정 작업 생성은 차단한
   assert.throws(() => audits.createUpdate('gold-one-don-gram'), /보호 가이드/);
 });
 
-test('사용자 수정 계획은 지원되는 활성 범위와 존재하는 내부 링크를 저장한다', () => {
-  const item = audits.report().rows.map(row => audits.detail(row.slug))
-    .find(candidate => !candidate.snapshot.guide.isCustom && !candidate.snapshot.guards.recentObservationHold);
-  assert.ok(item, '관찰기간이 끝난 일반 가이드가 필요합니다');
+// A template migration can update every guide on the same day. Model a single
+// older checkout for the editing tests and keep the actual D+31 guard in use.
+function measuredGuideAfterObservation(t) {
+  const sample = 'gold-filled-vermeil-plated-difference';
+  const read = inventory.getGuide;
+  t.mock.method(inventory, 'getGuide', (slug, options) => {
+    const guide = read(slug, options);
+    if (slug !== sample || !guide) return guide;
+    return { ...guide, repositoryChangedAt: guide.updatedAt || guide.publishedAt };
+  });
+  audits.scanAll();
+  const item = audits.detail(sample);
+  assert.equal(item.snapshot.guide.isCustom, false);
+  assert.equal(item.snapshot.guards.recentObservationHold, false);
+  assert.ok(item.snapshot.guards.daysSinceChange >= 31);
+  return item;
+}
+
+test('사용자 수정 계획은 지원되는 활성 범위와 존재하는 내부 링크를 저장한다', (t) => {
+  const item = measuredGuideAfterObservation(t);
   const slug = item.guideSlug;
   const saved = audits.savePlan(slug, {
     ...item.plan,
@@ -117,6 +133,8 @@ test('성과가 강한 스니펫은 Terra 제안이 있어도 제목 변경을 �
 test('네이버 1~3위 페이지는 Google CTR과 별개로 제목 변경을 보호한다', () => {
   const item = audits.detail('gold-necklace-repair-time');
   const mock = structuredClone(item);
+  // 네이버 제목 보호만 격리한다. 신규·수정 글 전체 보호는 바로 다음 테스트에서 검증한다.
+  mock.snapshot.guards.recentObservationHold = false;
   mock.snapshot.guards.keepSnippet = false;
   mock.snapshot.guards.keepNaverSnippet = true;
   mock.snapshot.guards.naverRank = 1;
@@ -184,12 +202,8 @@ test('공식 출처가 없는 기존 글은 본문 보강과 분리해 출처 �
 });
 
 test('최신 AI 진단이 없는 계획은 현재 지표 검토 확인과 정확한 fingerprint 후에만 수정 작업을 만든다', (t) => {
-  const candidate = audits.report().rows
-    .map((row) => audits.detail(row.slug))
-    .find((item) => !item.snapshot.guide.isCustom
-      && !item.snapshot.guards.recentObservationHold
-      && item.plan.changes.some((entry) => entry.enabled));
-  assert.ok(candidate, '현재 수정 가능한 비보호 가이드가 필요합니다');
+  const candidate = measuredGuideAfterObservation(t);
+  assert.ok(candidate.plan.changes.some((entry) => entry.enabled));
   const slug = candidate.guideSlug;
   audits.savePlan(slug, {
     ...candidate.plan,

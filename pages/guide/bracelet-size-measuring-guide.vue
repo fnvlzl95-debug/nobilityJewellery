@@ -162,7 +162,7 @@ const gmArticleKeyword = '팔찌 사이즈 재는 법'
 const gmInquiryType = 'custom' as const
 const gmInquiryTopic = '팔찌 손목 둘레와 완성 길이 상담'
 const gmHeroAlt = '줄자로 손목 둘레를 측정하고 체인 팔찌와 폐쇄형 뱅글의 측정 차이를 비교하는 모습'
-const gmSourceNote = '팔찌의 손목 측정, 편안한 착용감, 손을 통과하는 뱅글의 측정 방식은 아래 승인된 공식 자료를 바탕으로 정리했습니다. 제품별 사이즈와 여유 길이는 구조와 판매처 기준에 따라 달라질 수 있습니다.'
+const gmSourceNote = '팔찌의 손목 측정, 편안한 착용감, 손을 통과하는 뱅글의 측정 방식은 아래 기관과 업계의 자료를 바탕으로 정리했습니다. 제품별 사이즈와 여유 길이는 구조와 판매처 기준에 따라 달라질 수 있습니다.'
 const gmSources = [
   {
     "label": "GIA 4Cs — Tennis Bracelet Buying Guide",
@@ -175,9 +175,9 @@ const gmSources = [
     "note": "손을 통과해 착용하는 뱅글은 일반 팔찌와 달리 손에 맞는 크기가 필요함을 설명합니다."
   },
   {
-    "label": "University of Wisconsin Extension — Best Crafts Email Roundtable",
-    "url": "https://columbia.extension.wisc.edu/files/2010/10/Best-Crafts-Email-Roundtable-74-pp1.pdf",
-    "note": "엄지를 접은 상태에서 손의 가장 넓은 부분을 측정하는 방법을 안내합니다."
+    "label": "Jewelers Mutual · 팔찌와 뱅글 사이즈 재는 법",
+    "url": "https://www.jewelersmutual.com/resources/individuals/bracelet/how-to-measure-bracelet-size",
+    "note": "열리지 않는 뱅글은 엄지를 안으로 접고 손의 가장 넓은 부분 둘레를 재는 방법을 안내합니다."
   }
 ]
 // guide-manager:data:end
@@ -218,8 +218,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {

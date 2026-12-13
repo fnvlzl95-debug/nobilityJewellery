@@ -102,6 +102,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   let naverReady = false
   let lastNaverPath = ''
+  let waitingPageViews = 0
   const pendingNaverEvents: string[] = []
   const naverNames = new Set(['KakaoClick', 'PhoneClick', 'InquiryClick', 'MapClick', 'FormStart', 'LeadAccepted', 'GuideToService'])
   window.ngTrackNaverEvent = (name) => {
@@ -130,6 +131,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     window.gtag?.('config', siteConfig.analytics.ga4, { ...page, send_page_view: false })
     window.gtag?.('event', 'page_view', page)
     window.fbq?.('track', 'PageView')
+    if (!naverReady) waitingPageViews++
     naverPageView()
     contentView()
     lastPath = path
@@ -157,6 +159,12 @@ export default defineNuxtPlugin((nuxtApp) => {
         if (!active()) { pendingNaverEvents.length = 0; return }
         window.wcs?.inflow?.(siteConfig.domain)
         naverReady = true
+        // wcs_do reads the current URL. Never replay earlier routes as visits
+        // to the current page. Record only the aggregated measurement gap.
+        if (waitingPageViews > 1) {
+          window.gtag?.('event', 'naver_page_view_gap', { missed_views: waitingPageViews - 1 })
+        }
+        waitingPageViews = 0
         naverPageView()
         for (const name of pendingNaverEvents.splice(0)) window.ngTrackNaverEvent?.(name)
       })

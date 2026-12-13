@@ -11,6 +11,7 @@ colors:
   champagne: "#f5e6cc"
   white: "#f5f0e6"
   gray: "#8d857a"
+  text-muted: "#bdb4a8"
   gray-dark: "#544d46"
   gray-darker: "#3a342f"
   surface-raised: "rgba(245, 240, 230, 0.02)"
@@ -31,163 +32,163 @@ colors:
   kakao-label: "#3C1E1E"
 typography:
   numeral-hero:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(120px, 25vw, 200px)"
     fontWeight: 300
     lineHeight: 1
     letterSpacing: "normal"
   numeral-watermark:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(100px, 20vw, 200px)"
     fontWeight: 300
     lineHeight: 1
     letterSpacing: "normal"
   display-statement:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(48px, 8vw, 80px)"
     fontWeight: 300
     lineHeight: 1.05
     letterSpacing: "-0.02em"
   display-xl:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(36px, 6vw, 56px)"
     fontWeight: 300
     lineHeight: 1.15
     letterSpacing: "-0.02em"
   display-contact:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(36px, 6vw, 52px)"
     fontWeight: 300
     lineHeight: 1.15
     letterSpacing: "-0.02em"
   display-lg:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(32px, 5vw, 48px)"
     fontWeight: 300
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   display-md:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(36px, 4vw, 48px)"
     fontWeight: 300
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   display-faq:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(32px, 5vw, 44px)"
     fontWeight: 300
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   display:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(30px, 4vw, 44px)"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.01em"
   display-sub:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(28px, 5vw, 40px)"
     fontWeight: 400
     lineHeight: 1.25
     letterSpacing: "-0.01em"
   display-error:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(24px, 5vw, 36px)"
     fontWeight: 300
     lineHeight: 1.3
     letterSpacing: "0.05em"
   display-section:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(24px, 3vw, 32px)"
     fontWeight: 400
     lineHeight: 1.3
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(26px, 3vw, 38px)"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.01em"
   title-guide:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(22px, 4vw, 30px)"
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: "-0.01em"
   title-sub:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "clamp(16px, 2vw, 22px)"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "normal"
   heading-xl:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "36px"
     fontWeight: 300
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   heading-lg:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "32px"
     fontWeight: 300
     lineHeight: 1.25
     letterSpacing: "-0.01em"
   heading:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "28px"
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "-0.01em"
   subheading:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "24px"
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: "-0.01em"
   section:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "22px"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "-0.01em"
   section-sm:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "20px"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "-0.01em"
   lead:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "18px"
     fontWeight: 400
     lineHeight: 1.7
     letterSpacing: "normal"
   reading:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.8
     letterSpacing: "normal"
   body-lg:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.7
     letterSpacing: "normal"
   body:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "normal"
   ui:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "normal"
   meta:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "13px"
     fontWeight: 400
     lineHeight: 1.5
@@ -199,13 +200,13 @@ typography:
     lineHeight: 1.5
     letterSpacing: "0.04em"
   fine:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "12px"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "0.04em"
   eyebrow:
-    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Noblesse UI, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Segoe UI, Malgun Gothic, Noto Sans KR, sans-serif"
     fontSize: "11px"
     fontWeight: 500
     lineHeight: 1.4
@@ -215,6 +216,8 @@ rounded:
 spacing:
   xs: "6px"
   sm: "10px"
+  action-gap: "12px"
+  inset: "16px"
   md: "20px"
   lg: "40px"
   xl: "80px"
@@ -265,7 +268,7 @@ components:
 
 - 바닥은 `black` `#1a1613`(웜블랙, 2026-11-14에 순수 검정 계열 `#0a0a0a`에서 변경). 카드/입력면처럼 살짝 떠 있는 면은 배경색을 바꾸지 않고 `surface-raised`(흰색 2% 알파)를 덮는다. 이미지 자리표시자만 `black-light` `#211d19`.
 - `gold` `#c9a227`은 **행동과 강조 전용**이다. 본문 텍스트에 쓰지 않는다. 호버 시 `gold-light` `#d4b44a`로 올린다.
-- 텍스트 위계는 `white` `#f5f0e6`(웜화이트) → `gray` `#8d857a` 두 단계면 충분하다. `gray-dark`는 비활성·구분선급에만.
+- 본문은 `white` `#f5f0e6`, 밝은 카드 위의 작은 보조문은 `text-muted` `#bdb4a8`를 쓴다. `gray` `#8d857a`는 실제 바탕과 4.5 대 1을 넘을 때만 쓴다. `gray-dark`는 구분선에 쓴다.
 - `champagne` `#f5e6cc`는 골드보다 부드러운 강조가 필요할 때만 쓰는 예비 색이다.
 - 경계선은 색이 아니라 알파다: 중립 `hairline`(흰색 8%), 골드 강조 `gold-hairline`(골드 35%).
 - 사진 위에 UI를 얹을 때만 `scrim`(`rgba(26, 22, 19, 0.62)`)을 쓴다. 순수 검정이 아니라 `black` `#1a1613` 기반이라 페이지 바닥과 같은 온도로 가라앉는다. 카드의 `+N` 배지와 상세 페이지 확대 버튼이 이걸 공유한다. 사진 위가 아닌 곳에는 쓰지 않는다 — 떠 있는 면은 `surface-raised`다. 그림자·텍스트 그림자처럼 옅게 깔 때는 `scrim-soft`(30%).
@@ -284,7 +287,7 @@ components:
 
 ## Typography
 
-Pretendard Variable 한 서체로 전부 처리한다. 세리프를 섞지 않는다 — 위계는 **크기·굵기·자간**으로만 만든다.
+Pretendard Variable 1.3.9에서 사용 글자를 추려 만든 **Noblesse UI**를 자체 제공한다. 홈, 서비스, 목록·작품, 추가 콘텐츠에 쓰이는 글자를 서로 겹치지 않는 WOFF2 파일에 둔다. 가이드의 긴 본문은 기기에 설치된 Pretendard 또는 시스템 고딕체로 읽도록 `components/GuideArticleView.vue`에 별도 지정한다. 위계는 크기와 굵기, 자간으로 만든다. 글꼴과 간격의 실제 기준은 `assets/css/main.css`와 `assets/css/fonts.css`에서 확인한다.
 
 타입은 두 층으로 갈린다. **UI 텍스트는 고정 px 램프**, **제목은 `clamp()` 유동 스케일**이다. 새 값을 만들기 전에 이미 있는 단계를 먼저 찾는다.
 
@@ -310,7 +313,7 @@ Pretendard Variable 한 서체로 전부 처리한다. 세리프를 섞지 않�
 - `mono` 13px는 문의 접수번호처럼 **식별자·수치**에만 쓴다. '기술적으로 보이려고' 쓰지 않는다.
 - `ui` 14px는 이 코드베이스에서 가장 많이 쓰는 크기다(90곳). 버튼·라벨·정의목록 값처럼 화면을 채우는 UI 텍스트의 기본값.
 - `meta` 13px + 0.16em 자간은 수량·상태·영문 부제. `fine` 12px는 칩·캡션.
-- `eyebrow` 11px / 0.2em는 기존 화면(`.gallery-label`, `.category-label`)에 남아 있는 라벨 스타일이다. **신규 화면에는 새로 도입하지 않는다** — 제목이 스스로 서게 두고, 위치 정보가 필요하면 breadcrumb를 쓴다.
+- `eyebrow` 11px / 0.2em는 기존 화면(`.category-label`)에 남아 있는 라벨 스타일이다. **신규 화면에는 새로 도입하지 않는다** — 제목이 스스로 서게 두고, 위치 정보가 필요하면 breadcrumb를 쓴다.
 - 한글 조판 규칙이 전역에 걸려 있다: `word-break: keep-all`(어절 단위 줄바꿈), 제목 `text-wrap: balance`, 본문 `text-wrap: pretty`. 새 컴포넌트에서 이걸 덮어쓰지 않는다.
 
 ## Layout
@@ -365,5 +368,5 @@ Pretendard Variable 한 서체로 전부 처리한다. 세리프를 섞지 않�
 - 12px 미만 글자를 쓰지 않는다. 유일한 예외가 `eyebrow` 11px인데, 대문자 라틴 + 0.2em 자간이라 명목 크기보다 크게 읽히는 경우에만이다. 한글에는 쓰지 않는다.
 - 레이아웃 속성(`width`·`height`·`top`·`left`)을 트랜지션하지 않는다. `transform`과 `opacity`만 애니메이션한다.
 - **가격·중량·석수 같은 수치를 화면에 적지 않는다.** 금시세 연동이라 상담에서만 안내한다 (`PRODUCT.md` 참조).
-- 세리프나 장식 서체를 섞지 않는다. Pretendard 하나로 끝낸다.
+- 세리프나 장식 서체를 섞지 않는다. Noblesse UI 한 서체를 사용한다.
 - 새 아이콘/애니메이션 라이브러리를 추가하지 않는다. Lenis와 인라인 SVG로 충분하다.

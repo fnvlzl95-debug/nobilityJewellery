@@ -7,6 +7,7 @@ const pageTitle = '금목걸이 수리 기간, 맡기기 전에 꼭 확인할 �
 const pageDescription = '금목걸이 수리 기간은 끊어짐, 잠금장치 교체, 체인 연장, 광택 포함 여부에 따라 달라져요. 맡기기 전 일정 잡는 법을 정리했습니다.'
 const ogImage = `${siteConfig.url}/Image/necklace/NC0301.webp`
 const publishedAt = '2026-03-30'
+const updatedAt = '2026-12-12'
 const faqItems = [
   {
     question: '금목걸이 수리는 당일에도 가능한가요?',
@@ -55,10 +56,10 @@ useHead({
         description: pageDescription,
         image: ogImage,
         datePublished: publishedAt,
-        dateModified: publishedAt,
+        dateModified: updatedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -82,11 +83,17 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="귀족의 매장 상담과 작업 절차를 기준으로 정리했습니다. 개별 제품의 조건은 상담할 때 다시 확인하세요."
+    :sources="[
+      { label: '귀족 · 수리 접수와 사진 상담', url: 'https://noblessegold.com/repair', note: '접수일과 완료일은 다를 수 있습니다. 체인과 잠금장식 상태를 확인한 뒤 가능 일정을 안내합니다.' },
+    ]"
     category="기간"
+    inquiry-type="repair"
     keyword="금목걸이 수리 기간"
     title="금목걸이 수리 기간, 맡기기 전에 꼭 확인할 것"
-    lead="금목걸이 수리는 같은 끊어짐처럼 보여도 실제로는 체인 상태, 잠금장치, 보강 범위에 따라 기간이 크게 달라집니다. 급하게 필요한 일정이 있다면 맡기기 전에 어떤 정보를 알려줘야 하는지 먼저 정리해두시는 것이 좋습니다."
+    lead="목걸이 전체와 손상 부위 사진, 수령 희망일을 먼저 보내주세요. 접수일과 완료일은 다를 수 있습니다. 금목걸이 수리는 같은 끊어짐처럼 보여도 실제로는 체인 상태, 잠금장치, 보강 범위에 따라 기간이 크게 달라집니다. 급하게 필요한 일정이 있다면 맡기기 전에 어떤 정보를 알려줘야 하는지 먼저 정리해두시는 것이 좋습니다."
     :published-at="publishedAt"
+    :updated-at="updatedAt"
     :hero-image="`${siteConfig.url}/Image/necklace/NC0301.webp`"
     hero-alt="금목걸이 수리 상담"
     :quick-answers="[

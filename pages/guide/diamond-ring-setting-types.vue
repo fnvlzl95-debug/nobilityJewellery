@@ -175,9 +175,9 @@ const gmSources = [
     "note": "프롱·베젤·파베·채널 등 대표 반지 세팅의 구조와 특징을 설명합니다. 확인일: 2026-08-25."
   },
   {
-    "label": "Jewelers of America Ring Styles",
-    "url": "https://www.jewelers.org/buying-jewelry/jewelry-styles/rings",
-    "note": "반지 스타일과 세팅을 제품 선택 관점에서 설명하는 업계 협회 자료입니다. 확인일: 2026-08-25."
+    "label": "Jewelers of America · Rings",
+    "url": "https://www.jewelers.org/find-a-jeweler/buying-guides/jewelry-styles/rings/",
+    "note": "반지의 디자인과 보석을 고정하는 세팅 방식의 차이를 살펴볼 수 있습니다."
   }
 ]
 // guide-manager:data:end
@@ -217,8 +217,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {

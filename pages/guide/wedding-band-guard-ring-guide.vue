@@ -82,6 +82,7 @@ const sections = [
   },
   {
     "title": "소재·색상·보석 배열을 비교하는 법",
+    "links": [{"to": "/guide/eternity-ring-half-full-selection", "label": "가드링 양옆까지 보석을 넣을 때 비교할 하프·풀 세팅"}],
     "paragraphs": [
       "같은 골드 색상과 비슷한 표면 마감을 고르면 하나의 세트처럼 보일 수 있습니다. 색상이나 광택을 다르게 고르면 레이어드 선이 더 분명해집니다. 실제 금 함량, 표면 처리, 보석 세팅 사양은 주문서 또는 제품 설명으로 확인한 뒤 비교하세요.",
       "보석이 있는 가드링은 보석의 크기, 배열 범위, 세팅 높이를 메인 반지와 함께 봅니다. 손가락 정면 일부에만 보석을 둔 형태와 둘레를 따라 이어지는 형태는 보이는 인상과 옆면 구조가 다를 수 있습니다. 원하는 반짝임뿐 아니라 옆 손가락에 닿는 느낌도 착용해 보고 판단하세요.",
@@ -180,9 +181,9 @@ const gmSources = [
     "note": "약혼반지와 웨딩밴드를 함께 착용할 때의 조합과 개인 선택을 설명하는 자료입니다."
   },
   {
-    "label": "Jewelers of America Ring Styles",
-    "url": "https://www.jewelers.org/buying-jewelry/jewelry-styles/rings",
-    "note": "반지의 구조와 스타일을 비교하는 업계 협회 자료입니다."
+    "label": "Jewelers of America · Rings",
+    "url": "https://www.jewelers.org/find-a-jeweler/buying-guides/jewelry-styles/rings/",
+    "note": "반지의 디자인과 보석을 고정하는 세팅 방식의 차이를 살펴볼 수 있습니다."
   }
 ]
 // guide-manager:data:end
@@ -223,8 +224,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {

@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { storeDetails } from '~/utils/store-schema'
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { siteConfig } from '~/config/site'
 import { buildBreadcrumbJsonLd } from '~/utils/seo'
-import { getItemBySlug } from '~/data/gallery-items'
-import { cleanPublicPath, takeInquiryTopic } from '~/utils/analytics-policy'
+import { getItemBySlug, categories } from '~/data/gallery-items'
+import { cleanPublicPath, normalizeAnalyticsContactUrl, takeInquiryTopic } from '~/utils/analytics-policy'
 
 type InquiryType = 'wholesale' | 'custom' | 'repair' | 'other'
 type InquirySource = 'home' | 'gallery' | 'guide_article' | 'service'
@@ -48,16 +49,10 @@ useHead({
             streetAddress: siteConfig.address.street,
             addressLocality: siteConfig.address.city,
             addressRegion: siteConfig.address.region,
+            postalCode: siteConfig.address.postalCode,
             addressCountry: siteConfig.address.country
           },
-          openingHoursSpecification: [
-            {
-              '@type': 'OpeningHoursSpecification',
-              dayOfWeek: siteConfig.hours.days,
-              opens: siteConfig.hours.open,
-              closes: siteConfig.hours.close
-            }
-          ],
+          ...storeDetails(siteConfig),
           geo: {
             '@type': 'GeoCoordinates',
             latitude: siteConfig.geo.latitude,
@@ -108,9 +103,20 @@ const parseQueryType = (): InquiryType | '' => {
   return inquiryTypes.some((item) => item.value === type) ? (type as InquiryType) : ''
 }
 
+const serviceTopics: Record<string, string> = {
+  '/custom': '주문제작', '/repair': '수리·세공', '/wholesale': '도매 상담',
+  '/wedding': '결혼예물 구성·일정', '/couple-ring': '커플링 제작', '/baby-gold': '돌 선물', '/buy-gold': '금·은 매입',
+}
+
 const parseQuerySource = (): InquirySource | '' => {
   const source = getQueryValue(route.query.source)
   if (source === 'wedding_overview') return 'service'
+  if (!source) {
+    const path = cleanPublicPath(getQueryValue(route.query.from))
+    if (path === '/gallery' || path.startsWith('/gallery/')) return 'gallery'
+    if (path.startsWith('/guide/')) return 'guide_article'
+    if (serviceTopics[path]) return 'service'
+  }
   return source === 'home' || source === 'gallery' || source === 'guide_article' || source === 'service'
     ? source
     : ''
@@ -118,25 +124,46 @@ const parseQuerySource = (): InquirySource | '' => {
 
 const restoreInquiryTopic = () => {
   if (import.meta.server) return
-  let storage: Storage | undefined
-  try { storage = window.sessionStorage } catch { /* optional context */ }
-  const topic = takeInquiryTopic(getQueryValue(route.query.type), getQueryValue(route.query.from), storage, route.fullPath)
-  if (topic) formData.value.topic = topic
+  const form = formData.value
+  // Only legacy links need temporary storage. A clean link must never inherit
+  // a previous draft's topic, even when its path and type happen to match.
+  if (getQueryValue(route.query.topic)) {
+    // A legacy URL can mount while location.replace is pending. Only the
+    // destination should restore context or fetch the guide catalogue.
+    if (normalizeAnalyticsContactUrl(route.fullPath) !== route.fullPath) return
+    let storage: Storage | undefined
+    try { storage = window.sessionStorage } catch { /* optional context */ }
+    const topic = takeInquiryTopic(getQueryValue(route.query.type), getQueryValue(route.query.from), storage, route.fullPath)
+    if (topic) { form.topic = topic; return }
+  }
+  if (inquiryProduct.value) form.topic = inquiryProduct.value.title
+  else if (form.sourcePath === '/gallery') {
+    const collection = getQueryValue(route.query.collection)
+    form.topic = categories.find(item => item.id === collection)?.label || '갤러리 상담'
+  } else if (form.sourcePath.startsWith('/guide/')) {
+    // Only an article referral needs to load the guide catalogue.
+    void import('~/data/guide-posts').then(({ guidePosts }) => {
+      if (formData.value !== form) return
+      const post = guidePosts.find(post => post.path === form.sourcePath)
+      if (post) form.topic = post.keyword || post.title
+    }).catch(() => { /* the type and return path still work offline */ })
+  } else if (!form.topic && serviceTopics[form.sourcePath]) form.topic = serviceTopics[form.sourcePath]
 }
-const buildInitialFormData = () => ({
+const buildInitialFormData = (withQuery = true) => ({
   name: '',
   phone: '',
-  type: parseQueryType(),
+  type: withQuery ? parseQueryType() : '',
   message: '',
   consent: false,
-  source: parseQuerySource(),
-  topic: inquiryTypes.find(item => item.value === getQueryValue(route.query.topic))?.label || '',
-  sourcePath: cleanPublicPath(getQueryValue(route.query.from)),
+  source: withQuery ? parseQuerySource() : '',
+  topic: withQuery ? inquiryTypes.find(item => item.value === getQueryValue(route.query.topic))?.label || '' : '',
+  sourcePath: withQuery ? cleanPublicPath(getQueryValue(route.query.from)) : '',
   discoverySource: '',
   honeypot: '',
 })
 
-const formData = ref(buildInitialFormData())
+// /contact is pre-rendered once without a query. Restore context after hydration.
+const formData = ref(buildInitialFormData(false))
 
 const isSubmitting = ref(false)
 const isSubmitted = ref(false)
@@ -201,6 +228,7 @@ watch(() => route.hash, (hash) => {
 })
 
 onMounted(() => {
+  formData.value = buildInitialFormData()
   restoreInquiryTopic()
   if (route.hash === '#inquiry-form') nextTick(focusInquiryForm)
   window.addEventListener('scroll', handleScroll, { passive: true })
@@ -345,9 +373,9 @@ const handleSubmit = async () => {
                 </li>
               </ul>
               <p class="prep-links">
-                자주 묻는 내용은 <NuxtLink to="/faq">FAQ</NuxtLink>와
-                <NuxtLink to="/guide/couple-ring-14k-18k-price-difference">가격 가이드</NuxtLink>,
-                <NuxtLink to="/guide/wedding-ring-production-time">제작기간 가이드</NuxtLink>에서
+                자주 묻는 내용은 <NuxtLink to="/faq" prefetch-on="interaction">FAQ</NuxtLink>와
+                <NuxtLink to="/guide/couple-ring-14k-18k-price-difference" prefetch-on="interaction">가격 가이드</NuxtLink>,
+                <NuxtLink to="/guide/wedding-ring-production-time" prefetch-on="interaction">제작기간 가이드</NuxtLink>에서
                 미리 확인하실 수 있습니다.
               </p>
             </div>
@@ -865,7 +893,7 @@ select.form-input { color-scheme: dark; }
 .form-heading > span {
   display: block;
   margin-bottom: 10px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.2em;

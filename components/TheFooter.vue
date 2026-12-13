@@ -28,10 +28,11 @@ const footerLinks = [
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-top">
-        <NuxtLink to="/" class="footer-brand">귀족</NuxtLink>
+        <NuxtLink to="/" class="footer-brand" prefetch-on="interaction">귀족</NuxtLink>
         <div class="footer-nav">
           <NuxtLink
             v-for="link in footerLinks"
+            prefetch-on="interaction"
             :key="link.to"
             :to="link.to"
           >
@@ -45,7 +46,7 @@ const footerLinks = [
       </div>
       <div class="footer-bottom">
         <span class="copyright">© 2026 귀족. All rights reserved.</span>
-        <NuxtLink to="/privacy" class="privacy-link">개인정보처리방침</NuxtLink>
+          <NuxtLink to="/privacy" class="privacy-link" prefetch-on="interaction">개인정보처리방침</NuxtLink>
       </div>
     </div>
   </footer>

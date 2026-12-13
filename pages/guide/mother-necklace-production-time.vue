@@ -131,12 +131,12 @@ const gmArticleKeyword = '어머니 목걸이 제작 기간'
 const gmInquiryType = 'custom' as const
 const gmInquiryTopic = '어머니 목걸이 제작 기간'
 const gmHeroAlt = '어머니께 드릴 목걸이의 체인과 펜던트를 상담하는 모습'
-const gmSourceNote = '맞춤 주얼리의 제작 일정에 영향을 줄 수 있는 일반 요소와 제작 흐름은 승인된 GIA 자료를 참고했습니다. 재고, 작업 가능 여부, 포장, 배송과 특정 날짜 수령 가능 여부는 외부 자료로 일반화하지 않고 실제 상담으로 확인해야 합니다. 기간을 안내하거나 약속할 때에는 합리적인 근거가 필요하다는 원칙은 Federal Trade Commission 자료를 참고했습니다.'
+const gmSourceNote = '맞춤 주얼리의 제작 일정에 영향을 줄 수 있는 일반 요소와 제작 흐름은 GIA 교육 자료를 참고했습니다. 재고, 작업 가능 여부, 포장, 배송과 특정 날짜 수령 가능 여부는 외부 자료로 일반화하지 않고 실제 상담으로 확인해야 합니다. 기간을 안내하거나 약속할 때에는 합리적인 근거가 필요하다는 원칙은 Federal Trade Commission 자료를 참고했습니다.'
 const gmSources = [
   {
-    "label": "GIA Jewelry Design & Technology Program",
-    "url": "https://dev.gia.edu/gem-education/program-jewelry-design-technology",
-    "note": "주얼리 설계와 제조에 영향을 주는 시간, 크기, 스타일, 제작 방식 등의 요소를 설명합니다."
+    "label": "GIA · Jewelry Design & Technology",
+    "url": "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+    "note": "디자인과 제작 과정의 참고 자료입니다. 귀족의 실제 납기는 주문 상담에서 확인합니다."
   },
   {
     "label": "GIA Bench Tip: Discover the Benefits of CAD/CAM",
@@ -191,8 +191,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {

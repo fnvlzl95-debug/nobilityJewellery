@@ -1,10 +1,13 @@
 <script setup lang="ts">
 // 랜딩 페이지 전용 레이아웃
 // TheNavigation, TheFooter 자동 포함 (CustomCursor는 app.vue 전역)
+// Let the browser paint the visible service information first. Restore
+// normal layout at mount so anchor jumps do not depend on estimated sizes.
+const firstPaint = useInitialLayout()
 </script>
 
 <template>
-  <div class="page-landing">
+  <div class="page-landing" :class="{ 'landing-first-paint': firstPaint }">
     <a href="#main-content" class="skip-link">본문 바로가기</a>
     <TheNavigation />
 
@@ -17,6 +20,66 @@
 </template>
 
 <style>
+/* Keep the two service introductions from wrapping onto an extra line
+   while the webfont loads. Hangul advances are 0.8643em in Noblesse UI,
+   1em in Malgun Gothic, and 0.92em in Noto Sans KR. No extra downloads. */
+@font-face {
+  font-family: 'Noblesse Malgun';
+  src: local('Malgun Gothic'), local('맑은 고딕');
+  size-adjust: 86.43%;
+  unicode-range: U+AC00-D7A3;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noblesse Noto';
+  src: local('Noto Sans KR'), local('Noto Sans CJK KR');
+  size-adjust: 93.94%;
+  unicode-range: U+AC00-D7A3;
+  font-display: swap;
+}
+
+.page-landing :is(.custom-header, .repair-header) {
+  --font-display: 'Noblesse UI', 'Noblesse Malgun', 'Noblesse Noto', -apple-system,
+    BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  font-family: var(--font-display);
+}
+
+@media screen and (scripting: enabled) and (min-width: 1024px) {
+  .landing-first-paint:not(:has(:target)) .buy-header ~ :is(.guide-links-section, .process-section, .price-info-section, .consultation-next, .cta-section) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 320px;
+  }
+}
+
+@media screen and (scripting: enabled) {
+  .landing-first-paint:not(:has(:target)) .custom-header ~ :is(.types-section, .process-section, .materials-section, .advantages-section, .service-questions),
+  .landing-first-paint:not(:has(:target)) .repair-header ~ :is(.service-questions, .guide-cluster, .consultation-next) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--section-space);
+  }
+
+  .landing-first-paint .custom-header ~ .types-section { --section-space: 625px; }
+  .landing-first-paint .custom-header ~ .process-section { --section-space: 220px; }
+  .landing-first-paint .custom-header ~ .materials-section { --section-space: 600px; }
+  .landing-first-paint .custom-header ~ .advantages-section { --section-space: 142px; }
+  .landing-first-paint .custom-header ~ .service-questions { --section-space: 884px; }
+  .landing-first-paint .repair-header ~ .service-questions { --section-space: 680px; }
+  .landing-first-paint .repair-header ~ .guide-cluster { --section-space: 920px; }
+  .landing-first-paint .repair-header ~ .consultation-next { --section-space: 343px; }
+}
+
+@media screen and (max-width: 700px) {
+  .landing-first-paint .custom-header ~ .types-section { --section-space: clamp(1130px, 2100px - 180vw, 1450px); }
+  .landing-first-paint .custom-header ~ .process-section { --section-space: 450px; }
+  .landing-first-paint .custom-header ~ .materials-section { --section-space: 815px; }
+  .landing-first-paint .custom-header ~ .advantages-section { --section-space: 540px; }
+  .landing-first-paint .custom-header ~ .service-questions { --section-space: clamp(1000px, 2150px - 200vw, 1490px); }
+  .landing-first-paint .repair-header ~ .service-questions { --section-space: clamp(700px, 1840px - 210vw, 1100px); }
+  .landing-first-paint .repair-header ~ .guide-cluster { --section-space: 1760px; }
+  .landing-first-paint .repair-header ~ .consultation-next { --section-space: 440px; }
+}
+
 .page-landing {
   background: #1a1613;
   color: #f5f0e6;
@@ -59,7 +122,9 @@
   margin-bottom: 20px;
 }
 
-.page-landing .desc {
+/* Page-specific scoped rules must win regardless of the order in which
+   Nuxt loads the page and layout CSS on direct and client-side visits. */
+:where(.page-landing) .desc {
   font-size: 16px;
   font-weight: 300;
   line-height: 1.8;
@@ -79,7 +144,7 @@
   object-fit: cover;
 }
 
-.page-landing .section-title {
+:where(.page-landing) .section-title {
   font-size: 24px;
   font-weight: 300;
   color: #f5f0e6;
@@ -134,7 +199,7 @@
   margin-bottom: 16px;
 }
 
-.page-landing .why-item h3,
+:where(.page-landing) .why-item h3,
 .page-landing .advantage-item h3 {
   font-size: 18px;
   font-weight: 700;
@@ -154,7 +219,7 @@
 }
 
 /* 프로세스 그리드 */
-.page-landing .process-grid {
+:where(.page-landing) .process-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
@@ -162,13 +227,13 @@
 }
 
 @media (max-width: 800px) {
-  .page-landing .process-grid {
+  :where(.page-landing) .process-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 500px) {
-  .page-landing .process-grid {
+  :where(.page-landing) .process-grid {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -228,7 +293,7 @@
   margin-bottom: 12px;
 }
 
-.page-landing .step-title {
+:where(.page-landing) .step-title {
   font-size: 16px;
   font-weight: 700;
   color: #f5f0e6;
@@ -357,7 +422,7 @@
 .page-landing .materials-section,
 .page-landing .process-section,
 .page-landing .checklist-section,
-.page-landing .gallery-section,
+:where(.page-landing) .gallery-section,
 .page-landing .related-section,
 .page-landing .zodiac-section {
   margin-bottom: 80px;

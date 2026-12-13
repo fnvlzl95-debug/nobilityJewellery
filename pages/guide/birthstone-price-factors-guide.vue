@@ -113,6 +113,7 @@ const sections = [
   },
   {
     "title": "상담 전 비교 체크리스트",
+    "links": [{"to": "/guide/family-birthstone-ring-custom-order", "label": "같은 생월이 겹칠 때 탄생석 수와 배열 정하기"}],
     "paragraphs": [
       "탄생석을 맞춤 제작으로 상담할 때는 원하는 색상과 형태를 먼저 전달합니다. 이때 천연 여부와 처리 여부, 크기, 투명도, 연마 품질도 함께 알려주면 비교가 수월합니다.",
       "제품별 차이를 더 명확하게 이해하려면 예산을 먼저 정하기보다 같은 조건으로 비교할 항목을 정리하는 편이 좋습니다."
@@ -227,7 +228,6 @@ useHead({
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
         author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
-        reviewedBy: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: gmReviewedBy, url: siteConfig.url },
         publisher: {
           '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url,
           logo: { '@type': 'ImageObject', url: siteConfig.url + '/favicon.svg' },

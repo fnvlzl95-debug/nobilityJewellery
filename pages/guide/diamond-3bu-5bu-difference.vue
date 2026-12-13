@@ -166,8 +166,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -191,6 +191,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="이 글의 용어와 선택 기준은 아래 자료를 참고하세요. 귀족에서 상담할 때는 실제 제품의 사양과 희망 조건을 함께 확인합니다."
+    :sources="[
+      { label: 'GIA · 다이아몬드 캐럿 중량', url: 'https://4cs.gia.edu/en-us/blog/gia-diamond-grading-reports-understanding-carat-weight/', note: '캐럿은 보석의 중량을 나타냅니다. 실제로 보이는 크기를 비교할 때는 치수도 함께 확인하세요.' },
+    ]"
     category="가격"
     keyword="다이아 3부 5부 차이"
     inquiry-type="custom"

@@ -6,9 +6,10 @@ import * as Vue from 'vue'
 import { parse, compileScript, compileTemplate } from '@vue/compiler-sfc'
 import { renderToString } from '@vue/server-renderer'
 import { getGuideCluster, normalizeGuidePath } from '../data/guide-clusters.ts'
-import { getItemBySlug } from '../data/gallery-items.ts'
+import { getItemBySlug, categories } from '../data/gallery-items.ts'
+import { storeDetails } from '../utils/store-schema.ts'
 import { siteConfig } from '../config/site.ts'
-import { cleanPublicPath, rememberInquiryTopic, takeInquiryTopic } from '../utils/analytics-policy.ts'
+import { cleanPublicPath, normalizeAnalyticsContactUrl, rememberInquiryTopic, takeInquiryTopic } from '../utils/analytics-policy.ts'
 
 const text = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const transpile = source => ts.transpileModule(source, {
@@ -37,7 +38,7 @@ const guideCode = compileScript(descriptors['components/GuideClusterLinks.vue'],
 vm.runInNewContext(transpile(guideCode), {
   exports: guideExports, require: name => { assert.equal(name, 'vue'); return Vue },
   computed: Vue.computed, getGuideCluster, normalizeGuidePath,
-  useRoute: () => ({ fullPath: '/custom' }),
+  useRoute: () => ({ path: '/custom', fullPath: '/custom#guide-cluster-custom' }),
 })
 const renderGuides = async props => {
   const app = Vue.createSSRApp(guideExports.default, props)
@@ -48,6 +49,7 @@ const renderGuides = async props => {
 }
 const cluster = getGuideCluster('custom')
 const collapsed = await renderGuides({ clusterId: 'custom', initialVisible: 6 })
+assert.ok(!collapsed.includes('href="/custom"'), 'fragment navigation must not add a link to the current hub')
 assert.equal((collapsed.split('<details')[0].match(/<li>/g) || []).length, 6)
 assert.match(collapsed, /<details class="guide-cluster-more"><summary>/)
 assert.doesNotMatch(collapsed, /<details[^>]*\sopen(?:[\s=>])/)
@@ -60,7 +62,13 @@ assert.equal((expandedByDefault.match(/<li>/g) || []).length, cluster.links.leng
 const currentArticle = cluster.links[0].to
 const article = await renderGuides({ clusterId: 'custom', currentPath: currentArticle, initialVisible: 6 })
 assert.ok(!article.includes(`href="${currentArticle}"`))
-assert.equal((article.match(/<li>/g) || []).length, cluster.links.length - 1)
+// List items may carry a layout class. Check the complete rendered set of
+// destinations as well as the count, so a duplicate cannot mask a lost link.
+assert.equal((article.match(/<li\b[^>]*>/g) || []).length, cluster.links.length - 1)
+assert.deepEqual(
+  [...article.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => match[1]).sort(),
+  [cluster.hubPath, ...cluster.links.filter(link => link.to !== currentArticle).map(link => link.to)].sort(),
+)
 const smallCluster = await renderGuides({ clusterId: 'custom', initialVisible: cluster.links.length + 1 })
 assert.doesNotMatch(smallCluster, /<details/)
 
@@ -88,13 +96,19 @@ const storage = {
 }
 rememberInquiryTopic(`/contact?type=custom&source=gallery&topic=${encodeURIComponent(productTitle)}&from=${encodeURIComponent(productPath)}`, storage)
 const mounted = [], events = []
+const guidePath = '/guide/chain-ring-flexible-rigid-selection'
+const catalogueRequests = []
 const contactSource = withoutImports(descriptors['pages/contact.vue'].scriptSetup.content)
   .replaceAll('import.meta.server', 'false')
   + '\nexports.state = { formData, inquiryProduct, inquiryContext, inquiryFormRef, focusInquiryForm, isSubmitted };'
 const contactExports = {}
 const scope = Vue.effectScope()
 scope.run(() => vm.runInNewContext(transpile(contactSource), {
-  ...Vue, exports: contactExports, siteConfig, cleanPublicPath, takeInquiryTopic, getItemBySlug,
+  ...Vue, exports: contactExports, siteConfig, storeDetails, cleanPublicPath, normalizeAnalyticsContactUrl, takeInquiryTopic, getItemBySlug, categories,
+  require: name => {
+    catalogueRequests.push(name)
+    return { guidePosts: [{ path: guidePath, keyword: '체인 반지' }] }
+  },
   useRoute: () => route, useHead: () => {}, buildBreadcrumbJsonLd: () => ({}),
   useGtag: () => new Proxy({}, { get: (_, name) => (...args) => events.push([name, ...args]) }),
   onMounted: fn => mounted.push(fn), onUnmounted: () => {},
@@ -142,6 +156,25 @@ assert.equal(state.formData.value.name, '')
 assert.equal(state.formData.value.type, 'repair')
 assert.equal(state.formData.value.topic, '수리/세공')
 assert.equal(state.isSubmitted.value, false)
+
+// The document being replaced must not fetch a catalogue for the old title.
+// After the redirect, a saved title suffices. Clean links use the guide keyword.
+const legacyTitle = '체인 반지 상담 준비'
+route.query = { type: 'custom', source: 'guide_article', topic: legacyTitle, from: guidePath }
+route.fullPath = '/contact?' + new URLSearchParams(route.query)
+rememberInquiryTopic(route.fullPath, storage)
+await new Promise(setImmediate)
+assert.deepEqual(catalogueRequests, [], 'Do not start a catalogue request in the outgoing document')
+route.fullPath = normalizeAnalyticsContactUrl(route.fullPath)
+route.query = { ...route.query, topic: 'custom' }
+await new Promise(setImmediate)
+assert.equal(state.formData.value.topic, legacyTitle)
+assert.deepEqual(catalogueRequests, [])
+route.query = { type: 'custom', from: guidePath }
+route.fullPath = '/contact?' + new URLSearchParams(route.query)
+await new Promise(setImmediate)
+assert.deepEqual(catalogueRequests, ['~/data/guide-posts'])
+assert.equal(state.formData.value.topic, '체인 반지')
 scope.stop()
 
 const contact = text('pages/contact.vue')

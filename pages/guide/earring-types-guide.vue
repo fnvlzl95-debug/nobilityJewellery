@@ -171,8 +171,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -193,6 +193,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="이 글의 용어와 선택 기준은 아래 자료를 참고하세요. 귀족에서 상담할 때는 실제 제품의 사양과 희망 조건을 함께 확인합니다."
+    :sources="[
+      { label: 'Jewelers of America · 귀걸이 종류', url: 'https://www.jewelers.org/find-a-jeweler/buying-guides/jewelry-styles/earrings/', note: '귀걸이 형태와 디자인별 선택 기준을 비교할 수 있습니다.' },
+    ]"
     category="선택"
     keyword="귀걸이 종류"
     inquiry-type="custom"

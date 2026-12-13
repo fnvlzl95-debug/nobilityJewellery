@@ -7,7 +7,7 @@ const pageTitle = '한쪽 귀걸이 목걸이 리폼, 가능할까요? | 귀족'
 const pageDescription = '한쪽만 남은 귀걸이를 목걸이로 리폼하려면 장식·보석의 재사용 범위와 펜던트 연결 구조를 확인하세요. 종로 귀족에 보낼 사진, 체인 포함 견적과 최소 3주 주문제작 상담 순서를 안내합니다.'
 const ogImage = `${siteConfig.url}/Image/guide/single-earring-to-pendant-remodel-hero.webp`
 const publishedAt = '2026-11-12'
-const updatedAt = ''
+const updatedAt = '2026-12-12'
 const faqItems = [
   {
     "question": "귀걸이 한쪽만 있어도 목걸이 리폼을 상담할 수 있나요?",
@@ -88,6 +88,7 @@ const sections: Array<{
   {
     "title": "펜던트로 달았을 때의 방향과 뒷면을 확인하세요",
     "paragraphs": [
+      "사진 위에 펜던트의 위쪽이 될 곳을 표시해 보세요. 앞면을 살렸을 때 그 자리에 고리를 붙일 공간이 있는지, 침을 떼어낸 자리가 피부에 닿을지를 함께 묻는 편이 좋습니다. 고정이 어렵다면 보석만 옮기는 안과 따로 비교할 수 있습니다.",
       "귀에 붙어 있을 때 마음에 들던 모양을 목걸이에서도 어떻게 보이게 할지 정하세요. 물방울이나 길쭉한 장식은 위아래를, 비대칭 장식은 정면에서 보여 주고 싶은 방향을 사진에 표시할 수 있습니다. 체인을 거는 위치를 정할 때 이 방향을 함께 전달합니다.",
       "목걸이로 사용하면 장식의 뒷면이 피부나 옷에 닿을 수 있으므로, 기존 침·클립을 처리한 자리와 돌출 부분의 마감도 확인하세요. 보석 뒷부분의 높이, 장식이 흔들리거나 기울어지는 정도는 상담 중 확인할 항목입니다. 완성품 수령 때는 실제로 걸어 보고 원하는 방향과 착용감이 맞는지 살펴보세요.",
       "사용할 체인이 있다면 함께 보여 주세요. 체인 몸통의 굵기와 끝부분을 보고 새 펜던트에 연결할 방식을 상담합니다. 펜던트를 체인 위에서 움직이게 할지, 양옆에 체인을 연결하는 구성을 원하는지도 참고 사진으로 알려 주면 좋습니다."
@@ -236,7 +237,6 @@ useHead({
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
         author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
-        reviewedBy: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: gmReviewedBy, url: siteConfig.url },
         publisher: {
           '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url,
           logo: { '@type': 'ImageObject', url: siteConfig.url + '/favicon.svg' },

@@ -57,8 +57,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -82,6 +82,11 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="소재와 관리에 관한 기준은 아래 자료에서 확인할 수 있습니다. 귀족의 작업 범위와 견적, 소요 기간은 제품 상태와 상담 시점에 따라 달라집니다."
+    :sources="[
+      { label: 'Jewelers of America · 주얼리 관리', url: 'https://www.jewelers.org/find-a-jeweler/repair-care/care-cleaning-tips/', note: '제품의 소재와 상태에 따라 다른 세척·보관 기준을 확인하세요.' },
+      { label: 'GIA · 진주 관리', url: 'https://www.gia.edu/pearl-care-cleaning', note: '진주와 실에 무리가 갈 수 있는 세척 방법을 설명합니다.' },
+    ]"
     category="관리"
     keyword="금 세척 방법"
     inquiry-type="repair"

@@ -173,8 +173,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -198,6 +198,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="소재와 관리에 관한 기준은 아래 자료에서 확인할 수 있습니다. 귀족의 작업 범위와 견적, 소요 기간은 제품 상태와 상담 시점에 따라 달라집니다."
+    :sources="[
+      { label: 'Jewelers of America · 수리 전 점검', url: 'https://www.jewelers.org/find-a-jeweler/repair-care/repair/', note: '장신구의 마모와 수리 전 확인할 사항을 설명합니다. 잠금장식의 규격과 교체 범위는 실물을 보며 정합니다.' },
+    ]"
     category="선택"
     keyword="목걸이 잠금장치 종류"
     inquiry-type="repair"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { inquiryLink } from '~/utils/inquiry-link'
 import { siteConfig } from '~/config/site'
 import { buildBreadcrumbJsonLd } from '~/utils/seo'
 
@@ -9,7 +10,7 @@ definePageMeta({
 const pageTitle = '종로 결혼예물·결혼반지 | 구성·제작기간 상담 | 귀족'
 const pageDescription = '결혼반지만 준비할지, 목걸이·귀걸이와 양가 선물까지 맞출지 필요한 예물부터 정하세요. 종로3가 귀족의 공개 디자인을 비교하고 소재·각인·예산과 촬영·예식일을 상담합니다. 제작은 최소 3주, 견적과 수령 일정은 최종 조건 확인 후 안내합니다.'
 const { trackKakaoClick, trackPageInquiryClick, trackEvent } = useGtag()
-const weddingContact = { path: '/contact', hash: '#inquiry-form', query: { type: 'custom', source: 'wedding_overview', topic: '결혼예물 구성·일정', from: '/wedding' } }
+const weddingContact = inquiryLink('custom', '/wedding')
 const handleWeddingKakao = () => trackKakaoClick('wedding', { placement: 'wedding_intro', intent: 'custom', topic: '결혼예물 구성·일정' })
 const handleWeddingInquiry = () => trackPageInquiryClick('wedding', { placement: 'wedding_overview', intent: 'custom', topic: '결혼예물 구성·일정' })
 const trackWeddingLink = (targetPath: string, placement: string) => trackEvent('consultation_path_click', { source_path: '/wedding', target_path: targetPath, placement })
@@ -145,7 +146,7 @@ const processSteps = [
             <div>
               <strong>구성 상담</strong>
               <p>커플링을 중심으로 목걸이·귀걸이·양가 선물 중 필요한 품목만 고릅니다.</p>
-              <NuxtLink to="/guide/wedding-jewelry-set-composition" @click="trackWeddingLink('/guide/wedding-jewelry-set-composition', 'wedding_overview')">구성 기준 보기</NuxtLink>
+              <NuxtLink to="/guide/wedding-jewelry-set-composition" prefetch-on="interaction" @click="trackWeddingLink('/guide/wedding-jewelry-set-composition', 'wedding_overview')">구성 기준 보기</NuxtLink>
             </div>
             <div>
               <strong>예산 상담</strong>
@@ -155,14 +156,14 @@ const processSteps = [
             <div>
               <strong>제작 일정 상담</strong>
               <p>제작은 최소 3주가 필요하며, 선택 사양과 촬영일·예식일을 함께 확인해 수령 일정을 정합니다.</p>
-              <NuxtLink to="/guide/wedding-ring-production-time" @click="trackWeddingLink('/guide/wedding-ring-production-time', 'wedding_overview')">일정 기준 보기</NuxtLink>
+              <NuxtLink to="/guide/wedding-ring-production-time" prefetch-on="interaction" @click="trackWeddingLink('/guide/wedding-ring-production-time', 'wedding_overview')">일정 기준 보기</NuxtLink>
             </div>
           </div>
         </section>
 
         <!-- Hero Image -->
         <div class="hero-image">
-          <img src="/Image/set/set0101.webp" alt="모던 듀얼 체인 주얼리 세트 디자인" loading="eager" />
+          <ServiceImage src="/Image/set/set0101.webp" alt="모던 듀얼 체인 주얼리 세트 디자인" layout="banner" loading="eager" fetchpriority="high" />
         </div>
 
         <!-- Advantages -->
@@ -281,16 +282,16 @@ const processSteps = [
           <h2 class="section-title">예물 구성을 상담할 디자인</h2>
           <div class="gallery-grid">
             <NuxtLink to="/gallery/modern-dual-chain-set" @click="trackWeddingLink('/gallery/modern-dual-chain-set', 'wedding_gallery')">
-              <img src="/Image/set/set0101.webp" alt="오벌 링크 파베 주얼리 세트 전체 디자인" loading="lazy" />
+              <ServiceImage src="/Image/set/set0101.webp" alt="오벌 링크 파베 주얼리 세트 전체 디자인" layout="square" loading="lazy" />
             </NuxtLink>
             <NuxtLink to="/gallery/modern-dual-chain-set" @click="trackWeddingLink('/gallery/modern-dual-chain-set', 'wedding_gallery')">
-              <img src="/Image/set/set0102.webp" alt="오벌 링크 파베 주얼리 세트 장식 디테일" loading="lazy" />
+              <ServiceImage src="/Image/set/set0102.webp" alt="오벌 링크 파베 주얼리 세트 장식 디테일" layout="square" loading="lazy" />
             </NuxtLink>
             <NuxtLink to="/gallery/u-link-lettering-signature-set" @click="trackWeddingLink('/gallery/u-link-lettering-signature-set', 'wedding_gallery')">
-              <img src="/Image/set/set0201.webp" alt="말발굽 레터링 주얼리 세트 디자인" loading="lazy" />
+              <ServiceImage src="/Image/set/set0201.webp" alt="말발굽 레터링 주얼리 세트 디자인" layout="square" loading="lazy" />
             </NuxtLink>
             <NuxtLink to="/gallery/u-link-lettering-signature-set" @click="trackWeddingLink('/gallery/u-link-lettering-signature-set', 'wedding_gallery')">
-              <img src="/Image/set/set0202.webp" alt="말발굽 모티브와 레터링 장식 디테일" loading="lazy" />
+              <ServiceImage src="/Image/set/set0202.webp" alt="말발굽 모티브와 레터링 장식 디테일" layout="square" loading="lazy" />
             </NuxtLink>
           </div>
           <div class="gallery-cta">
@@ -549,7 +550,7 @@ const processSteps = [
 .gallery-section { margin-bottom: 80px; }
 .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 @media (max-width: 600px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
-.gallery-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid rgba(245, 240, 230, 0.1); transition: all 0.3s; }
+.gallery-grid img { height: auto; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid rgba(245, 240, 230, 0.1); transition: all 0.3s; }
 .gallery-grid img:hover { border-color: rgba(201, 162, 39, 0.3); }
 .gallery-cta { text-align: center; margin-top: 32px; }
 .btn-text { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #c9a227; text-decoration: none; transition: gap 0.3s; }

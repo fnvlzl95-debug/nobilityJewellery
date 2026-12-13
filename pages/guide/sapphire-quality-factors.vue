@@ -172,8 +172,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -194,6 +194,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="이 글의 용어와 선택 기준은 아래 자료를 참고하세요. 귀족에서 상담할 때는 실제 제품의 사양과 희망 조건을 함께 확인합니다."
+    :sources="[
+      { label: 'GIA · 사파이어 품질 요소', url: 'https://www.gia.edu/sapphire-quality-factor', note: '색상, 투명도, 컷과 중량을 살펴보는 기준을 안내합니다.' },
+    ]"
     category="소재·보석"
     keyword="사파이어 등급 보는 법"
     inquiry-type="custom"

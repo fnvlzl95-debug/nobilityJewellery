@@ -40,6 +40,7 @@ const quickAnswers = [
 const sections = [
   {
     title: '탄생석 종류, 월별로 먼저 정리하세요',
+    links: [{ to: '/guide/family-birthstone-ring-custom-order', label: '가족의 생월을 한 반지에 모으는 배열 예시' }],
     paragraphs: [
       '탄생석 종류는 생일 선물이나 기념일 주얼리를 고를 때 가장 먼저 떠올리는 기준입니다. 월별 대표 보석이 정해져 있어 의미를 담기 쉽고, 반지보다 목걸이는 사이즈 부담이 적어 선물용으로 상담하기 좋습니다.',
       '다만 탄생석 기준은 국가와 브랜드, 전통석과 현대석 구분에 따라 일부 달라질 수 있습니다. 아래 목록은 국내에서 선물 상담 때 자주 쓰는 대표 조합으로 이해하면 좋습니다.',
@@ -189,8 +190,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -214,6 +215,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="이 글의 용어와 선택 기준은 아래 자료를 참고하세요. 귀족에서 상담할 때는 실제 제품의 사양과 희망 조건을 함께 확인합니다."
+    :sources="[
+      { label: 'GIA · 월별 탄생석', url: 'https://www.gia.edu/birthstones', note: '생월별 탄생석과 각 보석의 특징을 찾아볼 수 있습니다.' },
+    ]"
     category="소재·보석"
     keyword="탄생석 종류"
     inquiry-type="custom"

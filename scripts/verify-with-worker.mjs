@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import ts from 'typescript'
 import { parse as parseHtml } from '@vue/compiler-dom'
+import { searchGuidePosts } from '../utils/guide-search.ts'
+import { guideCardSrcset } from '../utils/guide-card.ts'
 
 // Read only static source data; never execute the Vue page or user query text.
 const literal = node => {
@@ -76,12 +78,14 @@ try {
   const categoryWithSecondPage = categories.find(category => guidePosts.filter(post => post.category === category).length > perPage)
   assert.ok(categoryWithSecondPage, '카테고리 2페이지 검증 자료 없음')
   const scenarios = [{}, { page: 2 }, ...categories.map(category => ({ category })),
-    { category: categoryWithSecondPage, page: 2 }, { q: '변색' }, { q: maliciousQuery }]
+    { category: categoryWithSecondPage, page: 2 }, { q: '변색' }, { q: maliciousQuery },
+    { q: '반지사이즈' }, { q: '금 한 돈' }, { q: '도금 변색' }, { q: '14Ｋ' },
+    { category: '수리', q: '금 무게' }, { q: '일치하지않는질문XYZ999' }]
   let benignSearchScripts
   for (const scenario of scenarios) {
     const { category, q = '', page = 1 } = scenario
-    const posts = guidePosts.filter(post => (!category || post.category === category)
-      && (!q || `${post.title} ${post.description} ${post.keyword}`.toLocaleLowerCase().includes(q.toLocaleLowerCase())))
+    const subset = guidePosts.filter(post => !category || post.category === category)
+    const posts = searchGuidePosts(subset, q)
     const currentPage = Math.min(page, Math.max(1, Math.ceil(posts.length / perPage)))
     const params = new URLSearchParams()
     if (q) params.set('q', q)
@@ -114,6 +118,19 @@ try {
     assert.deepEqual(collections[0].hasPart, expectedPosts.map(post => ({ '@type': 'Article', headline: post.title, url: 'https://noblessegold.com' + post.path })), `${query}: 해당 카테고리·페이지 hasPart`)
     const cards = parsed.tags('a').filter(node => (attribute(node, 'class') || '').split(/\s+/).includes('guide-card'))
     assert.deepEqual(cards.map(node => attribute(node, 'href')), expectedPosts.map(post => post.path), `${query}: 실제 카드와 JSON-LD 일치`)
+    const previews = parsed.tags('link').filter(node => attribute(node, 'rel') === 'preload' && attribute(node, 'as') === 'image')
+    assert.equal(previews.length, Math.min(2, cards.length), query + ': desktop preview count')
+    for (const [i, card] of cards.entries()) {
+      const img = elements(card).find(node => node.tag === 'img')
+      assert.ok(img && attribute(img, 'sizes'), query + ': guide card sizes')
+      assert.equal(attribute(img, 'src'), expectedPosts[i].image, query + ': original image URL')
+      assert.equal(attribute(img, 'srcset'), guideCardSrcset(expectedPosts[i].image), query + ': responsive images')
+      if (i < 2) {
+        assert.equal(attribute(previews[i], 'media'), '(min-width: 901px)', query + ': desktop-only hints')
+        assert.equal(attribute(previews[i], 'imagesrcset'), attribute(img, 'srcset'), query + ': preview sources')
+        assert.equal(attribute(previews[i], 'imagesizes'), attribute(img, 'sizes'), query + ': preview sizes')
+      }
+    }
     if (q === '변색') benignSearchScripts = parsed.scripts.length
     if (q === maliciousQuery) {
       assert.equal(parsed.scripts.length, benignSearchScripts, '검색어가 추가 script 요소를 만들면 안 됩니다')

@@ -17,12 +17,20 @@ const handleScroll = () => {
   isScrolled.value = window.scrollY > 80
 }
 
+let desktopMenu: MediaQueryList | undefined
+const closeOnDesktop = (event: MediaQueryListEvent) => {
+  if (event.matches) isMenuOpen.value = false
+}
+
 onMounted(() => {
+  desktopMenu = window.matchMedia('(min-width: 769px)')
+  desktopMenu.addEventListener('change', closeOnDesktop)
   window.addEventListener('scroll', handleScroll, { passive: true })
   handleScroll()
 })
 
 onUnmounted(() => {
+  desktopMenu?.removeEventListener('change', closeOnDesktop)
   window.removeEventListener('scroll', handleScroll)
 })
 
@@ -30,15 +38,19 @@ const toggleButtonRef = ref<HTMLButtonElement | null>(null)
 const menuDialog = ref<HTMLElement | null>(null)
 useModalFocus(isMenuOpen, menuDialog, () => { isMenuOpen.value = false })
 
-const navLinks = [
+const mobileLinks = [
   { to: '/', label: '홈', key: 'home' },
   { to: '/custom', label: '주문제작', key: 'custom' },
+  { to: '/repair', label: '수리·AS', key: 'repair' },
+  { to: '/couple-ring', label: '커플링', key: 'couple-ring', mobileOnly: true },
+  { to: '/wholesale', label: '도매 상담', key: 'wholesale', mobileOnly: true },
   { to: '/gallery', label: '갤러리', key: 'gallery' },
   { to: '/guide', label: '가이드', key: 'guide' },
   { to: '/buy-gold', label: '금 매입', key: 'buy-gold' },
   { to: '/faq', label: 'FAQ', key: 'faq' },
   { to: '/contact', label: '문의하기', key: 'contact' }
 ]
+const navLinks = mobileLinks.filter(link => !link.mobileOnly)
 
 const closeMenu = () => {
   isMenuOpen.value = false
@@ -54,13 +66,14 @@ const handleMobileMenuPhoneClick = () => {
 </script>
 
 <template>
-  <nav class="nav-luxury" :class="{ scrolled: isScrolled }">
-    <NuxtLink to="/" class="nav-logo">
+  <nav class="nav-luxury" aria-label="주요 메뉴" :class="{ scrolled: isScrolled || currentPage !== 'home' }">
+    <NuxtLink to="/" class="nav-logo" prefetch-on="interaction">
       <span class="logo-text">귀족</span>
     </NuxtLink>
     <div class="nav-links">
       <NuxtLink
         v-for="link in navLinks"
+        prefetch-on="interaction"
         :key="link.key"
         :to="link.to"
         class="nav-link"
@@ -104,15 +117,16 @@ const handleMobileMenuPhoneClick = () => {
           </div>
 
           <!-- Navigation Links -->
-          <nav class="mobile-menu-nav">
+          <nav class="mobile-menu-nav" aria-label="모바일 메뉴">
             <NuxtLink
-              v-for="(link, index) in navLinks"
+              v-for="(link, index) in mobileLinks"
+              prefetch-on="interaction"
               :key="link.key"
               :to="link.to"
               class="mobile-menu-link"
               @click="closeMenu"
             >
-              <span class="mobile-menu-link-num">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="mobile-menu-link-num" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
               <span class="mobile-menu-link-text">{{ link.label }}</span>
             </NuxtLink>
           </nav>
@@ -146,12 +160,16 @@ const handleMobileMenuPhoneClick = () => {
   align-items: center;
   justify-content: space-between;
   padding: 24px clamp(20px, 5vw, 60px);
-  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+  transition: background-color 0.16s ease;
 }
 
 .nav-luxury.scrolled {
-  background: rgba(26, 22, 19, 0.95);
-  backdrop-filter: blur(20px);
+  background: #1a1613;
+}
+
+/* At high zoom, leave room to read above the fixed consultation bar. */
+@media (max-width: 899px) and (max-height: 320px) {
+  .nav-luxury { position: absolute; }
 }
 
 .nav-logo {
@@ -168,7 +186,7 @@ const handleMobileMenuPhoneClick = () => {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: clamp(14px, 2.3vw, 32px);
 }
 
 .nav-link {
@@ -178,7 +196,7 @@ const handleMobileMenuPhoneClick = () => {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: rgba(245, 240, 230, 0.7);
+  color: rgba(245, 240, 230, 0.9);
   text-decoration: none;
   transition: color 0.3s;
 }
@@ -296,8 +314,12 @@ const handleMobileMenuPhoneClick = () => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 100px 40px 60px;
+  justify-content: safe center;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-top: 80px;
+  padding: 4px 40px max(30px, env(safe-area-inset-bottom));
   position: relative;
   z-index: 5;
 }
@@ -308,7 +330,7 @@ const handleMobileMenuPhoneClick = () => {
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
-  margin-bottom: 48px;
+  margin-bottom: 24px;
 }
 
 .mobile-menu-brand-text {
@@ -336,7 +358,8 @@ const handleMobileMenuPhoneClick = () => {
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 20px 0;
+  padding: clamp(9px, 1.4vh, 16px) 0;
+  min-height: 48px;
   background: none;
   border: none;
   border-bottom: 1px solid rgba(245, 240, 230, 0.06);
@@ -366,7 +389,7 @@ const handleMobileMenuPhoneClick = () => {
 
 .mobile-menu-link-num {
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 300;
   letter-spacing: 0.1em;
   color: rgba(245, 240, 230, 0.6);
@@ -388,14 +411,14 @@ const handleMobileMenuPhoneClick = () => {
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  margin-top: 48px;
+  margin-top: 24px;
 }
 
 .mobile-menu-phone {
   font-family: var(--font-body);
   font-size: 18px;
   font-weight: 300;
-  color: rgba(245, 240, 230, 0.5);
+  color: rgba(245, 240, 230, 0.8);
   text-decoration: none;
   letter-spacing: 0.05em;
   transition: color 0.3s;
@@ -440,7 +463,8 @@ const handleMobileMenuPhoneClick = () => {
 
 @media (max-width: 400px) {
   .mobile-menu {
-    padding: 100px 24px 40px;
+    margin-top: 72px;
+    padding: 4px 24px max(20px, env(safe-area-inset-bottom));
   }
 
   .mobile-menu-link-text {
@@ -451,4 +475,24 @@ const handleMobileMenuPhoneClick = () => {
     font-size: 28px;
   }
 }
+@media (max-height: 700px) {
+  .mobile-menu-brand { display: none; }
+  .mobile-menu { margin-top: 70px; padding-inline: 24px; }
+  .mobile-menu-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .mobile-menu-link { gap: 10px; padding: 8px 0; }
+  .mobile-menu-link-text { font-size: clamp(16px, 4.9vw, 19px); }
+  .mobile-menu-footer { margin-top: 16px; }
+}
+
+@media (min-height: 701px) and (max-height: 880px) {
+  .mobile-menu-link { padding-block: 8px; }
+  .mobile-menu-link-text { font-size: 20px; }
+  .mobile-menu-brand { gap: 8px; margin-bottom: 14px; }
+  .mobile-menu-footer { margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-fade-enter-active, .menu-fade-leave-active, .mobile-menu-link { transition: none; }
+}
+.mobile-menu-nav, .mobile-menu-footer, .mobile-menu-brand { flex-shrink: 0; }
+.mobile-menu-nav a:focus-visible, .mobile-menu-close:focus-visible { outline: 2px solid #d4b44a; outline-offset: 2px; }
 </style>

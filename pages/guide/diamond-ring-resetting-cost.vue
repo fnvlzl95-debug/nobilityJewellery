@@ -82,6 +82,7 @@ const sections = [
   },
   {
     title: '프롱 수와 베젤 구조가 세팅 공임을 바꿉니다',
+    links: [{ to: '/guide/diamond-ring-lower-setting-remodel', label: '기존 난집을 쓸지 새로 만들지 판단하는 옆면 사진' }],
     paragraphs: [
       '네 발·여섯 발 프롱, 베젤, 헤일로와 보조석이 있는 디자인은 만드는 부품과 세팅 작업이 다릅니다. 기존 다이아의 형태와 실제 치수에 맞춰 각 프롱의 베어링을 절삭하고 보석을 수평으로 고정해야 하므로 완제품 난집에 단순히 끼우는 작업으로 볼 수 없습니다.',
       'GIA의 세팅 품질 기준은 프롱의 크기와 형태가 균일하고 보석과 베어링 사이에 틈이 없으며, 보석이 수평으로 단단히 고정돼야 한다고 설명합니다. 뾰족한 모서리가 있는 프린세스·페어·마키즈는 보호 구조도 고려해야 하므로 디자인과 공임을 라운드 다이아 기준으로 그대로 비교하면 안 됩니다.',
@@ -177,8 +178,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -199,6 +200,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="소재와 관리에 관한 기준은 아래 자료에서 확인할 수 있습니다. 귀족의 작업 범위와 견적, 소요 기간은 제품 상태와 상담 시점에 따라 달라집니다."
+    :sources="[
+      { label: 'GIA · 반지 세팅 방식', url: 'https://4cs.gia.edu/en-us/blog/guide-to-ring-settings/', note: '프롱과 베젤 등 세팅 구조의 차이를 설명합니다. 견적은 기존 보석과 새 반지의 조건에 따라 달라집니다.' },
+    ]"
     category="비용"
     keyword="다이아 반지 리세팅 비용"
     inquiry-type="custom"

@@ -53,7 +53,7 @@ export const useGtag = () => {
   const trackEvent = (eventName: string, params?: Record<string, string | number>) => {
     if (!trackingAllowed()) return
     const safeParams = Object.fromEntries(Object.entries(params || {}).flatMap(([key, value]) => {
-      if (['topic', 'lead_topic', 'name', 'email', 'phone', 'message', 'address'].includes(key)) return []
+      if (['topic', 'lead_topic', 'name', 'email', 'phone', 'message', 'address', 'q', 'query', 'search_term', 'search_input'].includes(key)) return []
       if (['source_path', 'target_path', 'page_path'].includes(key)) return [[key, cleanPublicPath(value)]]
       if (key === 'destination') {
         try {

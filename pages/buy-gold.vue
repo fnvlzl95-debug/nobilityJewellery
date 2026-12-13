@@ -139,6 +139,7 @@ const relatedGuides = [
 
         <!-- Highlights -->
         <div class="highlights-section">
+          <h2 class="sr-only">금과 은을 매입하는 기준</h2>
           <div class="highlights-grid">
             <div
               v-for="(highlight, index) in highlights"

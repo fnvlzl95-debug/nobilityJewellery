@@ -168,8 +168,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -193,6 +193,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="소재와 관리에 관한 기준은 아래 자료에서 확인할 수 있습니다. 귀족의 작업 범위와 견적, 소요 기간은 제품 상태와 상담 시점에 따라 달라집니다."
+    :sources="[
+      { label: 'GIA · 화이트골드와 백금', url: 'https://4cs.gia.edu/en-us/blog/pick-right-white-metal-engagement-wedding-ring/', note: '화이트골드의 합금과 로듐 도금에 따른 표면 차이를 비교할 수 있습니다.' },
+    ]"
     category="관리"
     keyword="화이트골드 변색"
     inquiry-type="repair"

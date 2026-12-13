@@ -57,8 +57,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -82,6 +82,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="소재와 관리에 관한 기준은 아래 자료에서 확인할 수 있습니다. 귀족의 작업 범위와 견적, 소요 기간은 제품 상태와 상담 시점에 따라 달라집니다."
+    :sources="[
+      { label: '미국 연방거래위원회 · 귀금속 표시', url: 'https://consumer.ftc.gov/articles/buying-platinum-gold-and-silver-jewelry', note: '도금 제품과 금 합금의 표시 차이를 설명합니다. 개별 제품의 도금 가능 범위는 실물 확인이 필요합니다.' },
+    ]"
     category="수리"
     keyword="금반지 화이트골드 도금 수리"
     inquiry-type="repair"

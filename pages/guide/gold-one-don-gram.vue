@@ -66,8 +66,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -187,9 +187,9 @@ useHead({
         note: '1돈 = 3.75g 환산과 g 단위 계량 기준'
       },
       {
-        label: '한국거래소 KRX금시장 안내',
-        url: 'https://open.krx.co.kr/contents/OPN/01/01050206/OPN01050206.jsp',
-        note: '금 가격 형성 요인과 1g 거래 기준'
+        label: '한국거래소 · KRX금시장 거래 안내 PDF',
+        url: 'https://open.krx.co.kr/contents/OPN/01/01050204/KRX_GOLD_Download.pdf',
+        note: '2쪽의 KRX금시장 거래단위는 1g입니다. 돈 단위 환산과 매장 매입가 기준은 각각 따로 확인하세요.'
       }
     ]"
     :related-links="[

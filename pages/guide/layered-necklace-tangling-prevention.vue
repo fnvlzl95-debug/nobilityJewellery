@@ -151,9 +151,9 @@ const gmSources = [
     "note": "서로 다른 길이와 체인 종류를 조합하는 레이어드 방법을 안내합니다."
   },
   {
-    "label": "Jewelers of America — Chain Style Guide",
-    "url": "https://www.jewelers.org/buying-jewelry/jewelry-styles/chains",
-    "note": "체인 링크의 여러 형태와 서로 다른 체인을 조합하는 스타일을 설명합니다."
+    "label": "Jewelers of America · Chains",
+    "url": "https://www.jewelers.org/find-a-jeweler/buying-guides/jewelry-styles/chains/",
+    "note": "링크 모양과 연결 방식에 따른 체인 종류를 비교한 자료입니다."
   }
 ]
 // guide-manager:data:end
@@ -194,7 +194,6 @@ useHead({
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
         author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
-        reviewedBy: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: gmReviewedBy, url: siteConfig.url },
         publisher: {
           '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url,
           logo: { '@type': 'ImageObject', url: siteConfig.url + '/favicon.svg' },

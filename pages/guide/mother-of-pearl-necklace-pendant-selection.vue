@@ -7,7 +7,7 @@ const pageTitle = '자개 목걸이, 빛깔과 펜던트 크기 고르는 법 | 
 const pageDescription = '흰 자개 목걸이를 고를 때 정면의 바탕색과 기울였을 때의 반사빛을 비교하세요. 자개가 드러나는 폭, 고리를 포함한 길이, 체인 포함 여부를 확인하는 방법입니다.'
 const ogImage = `${siteConfig.url}/Image/guide/mother-of-pearl-necklace-pendant-selection-hero.webp`
 const publishedAt = '2026-11-24'
-const updatedAt = ''
+const updatedAt = '2026-12-12'
 const faqItems = [
   {
     "question": "자개 목걸이가 사진보다 덜 분홍색인데 정상인가요?",
@@ -95,6 +95,7 @@ const sections: Array<{
   {
     "title": "자개만 보이게 할까요, 위에 금속 장식을 얹을까요?",
     "paragraphs": [
+      "이미 가진 체인을 쓰려면 자를 옆에 대고 체인 끝 장식의 가장 넓은 면과 가장 두꺼운 면을 각각 찍어주세요. 펜던트 고리 안쪽을 통과해도 연결부가 꺾이거나 앞면이 뒤집힐 수 있어, 걸었을 때 자개가 앞을 향하는지도 확인합니다.",
       "자개의 결 자체를 살리고 싶다면 중앙을 비우고 가장자리 테두리만 두른 안을 살펴보세요. 한가운데 작은 장식을 얹는 안이라면 종이에 펜던트 윤곽을 그린 다음 장식이 가릴 부분을 칠해 보세요. 흰 바탕을 어느 쪽에 얼마나 남기고 싶은지 실제 크기에서 알 수 있습니다.",
       "귀족 갤러리의 ‘자개 컴퍼스 스타 뱅글’은 자개 위에 팔각별을 얹은 사례입니다. 정면 사진에서 별 사이로 남은 자개 면을 보면 장식과 바탕의 비율을 가늠할 수 있습니다. 목걸이로 상담할 때는 이 비율을 참고해 펜던트의 가로와 세로, 고리를 달 자리를 따로 정하세요."
     ],
@@ -207,7 +208,6 @@ useHead({
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
         author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
-        reviewedBy: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: gmReviewedBy, url: siteConfig.url },
         publisher: {
           '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url,
           logo: { '@type': 'ImageObject', url: siteConfig.url + '/favicon.svg' },

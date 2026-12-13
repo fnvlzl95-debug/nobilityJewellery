@@ -146,9 +146,9 @@ const gmReviewedBy = '귀족 주얼리 상담팀'
 const gmSourceNote = '얼굴형과 헤어스타일에 따른 선택 원리는 승인된 기관 자료를 바탕으로 정리했습니다. 개인의 착용감과 맞춤 제작 조건은 상담 시점의 디자인과 소재에 따라 확인이 필요합니다.'
 const gmSources = [
   {
-    "label": "Jewelers of America, Earring Style Guide",
-    "url": "https://www.jewelers.org/buying-jewelry/jewelry-styles/earrings",
-    "note": "얼굴형과 귀걸이 형태의 조화 및 대비, 얼굴형별 귀걸이 선택 기준을 참고했습니다."
+    "label": "Jewelers of America · Earrings",
+    "url": "https://www.jewelers.org/find-a-jeweler/buying-guides/jewelry-styles/earrings/",
+    "note": "귀걸이 형태와 얼굴형에 따른 선택 예시입니다. 실제 착용감과 선호는 개인마다 다릅니다."
   },
   {
     "label": "Gemological Institute of America, Earrings",
@@ -204,7 +204,6 @@ useHead({
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
         author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
-        reviewedBy: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: gmReviewedBy, url: siteConfig.url },
         publisher: {
           '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url,
           logo: { '@type': 'ImageObject', url: siteConfig.url + '/favicon.svg' },

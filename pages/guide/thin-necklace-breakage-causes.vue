@@ -137,17 +137,17 @@ const gmArticleKeyword = '목걸이가 자주 끊어질 때 원인'
 const gmInquiryType = 'repair' as const
 const gmInquiryTopic = '반복적으로 끊어지는 목걸이의 원인 점검 및 수리 상담'
 const gmHeroAlt = '끊어진 가는 금속 목걸이와 잠금장치를 가까이 보여주는 이미지'
-const gmSourceNote = '원인 점검과 관리 방법은 승인된 Jewelers of America 및 GIA 공식 안내를 바탕으로 정리했습니다. 개별 목걸이의 수리 가능 여부와 작업 범위는 실제 제품 상태를 확인한 뒤 달라질 수 있습니다.'
+const gmSourceNote = '원인 점검과 관리 방법은 Jewelers of America 및 GIA 공식 안내를 바탕으로 정리했습니다. 개별 목걸이의 수리 가능 여부와 작업 범위는 실제 제품 상태를 확인한 뒤 달라질 수 있습니다.'
 const gmSources = [
   {
-    "label": "Jewelers of America — Jewelry Repair",
-    "url": "https://www.jewelers.org/buying-jewelry/jewelry-repair-and-care/jewelry-repair",
-    "note": "미국 보석상 협회의 공식 수리 안내로, 장신구의 마모·손상과 체인 수리 후 강도에 관한 내용을 제공합니다."
+    "label": "Jewelers of America · Repairs",
+    "url": "https://www.jewelers.org/find-a-jeweler/repair-care/repair/",
+    "note": "일반적인 수리 작업과 사전 점검의 예시입니다. 개별 제품의 작업 범위와 일정은 실물 확인이 필요합니다."
   },
   {
-    "label": "Jewelers of America — Jewelry Care",
-    "url": "https://www.jewelers.org/buying-jewelry/jewelry-repair-and-care/jewelry-care",
-    "note": "미국 보석상 협회의 공식 관리 안내로, 목걸이의 걸림·엉킴·꺾임을 줄이는 착용 및 보관 방법을 제공합니다."
+    "label": "Jewelers of America · Care & Cleaning Tips",
+    "url": "https://www.jewelers.org/find-a-jeweler/repair-care/care-cleaning-tips/",
+    "note": "장신구의 손상 위험을 줄이는 착용·세척·보관 방법을 설명합니다."
   },
   {
     "label": "Gemological Institute of America — How should I care for my pearls?",
@@ -160,9 +160,9 @@ const gmSources = [
     "note": "GIA의 공식 장신구 관리 안내로, 화학물질과 수영장·가사 작업 등이 장신구 손상에 영향을 줄 수 있음을 설명합니다."
   },
   {
-    "label": "Jewelers of America — Chain Style Guide",
-    "url": "https://www.jewelers.org/buying-jewelry/jewelry-styles/chains",
-    "note": "체인 종류별 구조적 특성과 일부 체인의 꼬임·꺾임·수리 난이도에 관한 협회 공식 안내입니다."
+    "label": "Jewelers of America · Chains",
+    "url": "https://www.jewelers.org/find-a-jeweler/buying-guides/jewelry-styles/chains/",
+    "note": "링크 모양과 연결 방식에 따른 체인 종류를 비교한 자료입니다."
   }
 ]
 // guide-manager:data:end
@@ -202,8 +202,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {

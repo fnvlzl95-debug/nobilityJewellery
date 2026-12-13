@@ -3,7 +3,7 @@ export interface ConsultationPath {
   kakaoLabel?: string
   priceGuidance?: string[]
   description: string
-  type: 'custom' | 'repair' | 'other'
+  type: 'custom' | 'repair' | 'wholesale' | 'other'
   prompts: string[]
   gallerySlugs: string[]
   links?: { to: string; label: string }[]
@@ -281,6 +281,60 @@ export const consultationPaths: Record<string, ConsultationPath> = {
   '/wedding': { ...couple, priceGuidance: undefined, prompts: ['참고 디자인과 선호 색상', '각인 등 원하는 변경', '희망 수령일 · 제작은 최소 3주'], title: '예물 구성의 우선순위를 함께 정해보세요', description: '원하는 품목과 스타일, 준비 일정을 기준으로 구성 선택을 돕습니다.', gallerySlugs: ['rose-gold-chain-necklace-bracelet-set'] },
   '/guide/gold-one-don-gram': { ...buying, title: '무게를 확인한 다음, 어떤 상담이 필요하세요?', description: '돌 선물, 맞춤 제작, 보유한 금의 매입 중 목적에 맞는 안내를 선택하세요. 실제 제품 조건과 금액은 상담에서 확인합니다.', prompts: ['돌 선물·제작·매입 중 상담 목적', '관심 디자인 또는 보유 제품 사진', '희망 수령일 또는 방문일'], links: [{ to: '/buy-gold', label: '금·은 매입 상담' }, { to: '/baby-gold', label: '돌반지 디자인과 주문 안내' }, { to: '/custom', label: '맞춤 제작·리폼 상담' }], gallerySlugs: ['pure-gold-horse-baby-ring'] },
   '/guide/gold-necklace-length-guide': necklace,
+  '/guide/necklace-chain-types-guide': {
+    ...necklace,
+    title: '체인의 굵기와 펜던트 고리를 함께 비교하세요',
+    description: '볼 비즈와 굵은 링크는 같은 길이에서도 목에 닿는 느낌이 다릅니다. 펜던트를 함께 쓴다면 체인 끝의 장식이 고리를 통과하는지도 확인하세요.',
+    prompts: ['선호하는 체인의 형태와 착용 위치', '함께 쓸 펜던트와 고리 안쪽 사진', '기존 체인 활용 또는 새 제작 여부'],
+    gallerySlugs: ['rose-gold-silver-ball-bead-necklace', 'rose-gold-chunky-chain-pave-lock-necklace'],
+  },
+  '/guide/necklace-clasp-types': {
+    ...repair,
+    title: '잠금장치와 옆 고리까지 한 장에 담아주세요',
+    description: '잠금장치가 닫히지 않는지, 옆 고리가 벌어졌는지에 따라 확인할 부품이 달라집니다. 억지로 움직이지 말고 현재 모습을 보여주세요.',
+    prompts: ['목걸이 전체와 양끝 연결부 사진', '잘 열리지 않거나 저절로 풀리는 상황', '교체 시 원하는 크기와 사용 방식'],
+  },
+  '/guide/necklace-breakage-meaning-and-causes': {
+    ...repair,
+    title: '끊어진 자리에서 확인할 것',
+    description: '체인 중간과 잠금장치 옆은 수리 방법이 다를 수 있습니다. 떨어진 부속이 있다면 함께 보관하고 양쪽 끝을 나란히 찍어주세요.',
+    prompts: ['끊어진 양쪽 끝 사진과 목걸이 전체 사진', '착용 중 걸린 곳 또는 이전 수리 위치', '기존 길이를 유지해야 하는지 여부'],
+  },
+  '/guide/anniversary-ring-gift-selection': {
+    ...couple,
+    title: '기념일 반지의 폭과 표면을 먼저 비교하세요',
+    description: '한 사람이 착용할지, 두 사람이 맞출지에 따라 준비할 치수가 달라집니다. 각인과 표면 마감 예시를 보며 선물할 분의 취향을 골라보세요.',
+    priceGuidance: undefined,
+    prompts: ['착용할 사람과 손가락', '원하는 각인과 표면 마감', '선물할 날짜 · 제작은 최소 3주'],
+    gallerySlugs: ['promise-couple-ring', 'satin-matte-diagonal-cut-couple-ring'],
+  },
+  '/guide/diamond-ring-setting-types': {
+    ...custom,
+    title: '중심석을 보이게 할 부분을 비교해 보세요',
+    description: '한 개의 보석을 강조하는 디자인과 옆면에도 장식이 있는 디자인을 비교해 보세요. 사진은 디자인 참고용이며 보유한 보석과의 호환 여부는 치수와 상태를 보고 안내합니다.',
+    prompts: ['원하는 반지의 정면과 옆면', '보유한 보석의 치수와 감정서 유무', '착용할 때 걸림이 신경 쓰이는 부분'],
+    gallerySlugs: ['diamond-solitaire-couple-ring', 'two-line-solitaire-pave-couple-ring'],
+  },
+  '/guide/wedding-jewelry-set-composition': {
+    ...custom,
+    title: '예물 세트에서 자주 착용할 품목을 정해보세요',
+    description: '목걸이와 팔찌의 연결 모양이나 표면 장식을 맞춘 예시입니다. 필요한 품목과 색상, 예식 전 처음 착용할 날짜를 알려주세요.',
+    prompts: ['필요한 품목과 이미 가지고 있는 예물', '맞추고 싶은 색상과 장식', '촬영일 또는 예식일 · 새 제작은 최소 3주'],
+    gallerySlugs: ['modern-dual-chain-set', 'u-link-lettering-signature-set'],
+    links: [{ to: '/wedding', label: '결혼예물 구성과 일정 상담' }],
+  },
+  '/guide/mother-necklace-production-time': {
+    ...necklace,
+    title: '선물 날짜와 원하는 목걸이를 함께 알려주세요',
+    prompts: ['선물을 전달할 날짜 · 제작은 최소 3주', '참고할 목걸이 사진과 길이', '각인·포장 등 희망 사항'],
+    description: '체인에 장식이 이어진 디자인과 펜던트가 중심인 디자인을 비교해 보세요. 특정 날짜 수령 가능 여부는 주문 사양을 확인한 후 안내합니다.',
+  },
+  '/guide/gold-585-vs-750-selection': {
+    ...custom, title: '각인과 색상, 확인하고 싶은 점을 나눠 보내주세요',
+    description: '585와 750은 금 함량을 나타냅니다. 같은 순도에서도 색이 다를 수 있어 각인 사진과 선호하는 색상 예시를 함께 보면 도움이 됩니다.',
+    prompts: ['보이는 숫자·문자 각인', '원하는 색상과 마감', '새 제작 또는 기존 제품 확인 여부'],
+    gallerySlugs: [], links: [{ to: '/custom', label: '주문제작 소재 안내' }, { to: '/buy-gold', label: '보유 제품의 매입 절차' }],
+  },
   '/guide/bracelet-size-measuring-guide': bracelet,
   '/guide/white-gold-discoloration-care': {
     ...repair,
@@ -315,6 +369,7 @@ export const consultationPaths: Record<string, ConsultationPath> = {
     links: [{ to: '/repair', label: '반지 수리 상담 안내' }, { to: '/guide/jongno-ring-size-repair', label: '사이즈 조절 전에 확인할 기준' }],
   },
   '/guide/couple-ring-14k-18k-price-difference': couple,
+  '/guide/gold-necklace-repair-time': { ...repair, title: '수리한 목걸이가 필요한 날짜를 알려주세요', prompts: ['목걸이 전체와 끊어진 부분 또는 잠금장치 사진', '추가로 원하는 길이 조정·세척·광택', '방문 가능일과 희망 수령일'] },
   '/guide/necklace-bracelet-chain-repair': repair,
   '/guide/silver-ring-repair-cost': repair,
   '/guide/gold-ring-repair-cost': repair,
@@ -329,4 +384,62 @@ export const consultationPaths: Record<string, ConsultationPath> = {
     links: [{ to: '/custom', label: '리폼·주문제작 진행 안내' }],
   },
   '/guide/platinum-vs-white-gold-difference': couple,
+}
+
+const defaultGuideStep = {
+  custom: {
+    description: '마음에 드는 예시와 바꾸고 싶은 부분을 알려주세요. 소재와 사용 목적에 맞춰 가능한 제작 방법을 안내합니다.',
+    prompts: ['참고 사진과 바꾸고 싶은 부분', '희망 소재와 착용 목적', '필요한 날짜 · 새 제작은 최소 3주'],
+    links: [{ to: '/custom', label: '주문제작 과정과 소재 확인' }],
+  },
+  repair: {
+    description: repair.description, prompts: repair.prompts,
+    links: [{ to: '/repair', label: '수리할 부분을 찍는 방법과 접수 안내' }],
+  },
+  wholesale: {
+    description: '취급 품목과 거래 방식을 확인하고 상담을 준비하세요.',
+    prompts: ['관심 품목', '문의할 거래 조건', '희망 상담일'],
+    links: [{ to: '/wholesale', label: '도매 거래 안내' }],
+  },
+  other: {
+    description: '비교할 제품의 용도와 궁금한 점을 알려주세요. 확인할 소재와 관리 방법을 안내합니다.',
+    prompts: ['제품 사진이나 알고 있는 소재', '착용할 상황', '확인하고 싶은 내용'],
+    links: [{ to: '/custom', label: '소재 선택과 제작 과정' }],
+  },
+}
+
+export function guideConsultation(path: string, type: ConsultationPath['type'], topic?: string): ConsultationPath {
+  const current = consultationPaths[path]
+  if (path === '/guide/gold-one-don-gram' && type !== 'other') {
+    if (type === 'repair') return { ...repair, title: '수리할 금제품의 상태를 확인해 주세요' }
+    if (type === 'custom') return {
+      ...baby, title: '돌 선물과 맞춤 제작 상담',
+      links: [{ to: '/baby-gold', label: '돌반지 디자인과 주문 안내' }, { to: '/custom', label: '주문제작 과정과 소재 확인' }],
+    }
+  }
+  if (current) return { ...current, type }
+  const common = {
+    title: topic ? topic.replace(/\s*상담$/, '') + ' 상담 준비' : '상담 전에 준비해 주세요',
+    type, gallerySlugs: [], ...defaultGuideStep[type],
+  }
+  switch (path) {
+    case '/guide/wedding-paemul-yesul-difference':
+    case '/guide/jongno-wedding-jewelry-consultation-checklist':
+      return { ...common, links: [{ to: '/wedding', label: '두 분이 필요한 예물 구성과 일정 정하기' }] }
+    case '/guide/ring-stuck-finger-removal':
+      return { ...common, description: '반지를 뺀 후 제품을 다시 착용하기 전에 변형과 치수부터 확인하세요.',
+        prompts: ['반지의 전체 모양과 안쪽 각인', '변형되거나 잘린 부분 사진', '현재 반지의 호수'],
+        links: [{ to: '/repair', label: '반지를 뺀 뒤 제품 변형과 수리 범위 확인' }] }
+    case '/guide/ring-metal-allergy-guide':
+      return { ...common, description: '제품의 각인과 도금 유무를 알려주시면 확인 가능한 소재 정보를 안내합니다.',
+        links: [{ to: '/custom', label: '제작에 쓰이는 금속의 종류 확인' }] }
+    case '/guide/yellow-gold-ring-discoloration-causes':
+      return { ...common, links: [{ to: '/repair', label: '변색된 표면과 마감 상태 확인' }] }
+    case '/guide/earring-back-lost-types':
+    case '/guide/earring-closure-selection-guide':
+      return { ...common, links: [{ to: '/repair', label: '남은 잠금 부품의 확인과 교체 문의' }] }
+    case '/guide/gemstone-grading-vs-identification-report':
+      return { ...common, links: [{ to: '/wedding', label: '예물 상담에서 확인할 보석과 예산' }] }
+    default: return common
+  }
 }

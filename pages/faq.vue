@@ -205,6 +205,7 @@ onUnmounted(() => {
               :key="guide.to"
               :to="guide.to"
               class="faq-guide-card"
+              prefetch-on="interaction"
             >
               <strong>{{ guide.title }}</strong>
               <span>{{ guide.description }}</span>

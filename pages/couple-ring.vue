@@ -126,10 +126,10 @@ const engravingOptions = [
         <!-- Hero Images -->
         <div class="hero-images">
           <div class="hero-item">
-            <img src="/Image/ring/NN0103.webp" alt="PROMISE 커플링 - 14K 옐로우골드 결혼반지" loading="eager" />
+            <ServiceImage src="/Image/ring/NN0103.webp" alt="PROMISE 커플링 - 14K 옐로우골드 결혼반지" layout="pair" loading="eager" fetchpriority="high" />
           </div>
           <div class="hero-item">
-            <img src="/Image/ring/NN0101.webp" alt="14K 화이트골드 커플링 - 이니셜 각인 가능" loading="eager" />
+            <ServiceImage src="/Image/ring/NN0101.webp" alt="14K 화이트골드 커플링 - 이니셜 각인 가능" layout="pair" loading="eager" />
           </div>
         </div>
 
@@ -226,16 +226,16 @@ const engravingOptions = [
           <h2 class="section-title">제품 갤러리</h2>
           <div class="gallery-grid">
             <NuxtLink to="/gallery/promise-couple-ring">
-              <img src="/Image/ring/NN0103.webp" alt="PROMISE 14K 커플링 - 종로 금은방 도매가 주문제작" loading="lazy" />
+              <ServiceImage src="/Image/ring/NN0103.webp" alt="PROMISE 14K 커플링 - 종로 금은방 도매가 주문제작" layout="square" loading="lazy" />
             </NuxtLink>
             <NuxtLink to="/gallery/promise-couple-ring">
-              <img src="/Image/ring/NN0101.webp" alt="14K 화이트골드 커플링 - 결혼반지 맞춤제작" loading="lazy" />
+              <ServiceImage src="/Image/ring/NN0101.webp" alt="14K 화이트골드 커플링 - 결혼반지 맞춤제작" layout="square" loading="lazy" />
             </NuxtLink>
             <NuxtLink to="/gallery/diamond-solitaire-couple-ring">
-              <img src="/Image/ring/NS0102.webp" alt="다이아몬드 솔리테어 커플링 - 중앙 스톤 세팅" loading="lazy" />
+              <ServiceImage src="/Image/ring/NS0102.webp" alt="다이아몬드 솔리테어 커플링 - 중앙 스톤 세팅" layout="square" loading="lazy" />
             </NuxtLink>
             <NuxtLink to="/gallery/promise-couple-ring">
-              <img src="/Image/ring/NN0104.webp" alt="14K 옐로우골드 커플링 - 클래식 디자인" loading="lazy" />
+              <ServiceImage src="/Image/ring/NN0104.webp" alt="14K 옐로우골드 커플링 - 클래식 디자인" layout="square" loading="lazy" />
             </NuxtLink>
           </div>
           <div class="gallery-cta">
@@ -365,7 +365,7 @@ const engravingOptions = [
 .gallery-section { margin-bottom: 80px; }
 .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
 @media (max-width: 600px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
-.gallery-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid rgba(245, 240, 230, 0.1); transition: all 0.3s; }
+.gallery-grid img { height: auto; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid rgba(245, 240, 230, 0.1); transition: all 0.3s; }
 .gallery-grid img:hover { border-color: rgba(201, 162, 39, 0.3); }
 .gallery-cta { text-align: center; margin-top: 32px; }
 .btn-text { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #c9a227; text-decoration: none; transition: gap 0.3s; }

@@ -7,7 +7,7 @@ const pageTitle = '가족 탄생석 반지 주문제작, 구성부터 정하기 
 const pageDescription = '가족 탄생석 반지 주문제작은 한 반지에 누구의 생월을 담을지 정하는 것부터 시작합니다. 같은 생월을 반복할지, 가족 순서와 색 조합 중 무엇을 우선할지 살펴보고 종로 귀족에 원하는 구성을 문의해 보세요.'
 const ogImage = `${siteConfig.url}/Image/guide/family-birthstone-ring-custom-order-hero-103279c0.webp`
 const publishedAt = '2026-10-10'
-const updatedAt = '2026-10-22'
+const updatedAt = '2026-12-12'
 const faqItems = [
   {
     "question": "가족 탄생석 반지에는 부모의 생월도 넣어야 하나요?",
@@ -42,7 +42,7 @@ const sections: Array<{
   {
     "title": "가족 탄생석 반지는 누구를 담는 반지인가요?",
     "paragraphs": [
-      "이 글에서 다루는 가족 탄생석 반지는 한 사람이 착용할 반지에 여러 가족의 생월을 담는 디자인입니다. 자녀를 기념해 부모에게 선물하거나, 자신에게 소중한 가족을 한자리에 표현하고 싶을 때 생각해 볼 수 있습니다. Jared의 가족·어머니 주얼리 안내에서도 자녀의 탄생석을 담은 반지를 소개합니다.",
+      "이 글에서 다루는 가족 탄생석 반지는 한 사람이 착용할 반지에 여러 가족의 생월을 담는 디자인입니다. 자녀를 기념해 부모에게 선물하거나, 자신에게 소중한 가족을 한자리에 표현하고 싶을 때 생각해 볼 수 있습니다. Stuller의 디자인 사례 중에는 두 자녀를 두 개의 탄생석으로 표현한 반지가 있습니다.",
       "디자인 사진을 찾기 전에 누구를 담을지부터 정하세요. 자녀의 생월만 넣을지, 착용자와 배우자의 생월도 함께 넣을지에 따라 원하는 구성이 달라집니다. 가족관계나 출생연도를 자세히 설명하기보다 “엄마·아빠·아이”처럼 구분할 표시와 생월을 적으면 첫 상담을 시작할 수 있습니다.",
       "가족 모두가 반지를 하나씩 착용하고 싶다면 그 점을 따로 알려 주세요. 여러 사람이 같은 디자인을 맞추는 주문인지, 한 반지에 가족의 의미를 모으는 주문인지 먼저 구분해야 합니다."
     ],
@@ -52,6 +52,7 @@ const sections: Array<{
   {
     "title": "같은 생월이 겹치면 탄생석도 반복해야 하나요?",
     "paragraphs": [
+      "예를 들어 세 사람의 생월이 차례로 3월, 7월, 3월이라면 세 자리를 쓰는 안과 두 자리를 쓰는 안이 나옵니다. 이름이나 생년월일을 보내지 않아도 어느 위치에 몇 자리를 남길지 설명할 수 있습니다.",
       "반드시 사람마다 다른 색을 골라야 하는 것은 아닙니다. 같은 생월의 가족을 각각 표현하고 싶다면 같은 종류의 보석을 반복하는 안을, 생월 자체를 상징하고 싶다면 하나로 묶는 안을 요청해 볼 수 있습니다. 어느 방식이 맞는지는 가족이 담고 싶은 의미에 따라 정하세요.",
       "같은 생월이라고 후보 보석이 늘 하나인 것도 아닙니다. GIA는 6월 탄생석으로 진주·알렉산드라이트·문스톤을 안내합니다. 선택지가 있는 생월은 어떤 보석을 원하는지 적되, 그 조합을 반지에 적용할 수 있는지는 별도로 상담하세요.",
       "색상 견본만으로 보석을 확정하지 마세요. “보라색”처럼 색을 고른 단계와 실제 보석 종류를 정한 단계는 다릅니다. 가족별 표시 옆에 희망 보석을 적고, 모르는 항목은 미정으로 남겨 두면 상담 중 바뀐 후보를 확인하기 쉽습니다."
@@ -203,7 +204,7 @@ const gmHeroCaption = '가족의 생월을 여러 보석으로 표현하는 디�
 const gmHeroWidth = 1536
 const gmHeroHeight = 1024
 const gmReviewedBy = '귀족 주얼리 상담팀'
-const gmSourceNote = '탄생석 선택지는 GIA, 가족 탄생석 반지의 사례는 Jared의 원문을 참고했습니다. 같은 생월의 표현 방식과 배치 비교표·문의 예시는 귀족의 주문 상담을 준비하기 위한 제안입니다.'
+const gmSourceNote = '탄생석 선택지는 GIA, 가족 탄생석 반지의 사례는 Stuller의 원문을 참고했습니다. 같은 생월의 표현 방식과 배치 비교표·문의 예시는 귀족의 주문 상담을 준비하기 위한 제안입니다.'
 const gmSources = [
   {
     "label": "GIA — 6월 탄생석의 여러 선택지",
@@ -211,9 +212,9 @@ const gmSources = [
     "note": "한 생월에 여러 탄생석 후보가 있는 사례를 확인할 수 있습니다."
   },
   {
-    "label": "Jared — 가족·어머니 탄생석 주얼리",
-    "url": "https://www.jared.com/personalized/mothers-jewelry/c/7000000304",
-    "note": "자녀의 탄생석을 담은 반지를 소개하는 브랜드 사례입니다."
+    "label": "Stuller · 가족의 탄생석을 담는 디자인",
+    "url": "https://blog.stuller.com/five-ways-to-create-personalized-jewelry-with-traditional-family-mountings/",
+    "note": "자녀 두 명을 두 개의 탄생석으로 나타내는 반지 디자인의 예시입니다."
   }
 ]
 // guide-manager:data:end
@@ -254,7 +255,6 @@ useHead({
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
         author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
-        reviewedBy: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: gmReviewedBy, url: siteConfig.url },
         publisher: {
           '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url,
           logo: { '@type': 'ImageObject', url: siteConfig.url + '/favicon.svg' },
@@ -300,5 +300,28 @@ useHead({
     :related-links="relatedLinks"
     :source-note="gmSourceNote"
     :sources="gmSources"
-  />
+  >
+    <template #section-example="{ index }">
+      <figure v-if="index === 1" class="birthstone-plan">
+        <div>
+          <strong>세 사람을 한 자리씩</strong>
+          <ol aria-label="세 자리 배열"><li>3월</li><li>7월</li><li>3월</li></ol>
+        </div>
+        <div>
+          <strong>같은 생월을 한 자리에</strong>
+          <ol aria-label="두 자리 배열"><li>3월</li><li>7월</li></ol>
+        </div>
+        <figcaption>세 가족의 생월을 위치로 나타낸 예시입니다. 원석의 색과 크기, 실제 세팅 간격은 상담에서 정합니다.</figcaption>
+      </figure>
+    </template>
+  </GuideArticleView>
 </template>
+
+<style scoped>
+.birthstone-plan { padding: 22px 0; border-block: 1px solid rgba(201, 162, 39, .4); display: grid; gap: 20px; }
+.birthstone-plan div { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+.birthstone-plan strong { font-size: 16px; }
+.birthstone-plan ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
+.birthstone-plan li { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #d4b44a; border-radius: 50%; color: #ead187; font-size: 15px; }
+.birthstone-plan figcaption { color: #cfc6b9; line-height: 1.7; font-size: 14px; }
+</style>

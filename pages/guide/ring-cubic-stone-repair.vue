@@ -167,9 +167,9 @@ const gmSources = [
     "note": "발톱과 보석 사이의 틈, 부적절한 안착 등으로 보석이 움직이거나 빠질 수 있음을 설명합니다."
   },
   {
-    "label": "Jewelers of America, Jewelry Repair",
-    "url": "https://www.jewelers.org/buying-jewelry/jewelry-repair-and-care/jewelry-repair",
-    "note": "발톱 조정, 금속 덧대기, 발톱 머리 교체와 수리 전 점검·견적·고객 허가 절차를 설명합니다."
+    "label": "Jewelers of America · Repairs",
+    "url": "https://www.jewelers.org/find-a-jeweler/repair-care/repair/",
+    "note": "일반적인 수리 작업과 사전 점검의 예시입니다. 개별 제품의 작업 범위와 일정은 실물 확인이 필요합니다."
   },
   {
     "label": "GIA, More than the Mohs Scale: Understanding Gem Durability",
@@ -220,8 +220,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {

@@ -92,6 +92,7 @@ const sections = [
   },
   {
     title: '펜던트와 체인을 맞추는 세 가지 치수',
+    links: [{ to: '/guide/mother-of-pearl-necklace-pendant-selection', label: '자개 펜던트에 기존 체인이 통과하는지 확인하기' }],
     paragraphs: [
       '펜던트를 함께 착용하려면 체인 폭, 펜던트 고리의 안쪽 크기, 체인 끝장식의 최대 폭을 비교해야 합니다. 체인 본체가 고리에 들어가도 끝장식이 통과하지 못하면 펜던트를 끼울 수 없고, 고리가 너무 넓으면 펜던트가 앞뒤로 쉽게 돌아갈 수 있습니다.',
       '펜던트 무게도 고려하세요. 가는 체인에 무거운 펜던트를 달면 목 앞쪽이 과하게 당기고 한 지점의 마모가 빨라질 수 있습니다. 완성 상태에서 펜던트가 중앙에 머무는지, 잠금장치가 앞으로 돌아오는지까지 확인하는 편이 좋습니다.',
@@ -173,8 +174,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -198,6 +199,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="이 글의 용어와 선택 기준은 아래 자료를 참고하세요. 귀족에서 상담할 때는 실제 제품의 사양과 희망 조건을 함께 확인합니다."
+    :sources="[
+      { label: 'Jewelers of America · 체인 모양', url: 'https://www.jewelers.org/find-a-jeweler/buying-guides/jewelry-styles/chains/', note: '체인 링크의 생김새와 연결 방식에 따른 종류를 소개합니다.' },
+    ]"
     category="선택"
     keyword="목걸이 체인 종류"
     inquiry-type="custom"

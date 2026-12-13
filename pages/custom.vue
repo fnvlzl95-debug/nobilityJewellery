@@ -122,27 +122,43 @@ const advantages = [
   <div class="container">
     <!-- Header -->
         <div class="custom-header">
-          <span class="label">Custom Made</span>
           <h1 class="title">종로 주얼리 주문제작</h1>
           <p class="desc">
-            반지·목걸이·팔찌의 참고 사진과 바꾸고 싶은 부분을 알려주세요.<br>
+            반지·목걸이·팔찌의 참고 사진과 바꾸고 싶은 부분을 알려주세요. <br>
             소재·색상·각인과 희망 수령일을 확인해 제작 가능 범위와 견적을 안내합니다.
           </p>
+          <p class="custom-timing">제작은 최소 3주가 걸립니다. 디자인과 사양이 정해지면 수령일을 안내합니다.</p>
         </div>
 
-        <!-- Advantages -->
-        <div class="advantages-section">
-          <div class="advantages-grid">
-            <div
-              v-for="(adv, index) in advantages"
-              :key="index"
-              class="advantage-item"
-            >
-              <h3 class="advantage-title">{{ adv.title }}</h3>
-              <p class="advantage-desc">{{ adv.desc }}</p>
-            </div>
+        <!-- Gallery -->
+        <div class="gallery-section">
+          <h2 class="section-title">주문제작 갤러리</h2>
+          <div class="gallery-grid">
+            <NuxtLink to="/gallery/diamond-solitaire-couple-ring">
+              <ServiceImage src="/Image/ring/NS0102.webp" alt="다이아몬드 솔리테어 커플링 정면 디자인" layout="square" loading="eager" fetchpriority="high" />
+            </NuxtLink>
+            <NuxtLink to="/gallery/promise-couple-ring">
+              <ServiceImage src="/Image/ring/NN0103.webp" alt="프라미스 각인 커플링의 레터링 디자인" layout="square" loading="eager" />
+            </NuxtLink>
+            <NuxtLink to="/gallery/pure-gold-horse-baby-ring">
+              <ServiceImage src="/Image/ring/SB0101.webp" alt="24K 순금 돌반지 주문제작 - 띠별 디자인" layout="square" loading="lazy" />
+            </NuxtLink>
+            <NuxtLink to="/gallery/pure-gold-snake-baby-ring">
+              <ServiceImage src="/Image/ring/pure-gold-snake-baby-ring-01.webp" alt="왕관을 쓴 뱀 캐릭터의 뱀띠 아기 돌반지" layout="square" loading="lazy" />
+            </NuxtLink>
+          </div>
+          <div class="gallery-cta">
+            <NuxtLink to="/gallery" class="btn-text">
+              <span>더 많은 제품 보기</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </NuxtLink>
           </div>
         </div>
+
+        <!-- 핵심 제작 조건과 디자인 확인 후 바로 상담을 시작할 수 있습니다. -->
+        <ConsultationNextStep path="/custom" />
 
         <!-- Custom Types -->
         <div class="types-section">
@@ -220,35 +236,20 @@ const advantages = [
           </div>
         </div>
 
-        <!-- Gallery -->
-        <div class="gallery-section">
-          <h2 class="section-title">주문제작 갤러리</h2>
-          <div class="gallery-grid">
-            <NuxtLink to="/gallery/diamond-solitaire-couple-ring">
-              <img src="/Image/ring/NS0102.webp" alt="다이아몬드 솔리테어 커플링 정면 디자인" loading="lazy" />
-            </NuxtLink>
-            <NuxtLink to="/gallery/promise-couple-ring">
-              <img src="/Image/ring/NN0103.webp" alt="프라미스 각인 커플링의 레터링 디자인" loading="lazy" />
-            </NuxtLink>
-            <NuxtLink to="/gallery/pure-gold-horse-baby-ring">
-              <img src="/Image/ring/SB0101.webp" alt="24K 순금 돌반지 주문제작 - 띠별 디자인" loading="lazy" />
-            </NuxtLink>
-            <NuxtLink to="/gallery/pure-gold-snake-baby-ring">
-              <img src="/Image/ring/pure-gold-snake-baby-ring-01.webp" alt="왕관을 쓴 뱀 캐릭터의 뱀띠 아기 돌반지" loading="lazy" />
-            </NuxtLink>
-          </div>
-          <div class="gallery-cta">
-            <NuxtLink to="/gallery" class="btn-text">
-              <span>더 많은 제품 보기</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </NuxtLink>
+        <!-- Advantages -->
+        <div class="advantages-section">
+          <h2 class="sr-only">제작 상담과 품질 보증</h2>
+          <div class="advantages-grid">
+            <div
+              v-for="(adv, index) in advantages"
+              :key="index"
+              class="advantage-item"
+            >
+              <h3 class="advantage-title">{{ adv.title }}</h3>
+              <p class="advantage-desc">{{ adv.desc }}</p>
+            </div>
           </div>
         </div>
-
-        <!-- 핵심 제작 조건과 디자인 확인 후 바로 상담을 시작할 수 있습니다. -->
-        <ConsultationNextStep path="/custom" />
 
         <ServiceQuestions path="/custom" />
 
@@ -345,7 +346,25 @@ const advantages = [
 /* Header */
 .custom-header {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 32px;
+  word-break: keep-all;
+}
+
+.custom-timing {
+  margin: 12px auto 0;
+  color: #dfc487;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.gallery-section .section-title { margin-bottom: 18px; }
+
+@media (max-width: 600px) {
+  .custom-header { text-align: left; margin-bottom: 24px; }
+  .custom-header .title { font-size: clamp(25px, 7.4vw, 32px); }
+  .custom-header .desc { line-height: 1.65; color: rgba(245, 240, 230, .84); }
+  .custom-header br { display: none; }
+  .gallery-section .section-title { text-align: left; font-size: 21px; margin-bottom: 12px; }
 }
 
 .label {
@@ -640,7 +659,7 @@ const advantages = [
 
 /* Gallery */
 .gallery-section {
-  margin-bottom: 80px;
+  margin-bottom: 40px;
 }
 
 .gallery-grid {
@@ -656,6 +675,7 @@ const advantages = [
 }
 
 .gallery-grid img {
+  height: auto;
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;

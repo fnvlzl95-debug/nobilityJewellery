@@ -99,6 +99,7 @@ const sections = [
   },
   {
     title: '각인·무늬·도금 복원 시간을 별도로 확인하세요',
+    links: [{ to: '/guide/thin-gold-ring-shank-repair', label: '보강 수리와 안쪽 각인을 함께 상담하는 순서' }],
     paragraphs: [
       '안쪽 각인이 링 아래쪽 접합 위치와 겹치면 일부 글자가 손상될 수 있어 재각인이 필요합니다. 바깥쪽에 연속 무늬, 밀그레인이나 특수 텍스처가 있다면 접합부 주변을 같은 패턴으로 복원해야 하므로 단순 연마보다 작업이 늘어납니다.',
       '유광 반지를 무광으로 바꾸거나 전체 흠집 제거까지 함께 의뢰하면 이는 사이즈 조절과 별도 마감 작업입니다. 화이트골드 재도금, 각인 복원과 전체 폴리싱이 견적에 포함됐는지, 기존 형태를 어느 범위까지 복원하는지 확인해야 예상한 날짜와 결과를 맞출 수 있습니다.',
@@ -175,8 +176,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -197,6 +198,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="소재와 관리에 관한 기준은 아래 자료에서 확인할 수 있습니다. 귀족의 작업 범위와 견적, 소요 기간은 제품 상태와 상담 시점에 따라 달라집니다."
+    :sources="[
+      { label: 'Jewelers of America · 반지 수리', url: 'https://www.jewelers.org/find-a-jeweler/repair-care/repair/', note: '반지 크기를 조절하는 작업의 예입니다. 처리 기간은 보석과 밴드 구조를 확인한 뒤 안내합니다.' },
+    ]"
     category="기간"
     keyword="반지 사이즈 수리 기간"
     inquiry-type="repair"

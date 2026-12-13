@@ -1,10 +1,20 @@
 import { siteConfig } from './config/site'
+import { guideCardImage, guideCardWidths } from './utils/guide-card'
+import { galleryCardImage, galleryCardWidths } from './utils/gallery-card'
 import { galleryItems } from './data/gallery-items'
 import { guidePosts } from './data/guide-posts'
-import { readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { collapseInlineStyles, markInlineStyles, prioritizeAssets } from './scripts/inline-styles'
 import { join, relative } from 'node:path'
 
 const pagesDir = join(process.cwd(), 'pages')
+const generatedStyles = new Map<string, string>()
+// Keep preload and @font-face on the same revision across subset changes.
+const homeFont = 'noblesse-ui-home.woff2'
+const homeRevision = createHash('sha256')
+  .update(readFileSync(join(process.cwd(), 'public', 'fonts', homeFont)))
+  .digest('hex').slice(0, 12)
 
 const getPrerenderRoutes = (dir = pagesDir): string[] => {
   return readdirSync(dir).flatMap((entry) => {
@@ -40,6 +50,8 @@ const buildPrerenderRoutes = (): string[] => [
   // /guide는 Worker가 그리고, /admin은 로그인해야 쓰는 화면이라 정적 파일로 굽지 않는다.
   ...getPrerenderRoutes().filter(route => route !== '/guide' && !route.startsWith('/admin')),
   ...galleryItems.map((item) => `/gallery/${item.slug}`),
+  ...new Set(galleryItems.flatMap(item => galleryCardWidths.map(width => galleryCardImage(item.images[0], width)))),
+  ...new Set(guidePosts.flatMap(post => guideCardWidths.map(width => guideCardImage(post.image, width)))),
 ]
 
 const seoUpdatedAt = '2026-10-22'
@@ -54,9 +66,15 @@ const productionPeriodUpdatedAt = '2026-11-07'
 const productionPeriodPaths = new Set(['/custom', '/wedding', '/baby-gold', '/couple-ring', '/contact', '/wholesale'])
 const revisedServicePaths = new Set(['/wedding', '/buy-gold', '/custom', '/repair', '/couple-ring'])
 const auditRevisedPaths = new Set(['/', '/custom', '/repair', '/baby-gold', '/wedding', '/buy-gold', '/privacy'])
-const serviceLastmod = (path: string) => productionPeriodPaths.has(path) ? productionPeriodUpdatedAt : auditRevisedPaths.has(path)
-  ? '2026-10-22'
-  : revisedServicePaths.has(path) ? '2026-10-03' : consultationPagesUpdatedAt
+// Only material page revisions advance lastmod. A shared nav or button update
+// does not change product history or the publication date of every guide.
+const revisedOverviewPaths = new Set(['/', '/custom', '/gallery'])
+const serviceLastmod = (path: string) => {
+  if (revisedOverviewPaths.has(path)) return '2026-12-12'
+  if (productionPeriodPaths.has(path)) return productionPeriodUpdatedAt
+  if (auditRevisedPaths.has(path)) return '2026-10-22'
+  return revisedServicePaths.has(path) ? '2026-10-03' : consultationPagesUpdatedAt
+}
 const sitemapUrls = [
   ...guidePosts.map((guide) => ({
     loc: guide.path,
@@ -67,7 +85,7 @@ const sitemapUrls = [
     lastmod: galleryTemplateUpdatedAt,
   })),
   { loc: '/guide', lastmod: guideListingUpdatedAt },
-  { loc: '/gallery', lastmod: galleryTemplateUpdatedAt },
+  { loc: '/gallery', lastmod: serviceLastmod('/gallery') },
   { loc: '/wedding', lastmod: serviceLastmod('/wedding') },
   ...['/', '/custom', '/repair', '/baby-gold', '/couple-ring', '/buy-gold', '/privacy'].map(loc => ({ loc, lastmod: serviceLastmod(loc) })),
   { loc: '/contact', lastmod: serviceLastmod('/contact') },
@@ -140,11 +158,7 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         // First-party subset preserves the existing typeface with fewer font requests.
-        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/noblesse-ui-home.woff2', crossorigin: '' },
-      ],
-      script: [
-        // .reveal 등 JS 의존 스타일의 게이트 클래스 — JS 미실행 시 콘텐츠가 숨지 않도록
-        { innerHTML: 'document.documentElement.classList.add("js-enabled")' },
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: `/fonts/${homeFont}?v=${homeRevision}`, crossorigin: '' },
       ],
     },
   },
@@ -161,6 +175,22 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'cloudflare-pages',
+    hooks: {
+      'prerender:generate'(route) {
+        if (route.error || !route.contentType?.startsWith('text/html') || !route.contents) return
+        if (!generatedStyles.size) {
+          const dir = join(process.cwd(), '.nuxt', 'dist', 'client', '_nuxt')
+          if (!existsSync(dir)) return
+          for (const file of readdirSync(dir)) {
+            if (file.endsWith('.css') && statSync(join(dir, file)).isFile()) {
+              generatedStyles.set(file, readFileSync(join(dir, file), 'utf8'))
+            }
+          }
+        }
+        const html = collapseInlineStyles(prioritizeAssets(route.contents), name => generatedStyles.get(name))
+        route.contents = markInlineStyles(html, generatedStyles)
+      },
+    },
     cloudflare: {
       pages: {
         routes: {

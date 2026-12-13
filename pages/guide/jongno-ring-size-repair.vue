@@ -67,8 +67,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -112,6 +112,7 @@ useHead({
     :sections="[
       {
         title: '사이즈 조절 전 먼저 봐야 할 부분',
+        links: [{ to: '/guide/thin-gold-ring-shank-repair', label: '호수를 바꾸기 전에 밴드 두께와 휘어짐 확인하기' }],
         paragraphs: ['반지 사이즈 수리는 단순히 금속을 늘리거나 줄이는 작업처럼 보이지만, 실제로는 디자인 구조와 마감 상태를 함께 봐야 합니다. 특히 커플링이나 보석이 있는 반지는 형태가 달라지지 않도록 확인이 필요합니다.'],
         bullets: ['반지 폭과 두께', '14K·18K·순금 등 소재', '보석 세팅 위치', '안쪽 각인과 바깥쪽 무늬', '현재 착용감과 원하는 호수']
       },

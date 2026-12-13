@@ -7,7 +7,7 @@ const pageTitle = '이터니티 반지, 하프와 풀 선택법 | 귀족'
 const pageDescription = '이터니티 반지를 고를 때는 하프·풀 이름보다 보석이 이어지는 범위를 확인하세요. 정면의 끝점과 손바닥 쪽 구조, 호수별 배열을 비교하고 원하는 반지의 주문 조건을 상담할 수 있습니다.'
 const ogImage = `${siteConfig.url}/Image/guide/eternity-ring-half-full-selection-hero-b64e5c09.webp`
 const publishedAt = '2026-09-21'
-const updatedAt = '2026-10-22'
+const updatedAt = '2026-12-12'
 const faqItems = [
   {
     "question": "하프 이터니티는 보석이 정확히 절반에만 있나요?",
@@ -74,6 +74,7 @@ const sections: Array<{
   {
     "title": "정면 사진의 양끝을 짚어 보세요",
     "paragraphs": [
+      "사진 위에 두 표시를 해보세요. 손가락을 모았을 때 옆 손가락에 닿는 자리와 보석 줄이 끝나는 자리입니다. 두 자리가 겹친다면 같은 호수에서 끝 쪽을 금속 면으로 남긴 안도 착용해 보세요. 나중에 호수를 조절할 여유는 별도로 확인해야 합니다.",
       "하프 후보를 고를 때는 가운데 보석만 보지 말고 줄의 양끝을 찾아보세요. 정면 사진에서는 풍성하게 보여도 옆으로 돌리면 금속 면이 시작되는 위치가 드러납니다. 원하는 것은 손가락 위쪽만의 장식인지, 양옆까지 이어지는 장식인지 사진에 표시해 보세요.",
       "풀 후보라면 정면 한 장으로 둘레 전체를 판단하지 말고 반대편 사진도 확인하세요. 상품명이 이터니티이거나 파베라는 이유만으로 반드시 한 바퀴 전체에 보석이 있다고 추정하지 않는 것이 좋습니다. 보석 줄의 수와 실제 배열 범위는 각각 확인할 항목입니다.",
       "정면에서 좋아 보이는 범위를 찾았더라도 양옆에서 보석과 세팅이 옆 손가락에 닿는 느낌은 별도로 확인하세요. 이 글의 비교표는 둘레 범위를 고르기 위한 기준이며, 특정 형태가 누구에게나 편하다는 뜻은 아닙니다."
@@ -217,7 +218,6 @@ useHead({
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
         author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
-        reviewedBy: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: gmReviewedBy, url: siteConfig.url },
         publisher: {
           '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url,
           logo: { '@type': 'ImageObject', url: siteConfig.url + '/favicon.svg' },

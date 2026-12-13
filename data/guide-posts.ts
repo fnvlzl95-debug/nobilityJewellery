@@ -163,6 +163,7 @@ export const guidePosts: GuidePostSummary[] = [
       keyword: '자개 목걸이',
       image: '/Image/guide/mother-of-pearl-necklace-pendant-selection-hero.webp',
       publishedAt: '2026-11-24',
+      updatedAt: '2026-12-12',
       category: '소재·보석',
     },
   {
@@ -243,6 +244,7 @@ export const guidePosts: GuidePostSummary[] = [
       keyword: '반지 보강 수리',
       image: '/Image/guide/thin-gold-ring-shank-repair-hero.webp',
       publishedAt: '2026-11-15',
+      updatedAt: '2026-12-12',
       category: '수리',
     },
   {
@@ -253,6 +255,7 @@ export const guidePosts: GuidePostSummary[] = [
       keyword: '다이아 반지 낮추기',
       image: '/Image/guide/diamond-ring-lower-setting-remodel-hero.webp',
       publishedAt: '2026-11-14',
+      updatedAt: '2026-12-12',
       category: '주문',
     },
   {
@@ -283,6 +286,7 @@ export const guidePosts: GuidePostSummary[] = [
       keyword: '귀걸이 목걸이 리폼',
       image: '/Image/guide/single-earring-to-pendant-remodel-hero.webp',
       publishedAt: '2026-11-12',
+      updatedAt: '2026-12-12',
       category: '주문',
     },
   {
@@ -584,7 +588,7 @@ export const guidePosts: GuidePostSummary[] = [
       keyword: '가족 탄생석 반지',
       image: '/Image/guide/family-birthstone-ring-custom-order-hero-103279c0.webp',
       publishedAt: '2026-10-10',
-      updatedAt: '2026-10-22',
+      updatedAt: '2026-12-12',
       category: '주문',
     },
   {
@@ -809,7 +813,7 @@ export const guidePosts: GuidePostSummary[] = [
       keyword: '이터니티 반지 하프 풀',
       image: '/Image/guide/eternity-ring-half-full-selection-hero-b64e5c09.webp',
       publishedAt: '2026-09-21',
-      updatedAt: '2026-10-22',
+      updatedAt: '2026-12-12',
       category: '선택',
     },
   {
@@ -1135,6 +1139,7 @@ export const guidePosts: GuidePostSummary[] = [
       keyword: '585 750 14K 18K 선택',
       image: '/Image/guide/gold-585-vs-750-selection-hero.webp',
       publishedAt: '2026-08-19',
+      updatedAt: '2026-12-12',
       category: '선택',
     },
   {
@@ -1377,6 +1382,7 @@ export const guidePosts: GuidePostSummary[] = [
     keyword: '결혼반지 제작 기간',
     image: '/Image/guide/wedding-ring-production-time-hero.webp',
     publishedAt: '2026-07-30',
+    updatedAt: '2026-12-12',
     category: '기간',
   },
   {
@@ -1479,7 +1485,7 @@ export const guidePosts: GuidePostSummary[] = [
     keyword: '목걸이 엉켰을 때 푸는 법',
     image: '/Image/guide/necklace-untangling-hero.webp',
     publishedAt: '2026-07-24',
-    updatedAt: '2026-08-25',
+    updatedAt: '2026-12-12',
     category: '관리',
   },
   {
@@ -1981,6 +1987,7 @@ export const guidePosts: GuidePostSummary[] = [
     keyword: '금목걸이 수리 기간',
     image: '/Image/necklace/NC0301.webp',
     publishedAt: '2026-03-30',
+    updatedAt: '2026-12-12',
     category: '기간',
   },
   {

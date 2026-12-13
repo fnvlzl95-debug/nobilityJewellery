@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, watch, onMounted, onUnmounted } from 'vue'
+import { storeDetails } from '~/utils/store-schema'
+import { ref, onMounted, onUnmounted } from 'vue'
 
 import { galleryItems, categories } from '~/data/gallery-items'
 import { faqItems } from '~/data/faq-items'
@@ -19,20 +20,8 @@ const handleGalleryPreviewClick = (title: string, slug: string) => {
   trackEvent('home_gallery_preview_click', { item_name: title, destination: `/gallery/${slug}` })
 }
 
-const handlePhoneClick = () => {
-  trackPhoneClick('home', {
-    placement: 'hero',
-    intent: 'general',
-    topic: '종로 귀금속 상담',
-  })
-}
-
-const handleKakaoClick = () => {
-  trackKakaoClick('home', {
-    placement: 'hero',
-    intent: 'general',
-    topic: '종로 귀금속 상담',
-  })
+const handleHeroLink = (to: string) => {
+  trackEvent('home_service_click', { placement: 'hero', target_path: to })
 }
 
 const handleLocationPhoneClick = () => {
@@ -63,6 +52,7 @@ const iconPaths: Record<string, string> = {
   custom: '<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',
   repair: '<path d="M14 6a4 4 0 105.5 5.5L21 13l-8 8-2-2 8-8 1.5-1.5A4 4 0 0014 6z"/><path d="M6 6l4 4"/>',
   buy: '<rect x="3" y="7" width="18" height="12" rx="1"/><path d="M7 7V5h10v2M3 11h18"/>',
+  couple: '<circle cx="8.5" cy="12" r="6"/><circle cx="15.5" cy="12" r="6"/>',
   wedding: '<path d="M4 8h16l-1.5 11h-13z"/><path d="M8 8V6a4 4 0 018 0v2"/>',
   wholesale: '<path d="M3 9l9-5 9 5v10l-9 5-9-5z"/><path d="M3 9l9 5 9-5M12 14v10"/>',
   chat: '<path d="M21 12a8 8 0 01-8 8H5l-2 2V12a8 8 0 018-8h2a8 8 0 018 8z"/>',
@@ -78,6 +68,7 @@ const serviceTiles = [
   { to: '/custom', label: '주문제작', eng: 'CUSTOM MADE', icon: 'custom' },
   { to: '/repair', label: '수리·AS', eng: 'REPAIR SERVICE', icon: 'repair' },
   { to: '/buy-gold', label: '금매입', eng: 'GOLD PURCHASE', icon: 'buy' },
+  { to: '/couple-ring', label: '커플링', eng: 'COUPLE RINGS', icon: 'couple' },
   { to: '/wedding', label: '결혼예물', eng: 'WEDDING', icon: 'wedding' },
   { to: '/wholesale', label: '도매', eng: 'WHOLESALE', icon: 'wholesale' },
 ]
@@ -172,10 +163,8 @@ useHead({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'JewelryStore',
-        '@id': siteConfig.url,
         name: siteConfig.name,
         description: '종로 귀금속 도매 전문. 반지, 목걸이, 귀걸이, 팔찌 도매 상담, 주문 제작, 수리·세공까지.',
-        url: siteConfig.url,
         telephone: siteConfig.phoneFormatted,
         address: {
           '@type': 'PostalAddress',
@@ -190,14 +179,7 @@ useHead({
           latitude: siteConfig.geo.latitude,
           longitude: siteConfig.geo.longitude
         },
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: siteConfig.hours.days,
-            opens: siteConfig.hours.open,
-            closes: siteConfig.hours.close
-          }
-        ],
+        ...storeDetails(siteConfig),
         image: `${siteConfig.url}${siteConfig.ogImage}`,
         priceRange: '$$',
         currenciesAccepted: 'KRW',
@@ -234,35 +216,14 @@ useHead({
   ]
 })
 
-const isMenuOpen = ref(false)
-const isScrolled = ref(false)
-const heroLoaded = ref(true)
+const firstPaint = useInitialLayout()
 const mapLoaded = ref(false)
 const mapWrapper = ref<HTMLElement | null>(null)
 
 
 
-let revealObserver: IntersectionObserver | null = null
-let fallbackScrollHandler: (() => void) | null = null
-
-const scrollTo = (id: string) => {
-  isMenuOpen.value = false
-  // Reset body scroll lock when menu closes
-  document.body.style.overflow = ''
-  const target = document.getElementById(id)
-  if (target) {
-    target.scrollIntoView({ behavior: 'smooth' })
-  }
-}
-
-// Watch menu state for scroll lock and focus management
-watch(isMenuOpen, (open) => {
-  document.body.style.overflow = open ? 'hidden' : ''
-  // 메뉴 열릴 때 모든 포커스 해제
-  if (open) {
-    (document.activeElement as HTMLElement)?.blur()
-  }
-})
+let revealObserver: IntersectionObserver | undefined
+let mapObserver: IntersectionObserver | undefined
 
 // 3D Tilt Effect for cards
 const handleTilt = (e: MouseEvent, el: HTMLElement) => {
@@ -281,54 +242,48 @@ const resetTilt = (el: HTMLElement) => {
 }
 
 onMounted(() => {
-  // Native scroll leaves mobile interaction independent of a continuous animation loop.
-  fallbackScrollHandler = () => { isScrolled.value = window.scrollY > 80 }
-  window.addEventListener('scroll', fallbackScrollHandler, { passive: true })
-  fallbackScrollHandler()
-
-  // Reveal animation observer
-  revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+  const canObserve = typeof IntersectionObserver === 'function'
+  const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (canObserve && motion) {
+    // Use the observer's geometry so mounting does not force layout for each
+    // off-screen section. Keep already visible content still on the first frame.
+    let initial = true
+    revealObserver = new IntersectionObserver((entries, observer) => {
+      const viewportBottom = window.innerHeight
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        if (!initial || entry.boundingClientRect.top >= viewportBottom) {
           entry.target.classList.add('revealed')
         }
-      })
-    },
-    { threshold: 0.08 }
-  )
-  document.querySelectorAll('.reveal').forEach((el) => revealObserver!.observe(el))
+        observer.unobserve(entry.target)
+      }
+      initial = false
+    }, { rootMargin: '80px' })
+    document.querySelectorAll('.reveal').forEach(element => revealObserver?.observe(element))
+  }
 
-  // 3D Tilt cards - only on desktop
-  if (window.matchMedia('(min-width: 1024px)').matches) {
+  if (motion && window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches) {
     document.querySelectorAll('.tilt-card').forEach((card) => {
       card.addEventListener('mousemove', (e) => handleTilt(e as MouseEvent, card as HTMLElement))
       card.addEventListener('mouseleave', () => resetTilt(card as HTMLElement))
     })
   }
 
-  // Lazy load map when visible (성능 최적화)
-  if (mapWrapper.value) {
-    const mapObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !mapLoaded.value) {
-          mapLoaded.value = true
-          mapObserver.disconnect()
-        }
-      },
-      { rootMargin: '200px' }
-    )
+  if (!canObserve) mapLoaded.value = true
+  else if (mapWrapper.value) {
+    mapObserver = new IntersectionObserver((entries, observer) => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        mapLoaded.value = true
+        observer.disconnect()
+      }
+    }, { rootMargin: '200px' })
     mapObserver.observe(mapWrapper.value)
   }
 })
 
 onUnmounted(() => {
   revealObserver?.disconnect()
-  revealObserver = null
-  if (fallbackScrollHandler) {
-    window.removeEventListener('scroll', fallbackScrollHandler)
-    fallbackScrollHandler = null
-  }
+  mapObserver?.disconnect()
 })
 
 const handleKakaoMapClick = () => {
@@ -351,9 +306,9 @@ const handleNaverMapClick = () => {
 </script>
 
 <template>
-  <div class="page">
+  <div class="page" :class="{ 'home-first-paint': firstPaint }">
     <!-- Hero Section -->
-    <section class="hero" :class="{ loaded: heroLoaded }">
+    <section class="hero">
       <div class="hero-bg">
         <NuxtImg
           src="/Image/ring/NS0102.webp"
@@ -363,7 +318,7 @@ const handleNaverMapClick = () => {
           height="1024"
           format="webp"
           quality="80"
-          sizes="sm:100vw md:100vw lg:1536px"
+          sizes="sm:100vw md:100vw lg:100vw xl:1536px"
           loading="eager"
           fetchpriority="high"
         />
@@ -388,30 +343,25 @@ const handleNaverMapClick = () => {
 
         <p class="hero-subtitle">종로 귀금속 도매의 품격</p>
 
+        <p class="hero-service">개인 주문제작과 수리도 사진으로 상담하세요.</p>
         <div class="hero-cta">
-          <a
-            :href="siteConfig.social.kakaoOpenChat"
-            target="_blank"
-            rel="noopener"
-            class="btn-magnetic"
-            @click="handleKakaoClick"
-          >
-            <span class="btn-text">카톡 문의</span>
+          <NuxtLink to="/custom" class="btn-magnetic" @click="handleHeroLink('/custom')">
+            <span class="btn-text">주문제작</span>
             <span class="btn-glow"></span>
-          </a>
-          <a :href="`tel:${siteConfig.phone}`" class="btn-outline-gold" @click="handlePhoneClick">
-            <span>전화 상담</span>
-          </a>
-          <NuxtLink to="/gallery" class="btn-outline-gold">
+          </NuxtLink>
+          <NuxtLink to="/repair" class="btn-outline-gold" @click="handleHeroLink('/repair')">
+            <span>수리 안내</span>
+          </NuxtLink>
+          <NuxtLink to="/gallery" class="btn-outline-gold" @click="handleHeroLink('/gallery')">
             <span>갤러리 보기</span>
           </NuxtLink>
         </div>
       </div>
 
-      <button @click="scrollTo('about')" class="scroll-indicator" aria-label="스크롤">
-        <span class="scroll-text">Scroll</span>
-        <span class="scroll-line"></span>
-      </button>
+      <a href="#about" class="scroll-indicator">
+        <span class="scroll-text">귀족 소개</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
 
       <!-- Floating elements -->
       <div class="hero-float hero-float-1"></div>
@@ -460,7 +410,8 @@ const handleNaverMapClick = () => {
               format="webp"
               quality="90"
               loading="lazy"
-              sizes="sm:100vw md:50vw lg:520px"
+              sizes="xs:90vw sm:100vw md:50vw lg:520px"
+              fetchpriority="low"
             />
           </div>
           <div class="about-content">
@@ -778,6 +729,7 @@ const handleNaverMapClick = () => {
           format="webp"
           quality="82"
           loading="lazy"
+          fetchpriority="low"
           sizes="sm:100vw md:100vw lg:1600px"
         />
         <div class="cta-gradient"></div>
@@ -817,6 +769,23 @@ const handleNaverMapClick = () => {
 </template>
 
 <style scoped>
+.page > section[id] {
+  scroll-margin-top: 104px;
+}
+
+/* A fragment needs the full layout before the browser scrolls to it. */
+@media screen and (scripting: enabled) and (max-width: 640px) {
+  .home-first-paint:not(:has(:target)) > .section-block:nth-child(n+4),
+  .home-first-paint:not(:has(:target)) > .section-location {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--initial-space, 520px);
+  }
+  .home-first-paint > .section-guide { --initial-space: 920px; }
+  .home-first-paint > #repair { --initial-space: 790px; }
+  .home-first-paint > #buy-gold { --initial-space: 1320px; }
+  .home-first-paint > .section-location { --initial-space: 980px; }
+}
+
 /* ===== Base ===== */
 .page {
   background: #1a1613;
@@ -848,8 +817,8 @@ const handleNaverMapClick = () => {
 /* ===== Hero Section ===== */
 .hero {
   position: relative;
-  height: 100vh;
-  min-height: 700px;
+  min-height: max(700px, 100vh);
+  padding: 104px 0 132px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -864,35 +833,15 @@ const handleNaverMapClick = () => {
 
 .hero-image {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scale(1.1);
-  min-width: 100%;
-  min-height: 100%;
-  width: auto;
-  height: auto;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center center;
-  opacity: 1;
-  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 모바일 히어로 최적화 */
 @media (max-width: 768px) {
-  .hero {
-    min-height: 100vh;
-    min-height: 100svh;
-  }
-
-  .hero-image {
-    min-width: 100%;
-    min-height: 100%;
-  }
-}
-
-.hero.loaded .hero-image {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
+  .hero { min-height: 100vh; min-height: 100svh; padding: 100px 0 146px; }
 }
 
 .hero-overlay {
@@ -927,14 +876,6 @@ const handleNaverMapClick = () => {
   justify-content: center;
   gap: 16px;
   margin-bottom: 24px;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
-}
-
-.hero.loaded .hero-tag {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .tag-line {
@@ -948,7 +889,7 @@ const handleNaverMapClick = () => {
   font-weight: 700;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: #c9a227;
+  color: #e1bf58;
 }
 
 .hero-title {
@@ -965,21 +906,6 @@ const handleNaverMapClick = () => {
   line-height: 1;
   color: #f5f0e6;
   text-shadow: 0 4px 40px rgba(26, 22, 19, 0.3);
-  opacity: 0;
-  transform: translateY(60px);
-  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hero.loaded .title-line:nth-child(1) {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.4s;
-}
-
-.hero.loaded .title-line:nth-child(2) {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.5s;
 }
 
 .hero-subtitle {
@@ -987,30 +913,23 @@ const handleNaverMapClick = () => {
   font-weight: 300;
   letter-spacing: 0.2em;
   color: rgba(245, 240, 230, 0.8);
-  margin-bottom: 48px;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
+  margin-bottom: 10px;
 }
 
-.hero.loaded .hero-subtitle {
-  opacity: 1;
-  transform: translateY(0);
+.hero-service {
+  margin: 0 0 32px;
+  color: #f5f0e6;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.6;
+  word-break: keep-all;
+  text-wrap: balance;
 }
 
 .hero-cta {
   display: flex;
-  gap: 20px;
+  gap: 16px;
   justify-content: center;
   flex-wrap: wrap;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s;
-}
-
-.hero.loaded .hero-cta {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .btn-magnetic {
@@ -1081,9 +1000,9 @@ const handleNaverMapClick = () => {
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #c9a227;
-  background: transparent;
-  border: 1px solid rgba(201, 162, 39, 0.4);
+  color: #f2d884;
+  background: rgba(26, 22, 19, .48);
+  border: 1px solid rgba(201, 162, 39, 0.7);
   text-decoration: none;
   position: relative;
   overflow: hidden;
@@ -1126,22 +1045,23 @@ const handleNaverMapClick = () => {
   background: none;
   border: none;
   cursor: pointer;
-  opacity: 0;
-  animation: fadeInUp 0.8s 1.2s forwards;
+  z-index: 1;
+  min-width: 88px;
+  min-height: 44px;
+  text-decoration: none;
 }
 
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-  }
+@media (max-width: 899px) {
+  .scroll-indicator { bottom: calc(80px + env(safe-area-inset-bottom)); gap: 6px; }
+  .hero .scroll-line { height: 22px; }
 }
 
 .scroll-text {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(245, 240, 230, 0.5);
+  color: rgba(245, 240, 230, 0.8);
 }
 
 .scroll-line {
@@ -1269,7 +1189,7 @@ const handleNaverMapClick = () => {
 
 .block-desc {
   font-size: 15px;
-  color: var(--gray);
+  color: var(--text-muted);
   margin-top: 6px;
 }
 
@@ -1305,7 +1225,7 @@ const handleNaverMapClick = () => {
 
 .panel-desc {
   font-size: 13px;
-  color: var(--gray);
+  color: var(--text-muted);
   margin-bottom: 20px;
 }
 
@@ -1337,15 +1257,15 @@ const handleNaverMapClick = () => {
 
 .service-tiles {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
 .service-tile {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 10px;
-  min-height: 150px;
+  min-height: 108px;
   padding: 16px;
   background: var(--black-lighter);
   border: 1px solid rgba(245, 240, 230, 0.08);
@@ -1380,7 +1300,7 @@ const handleNaverMapClick = () => {
 
 .tile-label { display: grid; gap: 2px; }
 .tile-label b { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
-.tile-eng { font-size: 12px; letter-spacing: 0.08em; color: var(--gray); }
+.tile-eng { font-size: 12px; letter-spacing: 0.08em; color: var(--text-muted); }
 .tile-arrow { margin-top: auto; color: var(--gold); font-size: 16px; line-height: 1; }
 
 /* ===== About ===== */
@@ -1426,7 +1346,7 @@ const handleNaverMapClick = () => {
 }
 
 .about-stat strong sup { font-size: 0.5em; vertical-align: super; }
-.about-stat span { font-size: 12px; letter-spacing: 0.08em; color: var(--gray); }
+.about-stat span { font-size: 12px; letter-spacing: 0.08em; color: var(--text-muted); }
 
 /* ===== Category ===== */
 .cat-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
@@ -1502,7 +1422,7 @@ const handleNaverMapClick = () => {
   font-size: 11px;
   line-height: 1.4;
   letter-spacing: 0.16em;
-  color: var(--gold-dark);
+  color: #d4b44a;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1570,7 +1490,7 @@ const handleNaverMapClick = () => {
   margin-bottom: 4px;
 }
 
-.preview-name span { display: block; font-size: 11px; line-height: 1.4; letter-spacing: 0.16em; color: var(--gold-dark); }
+.preview-name span { display: block; font-size: 12px; line-height: 1.4; letter-spacing: 0.16em; color: #d4b44a; }
 
 .preview-plus {
   flex: 0 0 auto;
@@ -1608,7 +1528,7 @@ const handleNaverMapClick = () => {
 .guide-card:hover { border-color: var(--gold); transform: translateY(-3px); }
 .guide-cat { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--gold); }
 .guide-card b { font-size: 17px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; color: var(--white); }
-.guide-desc { font-size: 14px; color: var(--gray); line-height: 1.55; margin-top: auto; }
+.guide-desc { font-size: 14px; color: var(--text-muted); line-height: 1.55; margin-top: auto; }
 
 /* ===== Process ===== */
 .process {
@@ -1645,7 +1565,7 @@ const handleNaverMapClick = () => {
 .process-node svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.4; }
 .process-step b { display: block; font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--white); }
 .process-step b i { font-style: normal; color: var(--gold); font-variant-numeric: tabular-nums; margin-right: 6px; }
-.process-step span { font-size: 13px; color: var(--gray); line-height: 1.55; }
+.process-step span { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
 
 /* ===== Repair ===== */
 .repair-panel {
@@ -1667,7 +1587,7 @@ const handleNaverMapClick = () => {
 
 .repair-check { display: flex; gap: 10px; align-items: start; font-size: 15px; line-height: 1.5; color: var(--white); }
 .repair-check svg { flex: 0 0 18px; width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.5; margin-top: 3px; }
-.repair-check small { display: block; font-size: 13px; color: var(--gray); }
+.repair-check small { display: block; font-size: 13px; color: var(--text-muted); }
 
 .repair-media { position: relative; min-height: 280px; overflow: hidden; }
 .repair-media :deep(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1712,7 +1632,7 @@ const handleNaverMapClick = () => {
 .buy-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; }
 .buy-list svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.5; margin-top: 3px; }
 .buy-list b { display: block; font-size: 15px; font-weight: 600; color: var(--white); }
-.buy-list span { font-size: 13px; color: var(--gray); line-height: 1.5; }
+.buy-list span { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
 
 /* 계산기가 더 높을 때 남는 공간을 리스트 위아래로 분배 */
 .buy-panel .buy-list { margin-block: auto; }
@@ -1778,7 +1698,7 @@ const handleNaverMapClick = () => {
   padding: 0 20px 20px;
   font-size: 14px;
   line-height: 1.75;
-  color: var(--gray);
+  color: var(--text-muted);
 }
 
 /* ===== CTA Section ===== */
@@ -1851,7 +1771,7 @@ const handleNaverMapClick = () => {
 .cta-desc {
   font-size: 16px;
   line-height: 1.8;
-  color: var(--gray);
+  color: var(--text-muted);
   margin-bottom: 24px;
 }
 
@@ -1909,7 +1829,6 @@ const handleNaverMapClick = () => {
 
 @media (max-width: 640px) {
   /* 카드 줄 → 가로 스와이프. 다음 카드가 걸쳐 보이게 해 스와이프를 암시한다 */
-  .service-tiles,
   .cat-grid,
   .preview-grid {
     display: flex;
@@ -1924,11 +1843,13 @@ const handleNaverMapClick = () => {
     scrollbar-width: none;
   }
 
-  .service-tiles::-webkit-scrollbar,
   .cat-grid::-webkit-scrollbar,
   .preview-grid::-webkit-scrollbar { display: none; }
 
-  .service-tile { flex: 0 0 148px; scroll-snap-align: start; }
+  .service-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-tile { min-height: 72px; padding: 10px; gap: 10px; }
+  .service-tile .tile-icon { width: 28px; height: 28px; border: none; flex: 0 0 auto; }
+  .service-tile .tile-eng { display: none; }
   .cat-card,
   .preview-card { flex: 0 0 56vw; scroll-snap-align: start; }
   .cat-media,
@@ -1970,14 +1891,16 @@ const handleNaverMapClick = () => {
   .block-head { flex-direction: column; align-items: flex-start; gap: 10px; }
   .repair-checks { grid-template-columns: minmax(0, 1fr); }
 
-  /* 히어로 버튼 3개는 모바일에서 세로 전체폭 — 손가락으로 누르기 쉽게 */
-  .hero-cta { flex-direction: column; gap: 10px; width: 100%; max-width: 320px; margin: 0 auto; }
-  .btn-magnetic,
-  .btn-outline-gold { width: 100%; justify-content: center; }
-
-  /* 히어로 여백 축소 — 첫 화면에 CTA까지 들어오게 */
-  .hero-subtitle { margin-bottom: 24px; }
+  .hero-content { width: 100%; padding: 0 20px; }
+  .hero-cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 340px; margin: 0 auto; }
+  .btn-magnetic, .btn-outline-gold { min-height: 50px; width: 100%; padding: 12px; justify-content: center; }
+  .btn-magnetic { grid-column: 1 / -1; }
   .hero-tag { margin-bottom: 16px; }
+  .tag-text { color: #eed282; letter-spacing: .1em; }
+  .tag-line { width: clamp(10px, 4vw, 28px); }
+  .hero .hero-tag { gap: 10px; text-wrap: balance; }
+  .hero-subtitle { margin-bottom: 8px; }
+  .hero-service { margin-bottom: 24px; }
 
   /* 최종 CTA 버튼도 전체폭 */
   .cta-actions { flex-direction: column; align-items: stretch; max-width: 320px; margin: 0 auto; }
@@ -2135,285 +2058,10 @@ const handleNaverMapClick = () => {
   align-items: center;
   justify-content: center;
   background: #211d19;
-  color: rgba(245, 240, 230, 0.5);
+  color: rgba(245, 240, 230, 0.8);
   font-size: 14px;
 }
-/* ===== Reveal Animations ===== */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-  will-change: opacity, transform;
-}
-
-.reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-left {
-  transform: translateX(-24px);
-}
-
-.reveal-left.revealed {
-  transform: translateX(0);
-}
-
-.reveal-right {
-  transform: translateX(24px);
-}
-
-.reveal-right.revealed {
-  transform: translateX(0);
-}
-
-.reveal-delay-1 { transition-delay: 0.08s; }
-.reveal-delay-2 { transition-delay: 0.16s; }
-.reveal-delay-3 { transition-delay: 0.24s; }
-.reveal-delay-4 { transition-delay: 0.32s; }
-.reveal-delay-5 { transition-delay: 0.4s; }
-</style>
-
-<style>
-/* Mobile Menu - Luxury Design */
-.mobile-menu-overlay {
-  position: fixed;
-  inset: 0;
-  background: #1a1613;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-/* Transition */
-.menu-fade-enter-active {
-  transition: opacity 0.4s ease;
-}
-.menu-fade-leave-active {
-  transition: opacity 0.3s ease;
-}
-.menu-fade-enter-from,
-.menu-fade-leave-to {
-  opacity: 0;
-}
-
-/* Close Button */
-.mobile-menu-close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 48px;
-  height: 48px;
-  background: none;
-  border: 1px solid rgba(201, 162, 39, 0.3);
-  cursor: pointer;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s;
-}
-
-.mobile-menu-close:hover {
-  border-color: #c9a227;
-  background: rgba(201, 162, 39, 0.1);
-}
-
-.mobile-menu-close span {
-  position: absolute;
-  width: 20px;
-  height: 1.5px;
-  background: #c9a227;
-}
-
-.mobile-menu-close span:first-child {
-  transform: rotate(45deg);
-}
-
-.mobile-menu-close span:last-child {
-  transform: rotate(-45deg);
-}
-
-/* Menu Content */
-.mobile-menu {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 100px 40px 60px;
-  position: relative;
-  z-index: 5;
-}
-
-/* Brand */
-.mobile-menu-brand {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 48px;
-}
-
-.mobile-menu-brand-text {
-  font-family: var(--font-body);
-  font-size: 32px;
-  font-weight: 300;
-  color: #f5f0e6;
-  letter-spacing: 0.2em;
-}
-
-.mobile-menu-brand-line {
-  width: 60px;
-  height: 1px;
-  background: linear-gradient(90deg, #c9a227, transparent);
-}
-
-/* Navigation */
-.mobile-menu-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.mobile-menu-link {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 20px 0;
-  background: none;
-  border: none;
-  border-bottom: 1px solid rgba(245, 240, 230, 0.06);
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.3s;
-}
-
-.mobile-menu-link:first-child {
-  border-top: 1px solid rgba(245, 240, 230, 0.06);
-}
-
-.mobile-menu-link:hover,
-.mobile-menu-link:focus {
-  padding-left: 12px;
-  outline: none;
-}
-
-.mobile-menu-link:hover .mobile-menu-link-num,
-.mobile-menu-link:focus .mobile-menu-link-num {
-  color: #c9a227;
-}
-
-.mobile-menu-link:hover .mobile-menu-link-text,
-.mobile-menu-link:focus .mobile-menu-link-text {
-  color: #c9a227;
-}
-
-.mobile-menu-link-num {
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 300;
-  letter-spacing: 0.1em;
-  color: rgba(245, 240, 230, 0.6);
-  transition: color 0.3s;
-}
-
-.mobile-menu-link-text {
-  font-family: var(--font-body);
-  font-size: 24px;
-  font-weight: 300;
-  color: #f5f0e6;
-  letter-spacing: 0.02em;
-  transition: color 0.3s;
-}
-
-/* Footer */
-.mobile-menu-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
-  margin-top: 48px;
-}
-
-.mobile-menu-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 32px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #1a1613;
-  background: linear-gradient(135deg, #d4b44a 0%, #c9a227 50%, #a68820 100%);
-  text-decoration: none;
-  transition: all 0.3s;
-}
-
-.mobile-menu-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(201, 162, 39, 0.3);
-}
-
-.mobile-menu-phone {
-  font-family: var(--font-body);
-  font-size: 18px;
-  font-weight: 300;
-  color: rgba(245, 240, 230, 0.5);
-  text-decoration: none;
-  letter-spacing: 0.05em;
-  transition: color 0.3s;
-}
-
-.mobile-menu-phone:hover {
-  color: #c9a227;
-}
-
-/* Decorative Elements */
-.mobile-menu-decor {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.mobile-menu-decor-line {
-  position: absolute;
-  right: 60px;
-  top: 0;
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(to bottom, transparent, rgba(201, 162, 39, 0.2) 30%, rgba(201, 162, 39, 0.2) 70%, transparent);
-}
-
-.mobile-menu-decor-glow {
-  position: absolute;
-  bottom: -100px;
-  left: -100px;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(201, 162, 39, 0.08) 0%, transparent 60%);
-  filter: blur(60px);
-}
-
-@media (min-width: 900px) {
-  .mobile-menu-overlay {
-    display: none !important;
-  }
-}
-
-@media (max-width: 400px) {
-  .mobile-menu {
-    padding: 100px 24px 40px;
-  }
-
-  .mobile-menu-link-text {
-    font-size: 20px;
-  }
-
-  .mobile-menu-brand-text {
-    font-size: 28px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-line, .hero-float { animation: none; }
 }
 </style>

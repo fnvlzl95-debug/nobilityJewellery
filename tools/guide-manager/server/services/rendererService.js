@@ -136,7 +136,6 @@ useHead({
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: \`\${siteConfig.url}\${pagePath}\`,
         author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
-        reviewedBy: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: gmReviewedBy, url: siteConfig.url },
         publisher: {
           '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url,
           logo: { '@type': 'ImageObject', url: siteConfig.url + '/favicon.svg' },
@@ -308,7 +307,6 @@ function patchExistingGuide(source, draft, { policy = null } = {}) {
   next = next.replace(/image:\s*ogImage,/g, 'image: articleImages,');
   next = next.replace(/author:\s*\{[^\r\n]+\},/g, "author: { '@type': 'Organization', '@id': `${siteConfig.url}/#organization`, name: siteConfig.name, url: siteConfig.url },");
   next = next.replace(/publisher:\s*\{[^\r\n]+\},/g, "publisher: { '@type': 'Organization', '@id': `${siteConfig.url}/#organization`, name: siteConfig.name, url: siteConfig.url, logo: { '@type': 'ImageObject', url: `${siteConfig.url}/favicon.svg` } },");
-  if (!next.includes('reviewedBy:')) next = next.replace(/(author:\s*\{[^\r\n]+\},)/, `$1\n        reviewedBy: { '@type': 'Organization', '@id': \`\${siteConfig.url}/#organization\`, name: gmReviewedBy, url: siteConfig.url },`);
   return next;
 }
 

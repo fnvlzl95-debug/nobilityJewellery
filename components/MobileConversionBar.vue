@@ -4,6 +4,7 @@ import { siteConfig } from '~/config/site'
 import { consultationPaths } from '~/data/consultation-paths'
 
 const route = useRoute()
+const guideInquiry = useGuideInquiry()
 const { trackKakaoClick, trackPhoneClick, trackMapClick } = useGtag()
 
 const naverMapUrl = 'https://naver.me/xen7hRCZ'
@@ -25,11 +26,11 @@ const pageName = computed(() => {
 
 const intent = computed(() => {
   const path = normalizedPath.value
+  if (isGuideDetail.value) return guideInquiry.value?.path === path ? guideInquiry.value.type : 'other'
   const consultation = consultationPaths[path]
   if (consultation) return consultation.type
-  if (path.includes('repair') || path.includes('plating') || path.includes('chain') || path.includes('size')) return 'repair'
-  if (path.includes('wholesale')) return 'wholesale'
-  if (path.includes('custom') || path.includes('couple-ring') || path.includes('baby-gold') || path.includes('wedding') || path.includes('gallery')) return 'custom'
+  if (path === '/wholesale') return 'wholesale'
+  if (isGalleryDetail.value || path === '/gallery') return 'custom'
   return 'general'
 })
 
@@ -88,6 +89,9 @@ const handleNaverMapClick = () => {
     role="navigation"
     aria-label="빠른 상담"
   >
+    <a v-if="isGalleryDetail" href="#design-inquiry" class="conversion-action conversion-brief">
+      디자인 복사 안내
+    </a>
     <a
       v-if="hasKakaoLink"
       :href="siteConfig.social.kakaoOpenChat"
@@ -99,9 +103,9 @@ const handleNaverMapClick = () => {
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.67 6.75l-.95 3.53c-.08.31.26.56.52.38l4.16-2.76c.52.05 1.06.1 1.6.1 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
       </svg>
-      <span class="kakao-mobile-label">{{ isGalleryDetail ? '카톡 문의' : '카톡상담' }}</span>
+      <span class="kakao-mobile-label">{{ isGalleryDetail ? '카톡 열기' : '카톡상담' }}</span>
       <span class="kakao-desktop-copy">
-        <small>사진으로 빠른 상담</small>
+        <small>{{ isGalleryDetail ? '직접 붙여넣기' : '사진으로 상담' }}</small>
         <strong>카톡 문의</strong>
       </span>
       <span class="kakao-arrow" aria-hidden="true">→</span>
@@ -153,7 +157,16 @@ const handleNaverMapClick = () => {
 }
 
 .mobile-conversion-bar.is-gallery-detail {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1.2fr 1fr 1fr;
+}
+
+@media (min-width: 900px) {
+  .mobile-conversion-bar .conversion-brief { display: none; }
+}
+
+@media (max-width: 374px) {
+  .mobile-conversion-bar.is-gallery-detail { gap: 5px; }
+  .is-gallery-detail .conversion-action { font-size: 12px; padding: 0 3px; gap: 4px; }
 }
 
 .conversion-action {
@@ -223,7 +236,7 @@ const handleNaverMapClick = () => {
     --cta-gap: 8px;
     --cta-icon: 17px;
     --cta-title: 13px;
-    --cta-sub: 9.5px;
+    --cta-sub: 12px;
 
     right: 20px;
     bottom: 20px;
@@ -364,7 +377,7 @@ const handleNaverMapClick = () => {
     --cta-gap: 9px;
     --cta-icon: 18px;
     --cta-title: 13.5px;
-    --cta-sub: 10px;
+    --cta-sub: 12px;
 
     right: 26px;
     bottom: 24px;
@@ -380,7 +393,7 @@ const handleNaverMapClick = () => {
     --cta-gap: 10px;
     --cta-icon: 19px;
     --cta-title: 14.5px;
-    --cta-sub: 10.5px;
+    --cta-sub: 12px;
 
     right: 32px;
     bottom: 28px;
@@ -396,7 +409,7 @@ const handleNaverMapClick = () => {
     --cta-gap: 8px;
     --cta-icon: 17px;
     --cta-title: 13px;
-    --cta-sub: 9.5px;
+    --cta-sub: 12px;
 
     bottom: 18px;
   }

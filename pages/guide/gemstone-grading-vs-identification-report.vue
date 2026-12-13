@@ -171,8 +171,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -193,6 +193,11 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="이 글의 용어와 선택 기준은 아래 자료를 참고하세요. 귀족에서 상담할 때는 실제 제품의 사양과 희망 조건을 함께 확인합니다."
+    :sources="[
+      { label: 'GIA · 유색보석 감별 보고서', url: 'https://www.gia.edu/gem-lab-service/colored-stone', note: '유색보석의 종류와 확인 가능한 처리 정보 등 보고서별 검사 범위를 안내합니다.' },
+      { label: 'GIA · 다이아몬드 등급 보고서', url: 'https://4cs.gia.edu/en-us/blog/gia-diamond-grading-reports-understanding-carat-weight/', note: '다이아몬드 보고서에 중량과 치수를 표기하는 방법을 확인할 수 있습니다.' },
+    ]"
     category="소재·보석"
     keyword="보석 감정서 감별서 차이"
     inquiry-type="custom"

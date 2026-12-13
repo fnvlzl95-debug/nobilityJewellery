@@ -7,7 +7,7 @@ const pageTitle = '다이아 반지 낮추기, 리세팅 전 확인할 것 | 귀
 const pageDescription = '다이아 반지 높이가 불편하다면 보석을 잡는 부분과 옆면 구조부터 확인하세요. 낮은 세팅 리폼의 검토 범위, 견적 항목, 종로 귀족 사진 상담과 최소 3주 제작 기준을 안내합니다.'
 const ogImage = `${siteConfig.url}/Image/guide/diamond-ring-lower-setting-remodel-hero.webp`
 const publishedAt = '2026-11-14'
-const updatedAt = ''
+const updatedAt = '2026-12-12'
 const faqItems = [
   {
     "question": "높은 다이아 반지를 낮은 디자인으로 바꿀 수 있나요?",
@@ -45,6 +45,7 @@ const sections: Array<{
   {
     "title": "다이아 반지 높이를 낮출 수 있나요?",
     "paragraphs": [
+      "옆면 사진에서 다이아 아래쪽과 손가락 사이에 남은 공간을 먼저 보세요. 받침이 밴드와 한 몸이라면 높이만 바꿀 수 있는지, 새 난집이 필요한지 나눠 견적을 요청하세요. 보석을 그대로 써도 반지에서 남길 수 있는 부분은 달라집니다.",
       "기존 다이아를 활용해 낮은 세팅의 반지로 바꾸는 방향을 상담할 수 있습니다. 먼저 다이아를 받치는 난집, 난집과 밴드가 이어진 부분, 보석 아래 공간을 살펴봅니다. 기존 밴드를 활용할지 새 반지를 만들지도 이 구조와 제품 상태에 맞춰 검토합니다.",
       "다이아는 옆에서 보면 깊이가 있는 보석이므로 원하는 높이를 정할 때 실제 치수를 함께 확인해야 합니다. 현재 반지에서 무엇을 얼마나 바꿀 수 있는지, 보석 아래쪽과 손가락 사이 공간을 어떻게 확보할지 물어보세요. 상담 전에 몇 mm까지 낮출 수 있다고 정해 두기보다 원하는 착용감을 구체적으로 설명하면 좋습니다.",
       "Stuller는 중심 보석의 높이가 착용감에 영향을 주며, 착용자의 활동과 선호를 함께 고려하도록 안내합니다. “니트를 입을 때 자주 걸린다”, “반지가 높아 일상에서 잘 끼지 않게 된다”처럼 실제로 불편한 상황을 알려 주세요."
@@ -241,7 +242,6 @@ useHead({
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
         author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
-        reviewedBy: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: gmReviewedBy, url: siteConfig.url },
         publisher: {
           '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url,
           logo: { '@type': 'ImageObject', url: siteConfig.url + '/favicon.svg' },

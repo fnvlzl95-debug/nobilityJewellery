@@ -58,8 +58,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name },
-        publisher: { '@type': 'Organization', name: siteConfig.name },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
@@ -83,6 +83,10 @@ useHead({
 
 <template>
   <GuideArticleView
+    source-note="귀족의 매장 상담과 작업 절차를 기준으로 정리했습니다. 개별 제품의 조건은 상담할 때 다시 확인하세요."
+    :sources="[
+      { label: '귀족 · 반지 수리 접수', url: 'https://noblessegold.com/repair', note: '소재, 변형과 보석 상태에 따라 작업 범위와 비용을 확인합니다.' },
+    ]"
     :updated-at="updatedAt"
     category="비용"
     keyword="금반지 수리 비용"
@@ -101,6 +105,7 @@ useHead({
     :sections="[
       {
         title: '수리 종류에 따라 비용이 달라요',
+        links: [{ to: '/guide/thin-gold-ring-shank-repair', label: '반지 아래쪽이 얇아졌을 때 보강과 부분 교체 비교' }],
         paragraphs: ['같은 금반지라도 어떤 수리를 하느냐에 따라 작업 과정이 완전히 달라져요. 비용을 비교하실 때는 어떤 작업이 포함되는지부터 확인해보세요.'],
         bullets: ['사이즈 조절 — 몇 호나 줄이고 늘리는지에 따라 달라요', '땜·연결 수리 — 끊어진 부위와 보강 범위에 따라 달라요', '보석 재세팅 — 세팅 틀 상태와 보석 컨디션에 따라 달라요']
       },

@@ -46,7 +46,8 @@ test('신규 가이드 Vue와 JSON-LD를 결정적으로 렌더링한다', () =>
   assert.match(output, /const gmArticleTitle/);
   assert.match(output, /const articleImages/);
   assert.match(output, /sections\.flatMap\(\(\{ image \}\)/);
-  assert.match(output, /reviewedBy/);
+  assert.match(output, /:reviewed-by="gmReviewedBy"/);
+  assert.doesNotMatch(output, /^\s*reviewedBy:/m);
   assert.match(output, /#organization/);
   assert.equal((output.match(/const quickAnswers/g) || []).length, 1);
   assert.equal((output.match(/const sections/g) || []).length, 1);
@@ -80,6 +81,8 @@ test('일반 가이드는 알려진 필드만 교체하고 변수 충돌을 만�
   }
   assert.match(output, /const updatedAt = '2026-08-05'/);
   assert.match(output, /:title="gmArticleTitle"/);
+  assert.match(output, /:reviewed-by="gmReviewedBy"/);
+  assert.doesNotMatch(output, /^\s*reviewedBy:/m);
 });
 
 test('커스텀 가이드 수정은 차단한다', () => {

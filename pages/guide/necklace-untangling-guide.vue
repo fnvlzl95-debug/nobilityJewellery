@@ -149,7 +149,7 @@ const relatedLinks = [
   }
 ]
 
-const updatedAt = '2026-08-25'
+const updatedAt = '2026-12-12'
 // guide-manager:data:start
 const gmArticleTitle = '목걸이 엉켰을 때 푸는 법: 당기지 말고 매듭 중심부터'
 const gmArticleLead = '엉킨 목걸이는 양쪽 끝을 당기지 말고 잠금장치를 연 뒤 밝고 평평한 바닥에 내려놓으세요. 매듭 중심의 빈 공간을 조금씩 넓혀 느슨한 고리부터 빼는 것이 핵심입니다. 링크가 납작하게 꺾였거나 보석 세팅·진주 실매듭이 매듭에 함께 걸렸다면 도구를 넣지 말고 실물 점검을 받으세요.'
@@ -158,17 +158,17 @@ const gmArticleKeyword = '목걸이 엉켰을 때 푸는 법'
 const gmInquiryType = 'custom' as const
 const gmInquiryTopic = '엉킨 목걸이와 체인 손상 점검'
 const gmHeroAlt = '밝은 주얼리 트레이 위에 작은 매듭이 생긴 가는 옐로우골드 목걸이 체인'
-const gmSourceNote = '보관 시 장신구를 분리하면 엉킴과 걸림을 줄이는 데 도움이 된다는 내용은 Tiffany & Co.의 공식 보관 안내를 참고했습니다. 제품 관리 방식은 소재와 상태에 따라 달라질 수 있으므로 공식 관리 안내의 적용 범위를 함께 확인하세요.'
+const gmSourceNote = '목걸이를 나눠 보관하는 방법은 GIA, 엉킨 체인을 다루는 일반적인 방법은 Jewelers Mutual 자료를 참고했습니다. 소재와 손상 상태에 따른 작업 가능 여부는 제품을 보고 안내합니다.'
 const gmSources = [
   {
-    "label": "Tiffany & Co. How to Store Jewelry",
-    "url": "https://www.tiffany.com/faq/care-and-repair-faq/how-to-store-jewelry/",
-    "note": "장신구를 서로 분리해 보관해 엉킴과 걸림을 줄이도록 안내합니다."
+    "label": "GIA · 장신구 보관 방법",
+    "url": "https://4cs.gia.edu/en-us/blog/five-tips-organize-your-jewelry/",
+    "note": "목걸이가 엉키지 않도록 칸이 나뉜 보관함에 따로 두는 방법을 소개합니다."
   },
   {
-    "label": "Tiffany & Co. Jewelry Care",
-    "url": "https://www.tiffany.com/care-and-repair/jewelry-care.html",
-    "note": "장신구를 다룰 때 제품 상태와 소재에 맞는 주의가 필요하다는 제조사 관리 안내입니다."
+    "label": "Jewelers Mutual · 목걸이 매듭 풀기",
+    "url": "https://www.jewelersmutual.com/resources/individuals/necklaces/how-untangle-necklace-chain-5-easy-tips",
+    "note": "엉킨 체인을 조심스럽게 다루는 요령과 보관 방법을 소개합니다. 소재가 불확실하면 세척제 사용을 피하세요."
   }
 ]
 // guide-manager:data:end
@@ -209,8 +209,8 @@ useHead({
         datePublished: publishedAt,
         dateModified: updatedAt || publishedAt,
         mainEntityOfPage: `${siteConfig.url}${pagePath}`,
-        author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-        publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+        author: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
+        publisher: { '@type': 'Organization', '@id': siteConfig.url + '/#organization', name: siteConfig.name, url: siteConfig.url },
       }),
     },
     {
