@@ -71,7 +71,7 @@ const activeCategoryContext = computed(() => categoryContexts[activeCategory.val
 const contextualHeading = computed(() => activeCategory.value === '전체' ? '귀금속 가이드' : `귀금속 가이드 ${activeCategory.value}`)
 const contextualDescription = computed(() => activeCategory.value === '전체' ? pageDescription : activeCategoryContext.value)
 const searchTerm = computed(() => String(Array.isArray(route.query.q) ? route.query.q[0] || '' : route.query.q || '').trim().slice(0, 100))
-const searchInput = ref(searchTerm.value)
+const searchInput = useSearchDraft('guide-search-input', ref(searchTerm.value))
 watch(searchTerm, value => { searchInput.value = value })
 const searchGuides = () => {
   const q = searchInput.value.trim().slice(0, 100)

@@ -32,6 +32,22 @@ useHead({
     { name: 'twitter:image', content: `${siteConfig.url}/Image/ring/NN0201.webp` },
   ],
   script: [
+    // A native fragment jump in WebKit may blur an active field just
+    // before Vue mounts. Restore it only when focus moved to this region.
+    {
+      key: 'inquiry-fragment-focus',
+      innerHTML: `if (document.readyState === 'loading' && location.hash === '#inquiry-form') {
+        document.addEventListener('DOMContentLoaded', () => {
+          const form = document.getElementById('inquiry-form')
+          const field = document.activeElement
+          if (form?.contains(field) && field?.matches('input, select, textarea')) {
+            setTimeout(() => {
+              if (document.activeElement === form && field.isConnected) field.focus()
+            }, 0)
+          }
+        }, { once: true })
+      }`,
+    },
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
@@ -164,6 +180,23 @@ const buildInitialFormData = (withQuery = true) => ({
 
 // /contact is pre-rendered once without a query. Restore context after hydration.
 const formData = ref(buildInitialFormData(false))
+const formReady = ref(false)
+let earlyType: InquiryType | '' = ''
+
+// Seed v-model from visible fields already edited in the server HTML.
+// Route context and consent are handled separately, without saving drafts.
+if (!import.meta.server && useNuxtApp().isHydrating) {
+  const form = document.querySelector<HTMLFormElement>('#inquiry-form .contact-form')
+  if (form) {
+    const draft = formData.value
+    draft.name = form.querySelector<HTMLInputElement>('#inquiry-name')?.value ?? ''
+    draft.phone = form.querySelector<HTMLInputElement>('#inquiry-phone')?.value ?? ''
+    draft.message = form.querySelector<HTMLTextAreaElement>('#inquiry-message')?.value ?? ''
+    draft.discoverySource = form.querySelector<HTMLSelectElement>('#inquiry-discovery')?.value ?? ''
+    const picked = form.querySelector<HTMLInputElement>('input[name="inquiry-type"]:checked')?.value
+    if (picked && inquiryTypes.some(item => item.value === picked)) earlyType = picked as InquiryType
+  }
+}
 
 const isSubmitting = ref(false)
 const isSubmitted = ref(false)
@@ -228,9 +261,13 @@ watch(() => route.hash, (hash) => {
 })
 
 onMounted(() => {
-  formData.value = buildInitialFormData()
+  const { type, source, sourcePath, topic } = buildInitialFormData()
+  Object.assign(formData.value, { type: earlyType || type, source, sourcePath, topic })
   restoreInquiryTopic()
-  if (route.hash === '#inquiry-form') nextTick(focusInquiryForm)
+  formReady.value = true
+  if (route.hash === '#inquiry-form' && !inquiryFormRef.value?.contains(document.activeElement)) {
+    nextTick(focusInquiryForm)
+  }
   window.addEventListener('scroll', handleScroll, { passive: true })
   handleScroll()
 })
@@ -241,7 +278,7 @@ onUnmounted(() => {
 
 const pendingSubmission = shallowRef<{ key: string; requestId: string; requestedAt: string; acquisition: ReturnType<ReturnType<typeof useInquiryContext>['capture']> } | null>(null)
 const handleSubmit = async () => {
-  if (isSubmitting.value) return
+  if (!formReady.value || isSubmitting.value) return
   formError.value = ''
 
   if (!formData.value.type) {
@@ -420,6 +457,7 @@ const handleSubmit = async () => {
               <NuxtLink
                 v-if="inquiryProduct"
                 :to="`/gallery/${inquiryProduct.slug}`"
+                prefetch-on="interaction"
                 class="inquiry-product-link"
                 :aria-label="`${inquiryProduct.title} 디자인 다시 보기`"
               >선택한 디자인 다시 보기 <span aria-hidden="true">→</span></NuxtLink>
@@ -515,7 +553,7 @@ const handleSubmit = async () => {
             <!-- Consent & Submit -->
             <div class="form-footer">
               <label class="consent-check">
-                <input v-model="formData.consent" type="checkbox">
+                <input v-model="formData.consent" type="checkbox" :disabled="!formReady">
                 <span class="check-box">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
                     <polyline points="20 6 9 17 4 12"/>
@@ -524,7 +562,7 @@ const handleSubmit = async () => {
                 <span class="check-label"><NuxtLink to="/privacy" target="_blank" rel="noopener" aria-label="개인정보처리방침 (새 탭)">개인정보처리방침</NuxtLink>에 동의합니다</span>
               </label>
 
-              <button type="submit" class="btn-submit" :disabled="isSubmitting">
+              <button type="submit" class="btn-submit" :disabled="!formReady || isSubmitting">
                 <span v-if="isSubmitting">전송 중...</span>
                 <template v-else>
                   <span>문의 보내기</span>
@@ -1065,7 +1103,8 @@ select.form-input { color-scheme: dark; }
   border-color: rgba(201, 162, 39, 0.3);
 }
 
-.type-option.active {
+.type-option.active,
+.type-option:has(input:checked) {
   background: #c9a227;
   border-color: #c9a227;
 }
@@ -1084,11 +1123,13 @@ select.form-input { color-scheme: dark; }
   color: rgba(245, 240, 230, 0.7);
 }
 
-.type-option.active .type-label {
+.type-option.active .type-label,
+.type-option:has(input:checked) .type-label {
   color: #1a1613;
 }
 
-.type-option.active .type-label-en {
+.type-option.active .type-label-en,
+.type-option:has(input:checked) .type-label-en {
   color: rgba(26, 22, 19, 0.6);
 }
 

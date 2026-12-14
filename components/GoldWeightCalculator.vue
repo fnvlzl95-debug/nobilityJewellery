@@ -32,6 +32,17 @@ const calcPurity = ref<PurityKey>('24k')
 const inputId = computed(() => `${props.idPrefix}-input`)
 const purityLabelId = computed(() => `${props.idPrefix}-purity-label`)
 const resultId = computed(() => `${props.idPrefix}-result`)
+
+// Do not overwrite a weight typed or cleared before Vue binds the field.
+// Recalculate after mount so the server-rendered result still matches.
+if (import.meta.client && useNuxtApp().isHydrating) {
+  const input = document.getElementById(inputId.value)
+  if (input instanceof HTMLInputElement && input.value !== input.defaultValue) {
+    const weight = input.valueAsNumber
+    onMounted(() => { calcWeight.value = Number.isFinite(weight) ? weight : null })
+  }
+}
+
 const activePurity = computed(() => purityOptions.find((option) => option.key === calcPurity.value)!)
 
 const calcGrams = computed(() => {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inquiryLink } from '~/utils/inquiry-link'
-import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import { getItemBySlug, getRelatedItems, getLandingLinkForItem, categories } from '~/data/gallery-items'
 import { siteConfig } from '~/config/site'
 import { buildBreadcrumbJsonLd } from '~/utils/seo'
@@ -212,10 +212,23 @@ const handleThumbKey = (event: KeyboardEvent, index: number) => {
 
 const isLightboxOpen = ref(false)
 const lightboxDialog = ref<HTMLElement | null>(null)
+const lightboxState = ref<'loading' | 'ready' | 'error'>('loading')
+watch([isLightboxOpen, activeIndex], () => { lightboxState.value = 'loading' }, { flush: 'sync' })
+
+// A late response from the previous image must not hide the new loading state.
+const settleLightbox = (event: Event) => {
+  const image = event.currentTarget
+  if (!isLightboxOpen.value || !(image instanceof HTMLImageElement) || !lightboxDialog.value?.contains(image)) return
+  lightboxState.value = event.type === 'load' ? 'ready' : 'error'
+}
+
 const closeLightbox = () => { isLightboxOpen.value = false }
 useModalFocus(isLightboxOpen, lightboxDialog, closeLightbox)
 
-const openLightbox = () => {
+const openLightbox = (event: MouseEvent) => {
+  // Keep a return target even when a pointer click does not focus its button.
+  const opener = event.currentTarget
+  if (opener instanceof HTMLButtonElement && document.activeElement !== opener) opener.focus({ preventScroll: true })
   isLightboxOpen.value = true
   trackEvent('gallery_detail_zoom', { item_name: product.title, image_index: activeIndex.value + 1 })
 }
@@ -435,43 +448,54 @@ onUnmounted(() => {
 
     <!-- Lightbox -->
     <Teleport to="body">
-      <Transition name="lightbox-fade">
-        <div
-          v-if="isLightboxOpen"
-          ref="lightboxDialog"
-          class="lightbox"
-          role="dialog"
-          aria-modal="true"
-          :aria-label="`${product.title} 이미지 보기`"
-          tabindex="-1"
-          data-lenis-prevent
-          @click.self="closeLightbox"
-        >
-          <button class="lightbox-close" aria-label="닫기" @click="closeLightbox">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-              <path d="M18 6L6 18M6 6l12 12" />
+      <div
+        v-if="isLightboxOpen"
+        ref="lightboxDialog"
+        class="lightbox"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="`${product.title} 이미지 보기`"
+        tabindex="-1"
+        data-lenis-prevent
+        @click.self="closeLightbox"
+      >
+        <button class="lightbox-close" aria-label="닫기" @click="closeLightbox">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="lightbox-content">
+          <img
+            v-show="lightboxState !== 'error'"
+            :key="product.images[activeIndex]"
+            :src="product.images[activeIndex]"
+            :alt="altFor(activeIndex)"
+            :aria-busy="lightboxState === 'loading'"
+            class="lightbox-img"
+            fetchpriority="high"
+            @load="settleLightbox"
+            @error="settleLightbox"
+          />
+          <p v-if="lightboxState !== 'ready'" class="lightbox-status" role="status">
+            {{ lightboxState === 'loading' ? '원본 사진을 불러오는 중입니다.' : '사진을 불러오지 못했습니다. 닫은 뒤 다시 열어 주세요.' }}
+          </p>
+          <p v-else-if="activeImageCaption" class="lightbox-caption" aria-live="polite">{{ activeImageCaption }}</p>
+        </div>
+
+        <template v-if="hasMultiple">
+          <button class="lightbox-arrow lightbox-prev" aria-label="이전 이미지" @click="prevImage">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
-
-          <div class="lightbox-content">
-            <img :src="product.images[activeIndex]" :alt="altFor(activeIndex)" class="lightbox-img" />
-            <p v-if="activeImageCaption" class="lightbox-caption" aria-live="polite">{{ activeImageCaption }}</p>
-          </div>
-
-          <template v-if="hasMultiple">
-            <button class="lightbox-arrow lightbox-prev" aria-label="이전 이미지" @click="prevImage">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
-            </button>
-            <button class="lightbox-arrow lightbox-next" aria-label="다음 이미지" @click="nextImage">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-                <path d="M9 18l6-6-6-6" />
-              </svg>
-            </button>
-          </template>
-        </div>
-      </Transition>
+          <button class="lightbox-arrow lightbox-next" aria-label="다음 이미지" @click="nextImage">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </template>
+      </div>
     </Teleport>
   </div>
 </template>
@@ -1006,14 +1030,21 @@ onUnmounted(() => {
 .lightbox-prev { left: 16px; }
 .lightbox-next { right: 16px; }
 
-.lightbox-fade-enter-active,
-.lightbox-fade-leave-active {
-  transition: opacity 0.3s var(--ease-out-quart);
-}
-
-.lightbox-fade-enter-from,
-.lightbox-fade-leave-to {
-  opacity: 0;
+.lightbox-status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(24rem, calc(100vw - 132px));
+  margin: 0;
+  padding: 12px;
+  color: var(--white);
+  background: #1a1613;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  word-break: keep-all;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -12,6 +12,11 @@ const currentPage = computed(() => {
 
 const isScrolled = ref(false)
 const isMenuOpen = ref(false)
+// The server sends a native disclosure so the first tap already works
+// while the app bundle is still downloading. Reuse the same links on desktop.
+const initialMenu = ref<HTMLDetailsElement | null>(null)
+const starting = ref(import.meta.server || useNuxtApp().isHydrating)
+const toggleButtonRef = ref<HTMLButtonElement | null>(null)
 
 const handleScroll = () => {
   isScrolled.value = window.scrollY > 80
@@ -27,6 +32,19 @@ onMounted(() => {
   desktopMenu.addEventListener('change', closeOnDesktop)
   window.addEventListener('scroll', handleScroll, { passive: true })
   handleScroll()
+
+  const disclosure = initialMenu.value
+  if (!disclosure) return
+  const opened = disclosure.open
+  const hadFocus = disclosure.contains(document.activeElement)
+  starting.value = false
+  if (opened || hadFocus) {
+    nextTick(() => {
+      if (!toggleButtonRef.value || desktopMenu?.matches) return
+      toggleButtonRef.value.focus({ preventScroll: true })
+      if (opened) isMenuOpen.value = true
+    })
+  }
 })
 
 onUnmounted(() => {
@@ -34,7 +52,6 @@ onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
 })
 
-const toggleButtonRef = ref<HTMLButtonElement | null>(null)
 const menuDialog = ref<HTMLElement | null>(null)
 useModalFocus(isMenuOpen, menuDialog, () => { isMenuOpen.value = false })
 
@@ -51,6 +68,13 @@ const mobileLinks = [
   { to: '/contact', label: '문의하기', key: 'contact' }
 ]
 const navLinks = mobileLinks.filter(link => !link.mobileOnly)
+
+// Some browsers keep focus on the document after a pointer tap.
+const toggleMenu = () => {
+  const opener = toggleButtonRef.value
+  if (!isMenuOpen.value && opener && document.activeElement !== opener) opener.focus({ preventScroll: true })
+  isMenuOpen.value = !isMenuOpen.value
+}
 
 const closeMenu = () => {
   isMenuOpen.value = false
@@ -70,7 +94,14 @@ const handleMobileMenuPhoneClick = () => {
     <NuxtLink to="/" class="nav-logo" prefetch-on="interaction">
       <span class="logo-text">귀족</span>
     </NuxtLink>
-    <div class="nav-links">
+    <details v-if="starting" ref="initialMenu" class="nav-initial">
+      <summary class="nav-toggle" aria-label="메뉴" aria-controls="nav-primary-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </summary>
+    </details>
+    <div id="nav-primary-links" class="nav-links">
       <NuxtLink
         v-for="link in navLinks"
         prefetch-on="interaction"
@@ -84,13 +115,14 @@ const handleMobileMenuPhoneClick = () => {
     </div>
     <!-- Mobile Toggle -->
     <button
+      v-if="!starting"
       ref="toggleButtonRef"
       class="nav-toggle"
       aria-label="메뉴"
       :aria-expanded="isMenuOpen"
       aria-controls="mobile-menu-overlay"
       :class="{ active: isMenuOpen }"
-      @click="isMenuOpen = !isMenuOpen"
+      @click="toggleMenu"
     >
       <span></span>
       <span></span>
@@ -100,52 +132,50 @@ const handleMobileMenuPhoneClick = () => {
 
   <!-- Mobile Menu -->
   <Teleport to="body">
-    <Transition name="menu-fade">
-      <div v-if="isMenuOpen" id="mobile-menu-overlay" ref="menuDialog" class="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="메뉴" tabindex="-1" data-lenis-prevent>
-        <!-- Close Button -->
-        <button class="mobile-menu-close" @click="closeMenu" aria-label="닫기">
-          <span></span>
-          <span></span>
-        </button>
+    <div v-if="isMenuOpen" id="mobile-menu-overlay" ref="menuDialog" class="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="메뉴" tabindex="-1" data-lenis-prevent>
+      <!-- Close Button -->
+      <button class="mobile-menu-close" @click="closeMenu" aria-label="닫기">
+        <span></span>
+        <span></span>
+      </button>
 
-        <!-- Menu Content -->
-        <div class="mobile-menu">
-          <!-- Brand -->
-          <div class="mobile-menu-brand">
-            <span class="mobile-menu-brand-text">귀족</span>
-            <span class="mobile-menu-brand-line"></span>
-          </div>
-
-          <!-- Navigation Links -->
-          <nav class="mobile-menu-nav" aria-label="모바일 메뉴">
-            <NuxtLink
-              v-for="(link, index) in mobileLinks"
-              prefetch-on="interaction"
-              :key="link.key"
-              :to="link.to"
-              class="mobile-menu-link"
-              @click="closeMenu"
-            >
-              <span class="mobile-menu-link-num" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
-              <span class="mobile-menu-link-text">{{ link.label }}</span>
-            </NuxtLink>
-          </nav>
-
-          <!-- CTA -->
-          <div class="mobile-menu-footer">
-            <a :href="`tel:${siteConfig.phone}`" class="mobile-menu-phone" @click="handleMobileMenuPhoneClick">
-              {{ siteConfig.phone }}
-            </a>
-          </div>
+      <!-- Menu Content -->
+      <div class="mobile-menu">
+        <!-- Brand -->
+        <div class="mobile-menu-brand">
+          <span class="mobile-menu-brand-text">귀족</span>
+          <span class="mobile-menu-brand-line"></span>
         </div>
 
-        <!-- Decorative Elements -->
-        <div class="mobile-menu-decor">
-          <div class="mobile-menu-decor-line"></div>
-          <div class="mobile-menu-decor-glow"></div>
+        <!-- Navigation Links -->
+        <nav class="mobile-menu-nav" aria-label="모바일 메뉴">
+          <NuxtLink
+            v-for="(link, index) in mobileLinks"
+            prefetch-on="interaction"
+            :key="link.key"
+            :to="link.to"
+            class="mobile-menu-link"
+            @click="closeMenu"
+          >
+            <span class="mobile-menu-link-num" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
+            <span class="mobile-menu-link-text">{{ link.label }}</span>
+          </NuxtLink>
+        </nav>
+
+        <!-- CTA -->
+        <div class="mobile-menu-footer">
+          <a :href="`tel:${siteConfig.phone}`" class="mobile-menu-phone" @click="handleMobileMenuPhoneClick">
+            {{ siteConfig.phone }}
+          </a>
         </div>
       </div>
-    </Transition>
+
+      <!-- Decorative Elements -->
+      <div class="mobile-menu-decor">
+        <div class="mobile-menu-decor-line"></div>
+        <div class="mobile-menu-decor-glow"></div>
+      </div>
+    </div>
   </Teleport>
 </template>
 
@@ -225,19 +255,60 @@ const handleMobileMenuPhoneClick = () => {
   transition: all 0.3s;
 }
 
+.nav-initial[open] span:nth-child(1),
 .nav-toggle.active span:nth-child(1) {
   transform: rotate(45deg) translate(5px, 5px);
 }
 
+.nav-initial[open] span:nth-child(2),
 .nav-toggle.active span:nth-child(2) {
   opacity: 0;
 }
 
+.nav-initial[open] span:nth-child(3),
 .nav-toggle.active span:nth-child(3) {
   transform: rotate(-45deg) translate(6px, -6px);
 }
 
+.nav-initial {
+  display: none;
+}
+
 @media (max-width: 768px) {
+  .nav-initial {
+    display: block;
+  }
+
+  .nav-initial summary {
+    min-width: 44px;
+    min-height: 44px;
+    list-style: none;
+  }
+
+  .nav-initial summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-initial[open] + .nav-links {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 8px 20px;
+    max-height: max(88px, 100dvh - 180px);
+    overflow: auto;
+    background: #1a1613;
+    border-top: 1px solid #665943;
+  }
+
+  .nav-initial[open] + .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
   .nav-links {
     display: none;
   }
@@ -258,18 +329,6 @@ const handleMobileMenuPhoneClick = () => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-}
-
-/* Transition */
-.menu-fade-enter-active {
-  transition: opacity 0.4s ease;
-}
-.menu-fade-leave-active {
-  transition: opacity 0.3s ease;
-}
-.menu-fade-enter-from,
-.menu-fade-leave-to {
-  opacity: 0;
 }
 
 /* Close Button */
@@ -451,8 +510,7 @@ const handleMobileMenuPhoneClick = () => {
   left: -100px;
   width: 300px;
   height: 300px;
-  background: radial-gradient(circle, rgba(201, 162, 39, 0.08) 0%, transparent 60%);
-  filter: blur(60px);
+  background: radial-gradient(circle, rgba(201, 162, 39, 0.035), transparent 74%);
 }
 
 @media (min-width: 769px) {
@@ -491,7 +549,7 @@ const handleMobileMenuPhoneClick = () => {
   .mobile-menu-footer { margin-top: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .menu-fade-enter-active, .menu-fade-leave-active, .mobile-menu-link { transition: none; }
+  .mobile-menu-link { transition: none; }
 }
 .mobile-menu-nav, .mobile-menu-footer, .mobile-menu-brand { flex-shrink: 0; }
 .mobile-menu-nav a:focus-visible, .mobile-menu-close:focus-visible { outline: 2px solid #d4b44a; outline-offset: 2px; }
