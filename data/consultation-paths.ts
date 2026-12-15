@@ -61,6 +61,15 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/fancy-yellow-diamond-ring-price': {
+    title: '옐로우 다이아몬드 반지 견적 문의',
+    description: '마음에 드는 노란빛과 반지 사진을 보내주세요. 중심석을 바꿀 때와 밴드 디자인을 바꿀 때의 견적을 비교할 수 있습니다.',
+    type: 'custom',
+    kakaoLabel: '옐로우 다이아 반지 카톡 상담',
+    prompts: ['원하는 노란빛과 중심석 모양', '중심석 한 알의 희망 캐럿', '밴드 소재와 양옆 파베 유무', '완성 반지 예산과 희망 수령일 · 새 제작은 최소 3주'],
+    gallerySlugs: ['fancy-yellow-diamond-solitaire-ring'],
+    links: [{ to: '/guide/diamond-color-grades', label: '다이아몬드 색상 등급 확인' }, { to: '/custom', label: '종로 주문제작 상담 안내' }],
+  },
   '/guide/oxidized-silver-ring-cleaning': {
     title: '은반지에 남기고 싶은 유화 무늬가 있나요?',
     description: '밝아진 홈과 원래 색이 남은 부분을 함께 보여주세요. 기존 마감을 살펴 가능한 관리 방법이나 작업 범위를 안내합니다.',

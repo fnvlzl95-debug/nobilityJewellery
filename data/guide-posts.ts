@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'fancy-yellow-diamond-ring-price',
+      path: '/guide/fancy-yellow-diamond-ring-price',
+      title: '옐로우 다이아몬드 반지 가격, 왜 다를까?',
+      description: '같은 1캐럿이라도 옐로우 다이아몬드 반지 가격이 달라지는 이유를 살펴보세요. 감정서의 색상 등급과 색의 기원, 중심석 중량, 파베 세팅을 구분해 종로에서 견적을 비교하는 방법입니다.',
+      keyword: '옐로우 다이아몬드 반지 가격',
+      image: '/Image/ring/fancy-yellow-diamond-solitaire-ring-01.webp',
+      publishedAt: '2026-12-15',
+      category: '가격',
+    },
+  {
       slug: 'oxidized-silver-ring-cleaning',
       path: '/guide/oxidized-silver-ring-cleaning',
       title: '유화 은반지 세척, 검은 홈도 닦아야 할까?',
