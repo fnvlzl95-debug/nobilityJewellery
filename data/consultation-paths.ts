@@ -61,6 +61,14 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/tennis-bracelet-shortening-cost': {
+    title: '테니스 팔찌를 얼마나 줄이고 싶으세요?',
+    description: '희망 길이를 모르시면 착용했을 때 팔찌가 어디까지 내려오는지 알려주세요. 마디와 잠금장치 상태를 보고 가능한 작업 범위를 안내합니다.',
+    type: 'repair', kakaoLabel: '팔찌 길이 조절 카톡 상담',
+    prompts: ['팔찌 전체와 잠금장치 사진', '현재 길이와 희망 길이', '분리한 마디 반환 희망 여부'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/bracelet-size-measuring-guide', label: '팔찌 길이 재는 법' }, { to: '/repair', label: '종로 귀족 수리 안내' }],
+  },
   '/guide/fancy-yellow-diamond-ring-price': {
     title: '옐로우 다이아몬드 반지 견적 문의',
     description: '마음에 드는 노란빛과 반지 사진을 보내주세요. 중심석을 바꿀 때와 밴드 디자인을 바꿀 때의 견적을 비교할 수 있습니다.',

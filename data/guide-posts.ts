@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'tennis-bracelet-shortening-cost',
+      path: '/guide/tennis-bracelet-shortening-cost',
+      title: '테니스 팔찌 마디 제거 비용과 줄일 길이 계산법',
+      description: '테니스 팔찌를 1cm 줄이면 몇 마디를 빼야 할까요? 마디 간격으로 예상 길이를 계산하고, 잠금장치 재연결 비용과 뺀 다이아몬드 반환 여부까지 견적에서 확인하는 방법을 안내합니다.',
+      keyword: '테니스 팔찌 마디 제거 비용',
+      image: '/Image/guide/tennis-bracelet-shortening-cost-hero.webp',
+      publishedAt: '2026-12-16',
+      category: '비용',
+    },
+  {
       slug: 'fancy-yellow-diamond-ring-price',
       path: '/guide/fancy-yellow-diamond-ring-price',
       title: '옐로우 다이아몬드 반지 가격, 왜 다를까?',
