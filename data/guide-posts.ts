@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'travel-proposal-ring-order-timeline',
+      path: '/guide/travel-proposal-ring-order-timeline',
+      title: '여행 프로포즈 반지, 출발 몇 주 전 주문할까?',
+      description: '여행 프로포즈 반지 제작 기간은 종로 귀족 기준 최소 3주입니다. 출발 전 반지를 찾을 수 있는 날부터 주문 일정을 계산하고, 호수를 모를 때와 출발까지 2주 남았을 때의 선택지를 확인하세요.',
+      keyword: '여행 프로포즈 반지 제작 기간',
+      image: '/Image/guide/travel-proposal-ring-order-timeline-hero.webp',
+      publishedAt: '2026-12-17',
+      category: '기간',
+    },
+  {
       slug: 'tennis-bracelet-shortening-cost',
       path: '/guide/tennis-bracelet-shortening-cost',
       title: '테니스 팔찌 마디 제거 비용과 줄일 길이 계산법',

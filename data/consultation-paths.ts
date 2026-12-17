@@ -61,6 +61,14 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/travel-proposal-ring-order-timeline': {
+    title: '여행 전에 반지를 언제 찾을 수 있으세요?',
+    description: '출발 전에 방문할 수 있는 날을 알려주세요. 호수가 아직 미정이라면 원하는 디자인의 사이즈 조절 가능 여부도 함께 살펴봅니다.',
+    type: 'custom', kakaoLabel: '프로포즈 반지 일정 카톡 상담',
+    prompts: ['여행 출발일과 마지막 수령 가능일', '원하는 디자인과 호수 확인 여부', '희망하는 보석과 각인 문구', '새 주문제작은 최소 3주'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/find-girlfriend-ring-size-guide', label: '선물할 반지 호수 확인하기' }, { to: '/custom', label: '귀족 주문제작 안내' }],
+  },
   '/guide/tennis-bracelet-shortening-cost': {
     title: '테니스 팔찌를 얼마나 줄이고 싶으세요?',
     description: '희망 길이를 모르시면 착용했을 때 팔찌가 어디까지 내려오는지 알려주세요. 마디와 잠금장치 상태를 보고 가능한 작업 범위를 안내합니다.',
