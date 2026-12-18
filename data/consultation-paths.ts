@@ -61,6 +61,14 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/wedding-ring-gym-weight-training-care': {
+    title: '운동 후 반지 모양이 달라졌나요?',
+    description: '손잡이가 닿은 곳과 반지 전체를 함께 보여주세요. 표면 흠집과 밴드 눌림, 보석 고정 상태 중 어디를 살펴봐야 할지 안내합니다.',
+    type: 'repair', kakaoLabel: '결혼반지 점검 카톡 상담',
+    prompts: ['반지 안쪽 원과 손바닥 쪽 사진', '운동 뒤 달라진 부분', '보석이 있다면 옆면 사진'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/jongno-ring-polishing-cost', label: '반지 표면 마감과 비용' }, { to: '/repair', label: '종로 귀족 수리 안내' }],
+  },
   '/guide/travel-proposal-ring-order-timeline': {
     title: '여행 전에 반지를 언제 찾을 수 있으세요?',
     description: '출발 전에 방문할 수 있는 날을 알려주세요. 호수가 아직 미정이라면 원하는 디자인의 사이즈 조절 가능 여부도 함께 살펴봅니다.',

@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'wedding-ring-gym-weight-training-care',
+      path: '/guide/wedding-ring-gym-weight-training-care',
+      title: '헬스장 결혼반지, 웨이트할 때 빼야 할까?',
+      description: '덤벨을 잡을 때 결혼반지를 빼야 하는 이유와 퇴근 후 헬스장에서 반지를 잃어버리지 않도록 보관하는 순서를 안내합니다. 운동 후 잔기스, 밴드 눌림, 보석 흔들림에 따른 점검 기준도 확인하세요.',
+      keyword: '헬스장 결혼반지',
+      image: '/Image/guide/wedding-ring-gym-weight-training-care-hero.webp',
+      publishedAt: '2026-12-18',
+      category: '관리',
+    },
+  {
       slug: 'travel-proposal-ring-order-timeline',
       path: '/guide/travel-proposal-ring-order-timeline',
       title: '여행 프로포즈 반지, 출발 몇 주 전 주문할까?',
