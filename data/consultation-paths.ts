@@ -61,6 +61,14 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/akoya-pearl-necklace-price-comparison': {
+    title: '아코야 진주 한 줄, 두 가지 크기로 비교해 보세요',
+    description: '마음에 든 목걸이 사진과 원하는 길이를 보내주세요. 같은 잠금장식을 기준으로 비교할 수 있는 진주와 제작 조건을 안내합니다.',
+    type: 'custom', kakaoLabel: '아코야 진주 목걸이 카톡 상담',
+    prompts: ['진주 지름 범위와 원하는 색감', '목걸이 전체 길이와 잠금장식 소재', '예산과 희망 수령일 · 새 주문제작은 최소 3주'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/pearl-value-factors', label: '진주 광택과 품질 비교' }, { to: '/custom', label: '종로 귀족 주문제작 안내' }],
+  },
   '/guide/wedding-ring-gym-weight-training-care': {
     title: '운동 후 반지 모양이 달라졌나요?',
     description: '손잡이가 닿은 곳과 반지 전체를 함께 보여주세요. 표면 흠집과 밴드 눌림, 보석 고정 상태 중 어디를 살펴봐야 할지 안내합니다.',

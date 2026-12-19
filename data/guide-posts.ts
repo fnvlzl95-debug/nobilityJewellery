@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'akoya-pearl-necklace-price-comparison',
+      path: '/guide/akoya-pearl-necklace-price-comparison',
+      title: '8mm 아코야 진주 목걸이 가격이 다른 이유',
+      description: '아코야 진주 목걸이 가격을 비교할 때는 진주 지름의 범위와 잠금장식을 뺀 길이를 확인하세요. 7.5~8.0mm와 8.0~8.5mm 표기의 차이와 광택, 색의 조화를 두 가지 견적 예시로 설명합니다.',
+      keyword: '아코야 진주 목걸이 가격',
+      image: '/Image/guide/akoya-pearl-necklace-price-comparison-hero.webp',
+      publishedAt: '2026-12-19',
+      category: '가격',
+    },
+  {
       slug: 'wedding-ring-gym-weight-training-care',
       path: '/guide/wedding-ring-gym-weight-training-care',
       title: '헬스장 결혼반지, 웨이트할 때 빼야 할까?',

@@ -251,6 +251,7 @@ export const guideClusters: GuideCluster[] = [
       { to: '/guide/fingerprint-ring-custom-order-timeline', label: '지문 각인 반지 제작 기간, 언제 주문할까?', description: '지문 각인 반지를 기념일에 맞추려면 원본 준비, 반지 폭에 맞춘 시안 확인, 실제 수령일을 따로 살펴보세요' },
       { to: '/guide/fancy-yellow-diamond-ring-price', label: '옐로우 다이아몬드 반지 가격, 왜 다를까?', description: '같은 1캐럿이라도 옐로우 다이아몬드 반지 가격이 달라지는 이유를 살펴보세요' },
       { to: '/guide/travel-proposal-ring-order-timeline', label: '여행 프로포즈 반지, 출발 몇 주 전 주문할까?', description: '여행 프로포즈 반지 제작 기간은 종로 귀족 기준 최소 3주입니다' },
+      { to: '/guide/akoya-pearl-necklace-price-comparison', label: '8mm 아코야 진주 목걸이 가격이 다른 이유', description: '아코야 진주 목걸이 가격을 비교할 때는 진주 지름의 범위와 잠금장식을 뺀 길이를 확인하세요' },
     ],
   },
 ]
