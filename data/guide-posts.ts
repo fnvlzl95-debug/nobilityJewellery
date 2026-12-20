@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'wedding-band-guard-ring-soldering-cost',
+      path: '/guide/wedding-band-guard-ring-soldering-cost',
+      title: '결혼반지와 가드링 붙이기 비용, 견적 확인법',
+      description: '결혼반지와 가드링을 붙일 때 접합 비용에 호수 조절과 표면 마감이 포함되는지 확인하세요. 두 반지가 따로 돌아갈 때와 함께 돌아갈 때의 차이, 나중에 분리할 때 필요한 작업을 정리했습니다.',
+      keyword: '가드링 붙이기 비용',
+      image: '/Image/guide/wedding-band-guard-ring-soldering-cost-hero.webp',
+      publishedAt: '2026-12-20',
+      category: '비용',
+    },
+  {
       slug: 'akoya-pearl-necklace-price-comparison',
       path: '/guide/akoya-pearl-necklace-price-comparison',
       title: '8mm 아코야 진주 목걸이 가격이 다른 이유',

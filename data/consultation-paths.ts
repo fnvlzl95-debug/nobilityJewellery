@@ -61,6 +61,14 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/wedding-band-guard-ring-soldering-cost': {
+    title: '가드링을 어느 위치에 고정하고 싶으세요?',
+    description: '두 반지를 원하는 순서로 겹친 사진을 보내주세요. 가드링만 움직이는지, 두 반지가 함께 돌아가는지 알려주시면 상담에 도움이 됩니다.',
+    type: 'repair', kakaoLabel: '가드링 접합 카톡 상담',
+    prompts: ['두 반지를 겹친 정면과 옆면 사진', '각 반지의 소재와 호수', '고정할 방향과 남기고 싶은 무늬·각인'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/ring-spinning-fit-balance-guide', label: '반지 회전 원인 확인하기' }, { to: '/repair', label: '종로 귀족 수리 안내' }],
+  },
   '/guide/akoya-pearl-necklace-price-comparison': {
     title: '아코야 진주 한 줄, 두 가지 크기로 비교해 보세요',
     description: '마음에 든 목걸이 사진과 원하는 길이를 보내주세요. 같은 잠금장식을 기준으로 비교할 수 있는 진주와 제작 조건을 안내합니다.',
