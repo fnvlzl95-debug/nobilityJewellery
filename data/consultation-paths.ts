@@ -61,6 +61,14 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/graduation-ring-group-order-timeline': {
+    title: '졸업사진을 찍기 전까지 반지를 받으셔야 하나요?',
+    description: '신청을 받고 있다면 확정 인원과 예상 인원을 나눠 알려주세요. 대표자가 반지를 받아야 하는 날에 맞춰 도안과 명단을 언제까지 정할지 상담합니다.',
+    type: 'custom', kakaoLabel: '졸업반지 일정 카톡 상담',
+    prompts: ['예상 수량과 촬영 날짜', '공통 도안과 개인별 각인 여부', '호수 확인 예정일', '대표자 수령 희망일 · 새 주문제작은 최소 3주'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/ring-size-measuring-method', label: '신청자별 반지 호수 확인' }, { to: '/custom', label: '종로 귀족 주문제작 안내' }],
+  },
   '/guide/wedding-band-guard-ring-soldering-cost': {
     title: '가드링을 어느 위치에 고정하고 싶으세요?',
     description: '두 반지를 원하는 순서로 겹친 사진을 보내주세요. 가드링만 움직이는지, 두 반지가 함께 돌아가는지 알려주시면 상담에 도움이 됩니다.',

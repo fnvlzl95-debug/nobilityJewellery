@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'graduation-ring-group-order-timeline',
+      path: '/guide/graduation-ring-group-order-timeline',
+      title: '졸업반지 제작 기간, 단체 주문은 언제까지?',
+      description: '졸업반지 제작 기간은 종로 귀족 기준 최소 3주입니다. 단체 사진 촬영 전 수령일에서 거꾸로 계산해 학과 공통 도안과 개인별 호수·각인 마감일을 정하는 법, 추가 신청 때 물어볼 내용을 정리했습니다.',
+      keyword: '졸업반지 제작 기간',
+      image: '/Image/guide/graduation-ring-group-order-timeline-hero.webp',
+      publishedAt: '2026-12-21',
+      category: '기간',
+    },
+  {
       slug: 'wedding-band-guard-ring-soldering-cost',
       path: '/guide/wedding-band-guard-ring-soldering-cost',
       title: '결혼반지와 가드링 붙이기 비용, 견적 확인법',
