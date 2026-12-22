@@ -61,6 +61,14 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/cut-off-gold-ring-repair': {
+    title: '잘린 반지와 남은 조각을 함께 보여주세요',
+    description: '절단한 위치와 휘어진 정도를 살펴봅니다. 안쪽 문구를 간직하고 싶거나 반지 크기도 바꾸고 싶다면 함께 알려주세요.',
+    type: 'repair', kakaoLabel: '절단 반지 수리 카톡 상담',
+    prompts: ['반지와 남은 조각 전체 사진', '양쪽 단면과 안쪽 각인 사진', '기존 호수와 크기 변경 희망 여부'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/thin-gold-ring-shank-repair', label: '금반지 밴드 보강 안내' }, { to: '/repair', label: '종로 귀족 수리 상담' }],
+  },
   '/guide/graduation-ring-group-order-timeline': {
     title: '졸업사진을 찍기 전까지 반지를 받으셔야 하나요?',
     description: '신청을 받고 있다면 확정 인원과 예상 인원을 나눠 알려주세요. 대표자가 반지를 받아야 하는 날에 맞춰 도안과 명단을 언제까지 정할지 상담합니다.',

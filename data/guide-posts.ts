@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'cut-off-gold-ring-repair',
+      path: '/guide/cut-off-gold-ring-repair',
+      title: '절단한 금반지 수리, 다시 붙일 수 있을까?',
+      description: '절단한 금반지를 다시 붙일 수 있는지 판단할 때는 잘린 단면, 남은 조각, 휘어진 범위를 봅니다. 결혼반지 각인을 살리고 크기도 바꾸려면 어떤 사진과 정보를 준비할지 안내합니다.',
+      keyword: '절단한 금반지 수리',
+      image: '/Image/guide/cut-off-gold-ring-repair-hero.webp',
+      publishedAt: '2026-12-22',
+      category: '수리',
+    },
+  {
       slug: 'graduation-ring-group-order-timeline',
       path: '/guide/graduation-ring-group-order-timeline',
       title: '졸업반지 제작 기간, 단체 주문은 언제까지?',
