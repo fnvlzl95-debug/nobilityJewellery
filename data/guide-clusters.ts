@@ -47,6 +47,7 @@ export const guideClusters: GuideCluster[] = [
       { to: '/guide/wedding-ring-gym-weight-training-care', label: '헬스장 결혼반지, 웨이트할 때 빼야 할까?', description: '덤벨을 잡을 때 결혼반지를 빼야 하는 이유와 퇴근 후 헬스장에서 반지를 잃어버리지 않도록 보관하는 순서를 안내합니다' },
       { to: '/guide/wedding-band-guard-ring-soldering-cost', label: '결혼반지와 가드링 붙이기 비용, 견적 확인법', description: '결혼반지와 가드링을 붙일 때 접합 비용에 호수 조절과 표면 마감이 포함되는지 확인하세요' },
       { to: '/guide/cut-off-gold-ring-repair', label: '절단한 금반지 수리, 다시 붙일 수 있을까?', description: '절단한 금반지를 다시 붙일 수 있는지 판단할 때는 잘린 단면, 남은 조각, 휘어진 범위를 봅니다' },
+      { to: '/guide/silver-ring-hot-spring-tarnish', label: '온천 후 은반지 변색, 노랗게 변했다면?', description: '유황 온천에 다녀온 뒤 925 은반지가 노랗거나 검게 변하는 이유와 처음 할 일을 알아보세요' },
     ],
   },
   {

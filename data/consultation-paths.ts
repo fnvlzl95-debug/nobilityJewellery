@@ -61,6 +61,14 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/silver-ring-hot-spring-tarnish': {
+    title: '온천에 다녀온 뒤 은반지 색이 달라졌나요?',
+    description: '노랗거나 검게 변한 부분과 원래 남기고 싶은 무늬가 보이게 찍어주세요. 이미 닦아 보셨다면 어떤 제품을 쓰셨는지도 알려주세요.',
+    type: 'repair', kakaoLabel: '은반지 변색 카톡 상담',
+    prompts: ['온천 전후 반지 사진', '원래 표면 마감과 변색 위치', '사용한 세척액이나 광택천 여부'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/oxidized-silver-ring-cleaning', label: '유화 은반지 관리법' }, { to: '/repair', label: '종로 귀족 세척·광택 상담' }],
+  },
   '/guide/cut-off-gold-ring-repair': {
     title: '잘린 반지와 남은 조각을 함께 보여주세요',
     description: '절단한 위치와 휘어진 정도를 살펴봅니다. 안쪽 문구를 간직하고 싶거나 반지 크기도 바꾸고 싶다면 함께 알려주세요.',

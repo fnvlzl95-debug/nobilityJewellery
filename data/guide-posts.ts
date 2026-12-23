@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'silver-ring-hot-spring-tarnish',
+      path: '/guide/silver-ring-hot-spring-tarnish',
+      title: '온천 후 은반지 변색, 노랗게 변했다면?',
+      description: '유황 온천에 다녀온 뒤 925 은반지가 노랗거나 검게 변하는 이유와 처음 할 일을 알아보세요. 민자 은반지, 유화 처리, 로듐 도금, 보석이 있는 반지별로 광택천을 써도 되는지 정리했습니다.',
+      keyword: '온천 후 은반지 변색',
+      image: '/Image/guide/silver-ring-hot-spring-tarnish-hero.webp',
+      publishedAt: '2026-12-23',
+      category: '관리',
+    },
+  {
       slug: 'cut-off-gold-ring-repair',
       path: '/guide/cut-off-gold-ring-repair',
       title: '절단한 금반지 수리, 다시 붙일 수 있을까?',
