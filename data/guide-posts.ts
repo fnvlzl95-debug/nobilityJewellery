@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'diamond-tennis-bracelet-price',
+      path: '/guide/diamond-tennis-bracelet-price',
+      title: '테니스 팔찌 가격, 같은 3캐럿인데 왜 다를까?',
+      description: '다이아 테니스 팔찌 가격을 비교할 때는 같은 길이에서 한 알의 무게와 개수를 먼저 확인하세요. 총 3캐럿을 50알과 60알로 나눈 계산표와 랩다이아 팔찌 견적 문의 예시를 담았습니다.',
+      keyword: '테니스 팔찌 가격',
+      image: '/Image/guide/diamond-tennis-bracelet-price-hero.webp',
+      publishedAt: '2026-12-25',
+      category: '가격',
+    },
+  {
       slug: 'silver-ring-hot-spring-tarnish',
       path: '/guide/silver-ring-hot-spring-tarnish',
       title: '온천 후 은반지 변색, 노랗게 변했다면?',

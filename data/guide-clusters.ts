@@ -256,6 +256,7 @@ export const guideClusters: GuideCluster[] = [
       { to: '/guide/travel-proposal-ring-order-timeline', label: '여행 프로포즈 반지, 출발 몇 주 전 주문할까?', description: '여행 프로포즈 반지 제작 기간은 종로 귀족 기준 최소 3주입니다' },
       { to: '/guide/akoya-pearl-necklace-price-comparison', label: '8mm 아코야 진주 목걸이 가격이 다른 이유', description: '아코야 진주 목걸이 가격을 비교할 때는 진주 지름의 범위와 잠금장식을 뺀 길이를 확인하세요' },
       { to: '/guide/graduation-ring-group-order-timeline', label: '졸업반지 제작 기간, 단체 주문은 언제까지?', description: '졸업반지 제작 기간은 종로 귀족 기준 최소 3주입니다' },
+      { to: '/guide/diamond-tennis-bracelet-price', label: '테니스 팔찌 가격, 같은 3캐럿인데 왜 다를까?', description: '다이아 테니스 팔찌 가격을 비교할 때는 같은 길이에서 한 알의 무게와 개수를 먼저 확인하세요' },
     ],
   },
 ]

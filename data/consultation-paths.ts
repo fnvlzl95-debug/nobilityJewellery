@@ -61,6 +61,14 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/diamond-tennis-bracelet-price': {
+    title: '테니스 팔찌, 원하는 길이로 견적 받기',
+    description: '알 크기와 전체 폭 중 더 중요한 조건을 알려주세요. 원하는 디자인 사진이 있으면 함께 보내주세요.',
+    type: 'custom', kakaoLabel: '테니스 팔찌 견적 카톡 상담',
+    prompts: ['원하는 완성 길이와 총 캐럿', '다이아몬드 종류와 금속 소재', '예산과 희망 수령일 · 주문제작은 최소 3주'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/tennis-bracelet-structure-selection-guide', label: '팔찌 세팅 확인' }, { to: '/custom', label: '종로 귀족 주문제작 안내' }],
+  },
   '/guide/silver-ring-hot-spring-tarnish': {
     title: '온천에 다녀온 뒤 은반지 색이 달라졌나요?',
     description: '노랗거나 검게 변한 부분과 원래 남기고 싶은 무늬가 보이게 찍어주세요. 이미 닦아 보셨다면 어떤 제품을 쓰셨는지도 알려주세요.',
