@@ -12,7 +12,7 @@ useHead({
     { rel: 'canonical', href: `${siteConfig.url}/couple-ring` }
   ],
   meta: [
-    { name: 'description', content: '종로3가 금은방 귀족의 커플링 맞춤제작 안내. 14K·18K 가격 차이와 화이트·로즈·옐로우골드 색상, 이니셜·기념일 각인, 제작기간(최소 3주)을 상담 전에 확인할 수 있습니다. 30년 세공 경력 장인이 도매가로 직접 제작합니다.' },
+    { name: 'description', content: '종로3가 금은방 귀족의 커플링 맞춤제작 안내. 14K·18K 가격 차이와 화이트·로즈·옐로우골드 색상, 이니셜·기념일 각인, 제작기간(최소 4주)을 상담 전에 확인할 수 있습니다. 30년 세공 경력 장인이 도매가로 직접 제작합니다.' },
     { name: 'keywords', content: '커플링, 커플링 주문제작, 14K 커플링, 18K 커플링, 이니셜 커플링, 각인 커플링, 약혼반지, 우정반지, 기념일 반지, 화이트골드 커플링, 로즈골드 커플링, 종로 커플링' },
     // Open Graph
     { property: 'og:title', content: '종로 커플링 맞춤제작 | 14K·18K 가격·각인 | 귀족' },
@@ -140,7 +140,7 @@ const engravingOptions = [
           <div class="why-grid">
             <div class="why-item">
               <h3>직접 제작</h3>
-              <p>30년 경력 장인이 매장에서 직접 세공</p>
+              <p>30년 경력 장인이 직접 세공합니다. 제작은 최소 4주 이상 소요됩니다.</p>
             </div>
             <div class="why-item">
               <h3>도매가</h3>

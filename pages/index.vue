@@ -553,7 +553,7 @@ const handleNaverMapClick = () => {
           <div>
             <span class="sec-eyebrow">Process</span>
             <h2 class="block-title">제작 · 수리 과정</h2>
-            <p class="block-desc">상담부터 수령까지, 정확하고 투명하게 진행됩니다</p>
+            <p class="block-desc">주문제작은 최소 4주 이상 소요됩니다. 수리 일정은 제품 상태를 확인한 뒤 안내합니다.</p>
           </div>
         </div>
         <div class="process">

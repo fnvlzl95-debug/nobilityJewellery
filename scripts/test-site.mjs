@@ -97,10 +97,10 @@ assert.equal(guideShortcut('말띠 돌반지')?.to, '/gallery/pure-gold-horse-ba
 assert.equal(guideShortcut('수리할 수 있는지'), undefined)
 assert.deepEqual(guidePosts.map(p => p.slug), original)
 
-const minimum = '최소 3주'
-const checkPeriod = (file) => assert.doesNotMatch(read(file), /최소\s*(?:2\s*주|14\s*일)/u, file)
+const minimum = '최소 4주'
+const checkPeriod = (file) => assert.doesNotMatch(read(file), /최소\s*(?:[23]\s*주|(?:14|21)\s*일)/u, file)
 for (const item of galleryItems) assert.ok(item.delivery.includes(minimum), item.slug)
-for (const file of ['pages/custom.vue', 'pages/baby-gold.vue', 'pages/couple-ring.vue', 'pages/wedding.vue',
+for (const file of ['pages/index.vue', 'data/faq-items.ts', 'pages/custom.vue', 'pages/baby-gold.vue', 'pages/couple-ring.vue', 'pages/wedding.vue',
   'pages/guide/wedding-ring-production-time.vue', 'tools/guide-manager/scripts/prepare-seo-audit-update.js',
   'operations/production-period.md', 'data/consultation-paths.ts']) {
   checkPeriod(file)

@@ -132,7 +132,7 @@ for (const product of galleryItems) {
   const path = '/gallery/' + product.slug
   const { raw, refs, el, has, attr } = inspect(path)
   assert.equal(refs.length, 1, path)
-  assert.ok(raw.includes('최소 3주') && raw.includes('붙여넣어'), path)
+  assert.ok(raw.includes('최소 4주') && raw.includes('붙여넣어'), path)
   if (product.images.length > 1) {
     const controls = el.filter(n => has(n, 'thumb'))
     assert.equal(controls.length, product.images.length, path)

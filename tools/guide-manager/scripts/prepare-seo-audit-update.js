@@ -65,8 +65,8 @@ const configs = {
     ],
   },
   'baby-ring-production-time': {
-    businessFacts: '귀족의 모든 주문제작 제품은 최소 3주가 필요하다. 돌반지도 최소 3주이며 정확한 수령 가능일은 디자인·각인·주문 확정일을 확인한 뒤 전화 또는 카카오톡 상담으로 안내한다. 14K·18K 등 소재 사양은 상세 상담이 필요하다.',
-    summary: '주문제작 장신구는 설계·제작·세팅·마감 등 여러 단계를 거칠 수 있으므로 귀족의 최소 3주 원칙을 기준으로 행사일에서 역산하고 확정 수령일을 상담해야 한다.',
+    businessFacts: '귀족의 모든 주문제작 제품은 최소 4주가 필요하다. 돌반지도 최소 4주이며 정확한 수령 가능일은 디자인·각인·주문 확정일을 확인한 뒤 전화 또는 카카오톡 상담으로 안내한다. 14K·18K 등 소재 사양은 상세 상담이 필요하다.',
+    summary: '주문제작 장신구는 설계·제작·세팅·마감 등 여러 단계를 거칠 수 있으므로 귀족의 최소 4주 원칙을 기준으로 행사일에서 역산하고 확정 수령일을 상담해야 한다.',
     sources: [
       ['Jewelers of America Bench and Manufacturing Jeweler', 'https://www.jewelers.org/jewelry-careers/career-pathways/bench-manufacturing-jeweler', 'jewelers.org', '주문제작 장신구에 설계·가공·주조·세팅·연마 등 여러 제작 작업이 포함될 수 있음을 설명합니다.'],
     ],
