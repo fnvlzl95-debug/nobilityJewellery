@@ -48,6 +48,7 @@ export const guideClusters: GuideCluster[] = [
       { to: '/guide/wedding-band-guard-ring-soldering-cost', label: '결혼반지와 가드링 붙이기 비용, 견적 확인법', description: '결혼반지와 가드링을 붙일 때 접합 비용에 호수 조절과 표면 마감이 포함되는지 확인하세요' },
       { to: '/guide/cut-off-gold-ring-repair', label: '절단한 금반지 수리, 다시 붙일 수 있을까?', description: '절단한 금반지를 다시 붙일 수 있는지 판단할 때는 잘린 단면, 남은 조각, 휘어진 범위를 봅니다' },
       { to: '/guide/silver-ring-hot-spring-tarnish', label: '온천 후 은반지 변색, 노랗게 변했다면?', description: '유황 온천에 다녀온 뒤 925 은반지가 노랗거나 검게 변하는 이유와 처음 할 일을 알아보세요' },
+      { to: '/guide/gold-necklace-extension-cost', label: '금목걸이 연장 비용, 연장줄과 고정 연장 비교', description: '금목걸이 연장 비용은 탈착식 연장줄의 부속값과 고정 연장의 재료비·공임을 나눠 비교하세요' },
     ],
   },
   {

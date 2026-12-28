@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'gold-necklace-extension-cost',
+      path: '/guide/gold-necklace-extension-cost',
+      title: '금목걸이 연장 비용, 연장줄과 고정 연장 비교',
+      description: '금목걸이 연장 비용은 탈착식 연장줄의 부속값과 고정 연장의 재료비·공임을 나눠 비교하세요. 42cm 목걸이를 45cm로 늘릴 때 필요한 길이 계산과 종로 수리 견적 문의 예시를 담았습니다.',
+      keyword: '금목걸이 연장 비용',
+      image: '/Image/guide/gold-necklace-extension-cost-hero.webp',
+      publishedAt: '2026-12-28',
+      category: '비용',
+    },
+  {
       slug: 'diamond-tennis-bracelet-price',
       path: '/guide/diamond-tennis-bracelet-price',
       title: '테니스 팔찌 가격, 같은 3캐럿인데 왜 다를까?',

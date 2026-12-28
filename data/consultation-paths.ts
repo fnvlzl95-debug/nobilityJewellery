@@ -61,6 +61,14 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/gold-necklace-extension-cost': {
+    title: '목걸이를 얼마나 늘리고 싶으세요?',
+    description: '조절 고리와 잠금장식이 보이게 찍어 주세요. 평소 길이도 유지하고 싶은지 알려주시면 연장 방법을 함께 살펴봅니다.',
+    type: 'repair', kakaoLabel: '금목걸이 연장 카톡 상담',
+    prompts: ['현재 최대 길이와 원하는 길이', '목걸이 전체와 양쪽 끝 사진', '탈착식 또는 고정 연장 선호 여부와 희망 수령일'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/necklace-clasp-types', label: '목걸이 잠금장치 확인' }, { to: '/repair', label: '종로 귀족 수리 안내' }],
+  },
   '/guide/diamond-tennis-bracelet-price': {
     title: '테니스 팔찌, 원하는 길이로 견적 받기',
     description: '알 크기와 전체 폭 중 더 중요한 조건을 알려주세요. 원하는 디자인 사진이 있으면 함께 보내주세요.',
