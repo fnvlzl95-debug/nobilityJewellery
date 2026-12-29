@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'wedding-band-polishing-timeline',
+      path: '/guide/wedding-band-polishing-timeline',
+      title: '웨딩 촬영 전 웨딩밴드 폴리싱, 언제 맡길까?',
+      description: '웨딩 촬영 전 웨딩밴드 폴리싱은 촬영일이 정해지면 두 반지를 함께 점검하고 마지막 수령 가능일에서 거꾸로 일정을 잡으세요. 세척만 해도 되는 경우와 본식 전 재연마 여부를 정리했습니다.',
+      keyword: '웨딩밴드 폴리싱',
+      image: '/Image/guide/wedding-band-polishing-timeline-hero.webp',
+      publishedAt: '2026-12-29',
+      category: '기간',
+    },
+  {
       slug: 'gold-necklace-extension-cost',
       path: '/guide/gold-necklace-extension-cost',
       title: '금목걸이 연장 비용, 연장줄과 고정 연장 비교',

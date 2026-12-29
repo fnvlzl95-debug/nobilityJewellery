@@ -61,6 +61,14 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/wedding-band-polishing-timeline': {
+    title: '촬영 전에 두 반지를 언제까지 찾으셔야 하나요?',
+    description: '촬영일과 두 분 중 한 분이 방문할 수 있는 시간을 알려주세요. 반지마다 필요한 작업과 수령 일정을 확인합니다.',
+    type: 'repair', kakaoLabel: '웨딩밴드 점검 카톡 상담',
+    prompts: ['촬영일과 마지막 수령 가능 시각', '반지 한 쌍과 흠집이 보이는 사진', '보석 흔들림 여부와 유지하고 싶은 무광·유광 부분'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/jongno-ring-polishing-cost', label: '반지 광택 견적 확인' }, { to: '/repair', label: '종로 귀족 수리 안내' }],
+  },
   '/guide/gold-necklace-extension-cost': {
     title: '목걸이를 얼마나 늘리고 싶으세요?',
     description: '조절 고리와 잠금장식이 보이게 찍어 주세요. 평소 길이도 유지하고 싶은지 알려주시면 연장 방법을 함께 살펴봅니다.',
