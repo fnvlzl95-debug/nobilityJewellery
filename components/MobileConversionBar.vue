@@ -4,6 +4,7 @@ import { siteConfig } from '~/config/site'
 import { consultationPaths } from '~/data/consultation-paths'
 
 const route = useRoute()
+const pagePhoneEnabled = usePagePhoneEnabled()
 const guideInquiry = useGuideInquiry()
 const { trackKakaoClick, trackPhoneClick, trackMapClick } = useGtag()
 
@@ -17,6 +18,7 @@ const normalizedPath = computed(() => {
 const pathSegments = computed(() => normalizedPath.value.split('/').filter(Boolean))
 const isGuideDetail = computed(() => pathSegments.value[0] === 'guide' && pathSegments.value.length === 2)
 const isGalleryDetail = computed(() => pathSegments.value[0] === 'gallery' && pathSegments.value.length === 2)
+const showCallAction = computed(() => pagePhoneEnabled.value && !isGalleryDetail.value)
 const hasKakaoLink = computed(() => Boolean(siteConfig.social.kakaoOpenChat))
 
 const pageName = computed(() => {
@@ -85,7 +87,7 @@ const handleNaverMapClick = () => {
 <template>
   <div
     class="mobile-conversion-bar"
-    :class="{ 'is-gallery-detail': isGalleryDetail, 'without-phone': !siteConfig.phone }"
+    :class="{ 'is-gallery-detail': isGalleryDetail, 'without-phone': !showCallAction }"
     role="navigation"
     aria-label="빠른 상담"
   >
@@ -112,7 +114,7 @@ const handleNaverMapClick = () => {
     </a>
 
     <a
-      v-if="siteConfig.phone"
+      v-if="showCallAction"
       :href="`tel:${siteConfig.phone}`"
       class="conversion-action conversion-action-phone"
       @click="handlePhoneClick"
@@ -120,7 +122,7 @@ const handleNaverMapClick = () => {
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
       </svg>
-      <span>{{ isGalleryDetail ? '전화 문의' : '전화' }}</span>
+      <span>전화</span>
     </a>
 
     <a

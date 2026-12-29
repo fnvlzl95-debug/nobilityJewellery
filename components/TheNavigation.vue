@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { siteConfig } from '~/config/site'
 
 const route = useRoute()
+const pagePhoneEnabled = usePagePhoneEnabled()
 const { trackPhoneClick } = useGtag()
 
 const currentPage = computed(() => {
@@ -163,8 +164,8 @@ const handleMobileMenuPhoneClick = () => {
         </nav>
 
         <!-- CTA -->
-        <div v-if="siteConfig.phone" class="mobile-menu-footer">
-          <a :href="`tel:${siteConfig.phone}`" class="mobile-menu-phone" @click="handleMobileMenuPhoneClick">
+        <div v-if="pagePhoneEnabled" class="mobile-menu-footer">
+          <a :href="`tel:${siteConfig.phone}`" class="mobile-menu-phone store-phone-number" @click="handleMobileMenuPhoneClick">
             {{ siteConfig.phone }}
           </a>
         </div>

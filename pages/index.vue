@@ -672,7 +672,7 @@ const handleNaverMapClick = () => {
             </address>
 
             <ul class="contact-info reveal reveal-delay-3">
-              <li v-if="siteConfig.phone">
+              <li v-if="siteConfig.mainPagePhoneEnabled">
                 <span class="info-label">Tel</span>
                 <a :href="`tel:${siteConfig.phone}`" @click="handleLocationPhoneClick">{{ siteConfig.phone }}</a>
               </li>
@@ -754,7 +754,7 @@ const handleNaverMapClick = () => {
               카카오톡 상담
             </a>
             <a
-              v-if="siteConfig.phone"
+              v-if="siteConfig.mainPagePhoneEnabled"
               :href="`tel:${siteConfig.phone}`"
               class="cta-btn cta-btn-phone"
               @click="handleCtaPhoneClick"

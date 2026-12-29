@@ -2,6 +2,7 @@
 import { siteConfig } from '~/config/site'
 
 const route = useRoute()
+const pagePhoneEnabled = usePagePhoneEnabled()
 const { trackPhoneClick } = useGtag()
 const handleFooterPhoneClick = () => trackPhoneClick(
   route.path === '/' ? 'home' : route.path.split('/').filter(Boolean).join('_'),
@@ -41,7 +42,7 @@ const footerLinks = [
         </div>
       </div>
       <div class="footer-info">
-        <span>종로3가 금은방 귀족 | {{ siteConfig.address.full }}<template v-if="siteConfig.phone"> | 전화 <a :href="`tel:${siteConfig.phone}`" class="footer-tel" @click="handleFooterPhoneClick">{{ siteConfig.phone }}</a></template></span>
+        <span>종로3가 금은방 귀족 | {{ siteConfig.address.full }}<template v-if="pagePhoneEnabled"> | 전화 <a :href="`tel:${siteConfig.phone}`" class="footer-tel store-phone-number" @click="handleFooterPhoneClick">{{ siteConfig.phone }}</a></template></span>
         <span>대표: {{ siteConfig.representative }} | 사업자등록번호: {{ siteConfig.businessNumber }}</span>
       </div>
       <div class="footer-bottom">

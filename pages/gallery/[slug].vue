@@ -46,7 +46,7 @@ const categoryLabel = category?.label ?? '컬렉션'
 const relatedItems = getRelatedItems(product, 3)
 const landingLink = getLandingLinkForItem(product)
 
-const { trackKakaoClick, trackPhoneClick, trackInquiryClick, trackEvent, trackMetaEvent } = useGtag()
+const { trackKakaoClick, trackInquiryClick, trackEvent, trackMetaEvent } = useGtag()
 
 const pageUrl = `${siteConfig.url}/gallery/${product.slug}`
 const heroImageUrl = `${siteConfig.url}${product.images[0]}`
@@ -122,9 +122,6 @@ useHead({
 const handleKakao = () => {
   // trackKakaoClick이 내부에서 Meta 표준 Contact를 전송하므로 여기서 다시 보내지 않는다 (중복 학습 방지)
   trackKakaoClick('gallery_detail', { placement: 'product_cta', intent: 'custom', topic: product.title })
-}
-const handlePhone = () => {
-  trackPhoneClick('gallery_detail', { placement: 'product_cta', intent: 'custom', topic: product.title })
 }
 const handleLanding = () => {
   trackEvent('gallery_landing_click', {
@@ -407,9 +404,6 @@ onUnmounted(() => {
             </a>
             <div class="cta-actions">
               <NuxtLink :to="contactLink" class="cta-secondary" @click="trackInquiryClick('gallery_detail', { placement: 'product_cta', intent: 'custom', topic: product.title })">이 디자인으로 문의 남기기</NuxtLink>
-              <a v-if="siteConfig.phone" :href="`tel:${siteConfig.phone}`" class="cta-secondary" @click="handlePhone">
-                전화 문의
-              </a>
             </div>
             <p class="cta-note">
               가격은 금시세에 따라 달라져 상담으로 안내드립니다.<br>

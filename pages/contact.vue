@@ -377,7 +377,7 @@ const handleSubmit = async () => {
               문의 양식으로 바로 가기 <span aria-hidden="true">↓</span>
             </a>
 
-            <a v-if="siteConfig.phone" :href="`tel:${siteConfig.phone}`" class="phone-link" @click="handlePhoneClick">
+            <a v-if="siteConfig.mainPagePhoneEnabled" :href="`tel:${siteConfig.phone}`" class="phone-link" @click="handlePhoneClick">
               <span>전화 상담</span>
               <strong>{{ siteConfig.phone }}</strong>
             </a>

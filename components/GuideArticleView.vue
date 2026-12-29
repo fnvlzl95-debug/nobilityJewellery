@@ -232,7 +232,7 @@ const handleGuideLinkClick = (event: MouseEvent) => {
           <a :href="siteConfig.social.kakaoOpenChat" target="_blank" rel="noopener" class="cta-pill cta-pill-primary" @click="handleKakaoClick('section_cta')">
             카톡 상담
           </a>
-          <a v-if="siteConfig.phone" :href="`tel:${siteConfig.phone}`" class="cta-pill" @click="handlePhoneClick('section_cta')">
+          <a :href="`tel:${siteConfig.phone}`" class="cta-pill" @click="handlePhoneClick('section_cta')">
             전화
           </a>
           <NuxtLink :to="contactLink" class="cta-pill" @click="handleInquiryClick('section_cta')">
@@ -261,7 +261,14 @@ const handleGuideLinkClick = (event: MouseEvent) => {
             <span class="article-section-index">{{ formatSectionIndex(index) }}</span>
             <span>{{ displaySectionTitle(section.title) }}</span>
           </h2>
-          <p v-for="paragraph in section.paragraphs" :key="paragraph">{{ paragraph }}</p>
+          <p v-for="paragraph in section.paragraphs" :key="paragraph">
+            <template v-if="paragraph.includes(siteConfig.phone)">
+              <template v-for="(part, i) in paragraph.split(siteConfig.phone)" :key="i">
+                <span v-if="i" class="store-phone-number">{{ siteConfig.phone }}</span>{{ part }}
+              </template>
+            </template>
+            <template v-else>{{ paragraph }}</template>
+          </p>
           <p v-for="link in section.links" :key="link.to"><NuxtLink :to="link.to">{{ link.label }} →</NuxtLink></p>
           <ul v-if="section.bullets?.length" class="article-bullets">
             <li v-for="bullet in section.bullets" :key="bullet">{{ bullet }}</li>
@@ -348,7 +355,7 @@ const handleGuideLinkClick = (event: MouseEvent) => {
         <p v-else>예산 범위, 희망 수령일, 원하는 스타일(사진도 좋아요)을 알려주시면 상담이 수월합니다.</p>
         <div class="guide-bottom-links">
           <a :href="siteConfig.social.kakaoOpenChat" target="_blank" rel="noopener" @click="handleKakaoClick('guide_bottom')">카톡으로 {{ inquiryActionLabel }}</a>
-          <a v-if="siteConfig.phone" :href="`tel:${siteConfig.phone}`" @click="handlePhoneClick('guide_bottom')">전화로 문의하기</a>
+          <a :href="`tel:${siteConfig.phone}`" @click="handlePhoneClick('guide_bottom')">전화로 문의하기</a>
           <NuxtLink :to="contactLink" @click="handleInquiryClick('guide_bottom')">문의 남기기</NuxtLink>
         </div>
       </section>
@@ -939,7 +946,7 @@ const handleGuideLinkClick = (event: MouseEvent) => {
     padding: 10px 12px;
   }
 
-  .cta-pill:last-child:nth-child(odd) {
+  .cta-pill:last-child {
     grid-column: 1 / -1;
   }
 
