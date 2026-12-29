@@ -407,7 +407,7 @@ onUnmounted(() => {
             </a>
             <div class="cta-actions">
               <NuxtLink :to="contactLink" class="cta-secondary" @click="trackInquiryClick('gallery_detail', { placement: 'product_cta', intent: 'custom', topic: product.title })">이 디자인으로 문의 남기기</NuxtLink>
-              <a :href="`tel:${siteConfig.phone}`" class="cta-secondary" @click="handlePhone">
+              <a v-if="siteConfig.phone" :href="`tel:${siteConfig.phone}`" class="cta-secondary" @click="handlePhone">
                 전화 문의
               </a>
             </div>

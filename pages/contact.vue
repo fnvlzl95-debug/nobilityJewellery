@@ -15,7 +15,7 @@ useHead({
     { rel: 'canonical', href: `${siteConfig.url}/contact` }
   ],
   meta: [
-    { name: 'description', content: `종로 귀금속 도매 귀족 문의. 금반지 도매, 돌반지 주문제작, 결혼예물 상담, 귀금속 수리·세공. 반지 사이즈 조절. 전화 ${siteConfig.phone} / 종로3가 금은방.` },
+    { name: 'description', content: '종로 귀금속 도매 귀족 문의. 금반지 도매, 돌반지 주문제작, 결혼예물 상담, 귀금속 수리·세공. 반지 사이즈 조절. 종로3가 금은방.' },
     { name: 'keywords', content: '종로 금은방 문의, 귀금속 상담, 도매 문의, 주문제작 상담, 수리 문의, 금 매입 문의, 종로3가 금은방' },
     // Open Graph
     { property: 'og:title', content: '도매·주문제작·수리 상담 | 종로 | 귀족' },
@@ -323,7 +323,7 @@ const handleSubmit = async () => {
     await nextTick()
     successHeadingRef.value?.focus()
   } catch (e: any) {
-    const errorMessage = e.data?.message || '전송 중 오류가 발생했습니다. 전화로 문의해주세요.'
+    const errorMessage = e.data?.message || '전송 중 오류가 발생했습니다. 카카오톡으로 문의해주세요.'
     const errorCode = e.data?.data?.code || e.data?.code || 'SUBMISSION_FAILED'
     trackFormError('contact', errorCode, e.statusCode ? 'api_error' : 'submission')
     formError.value = errorMessage
@@ -377,9 +377,9 @@ const handleSubmit = async () => {
               문의 양식으로 바로 가기 <span aria-hidden="true">↓</span>
             </a>
 
-            <a :href="`tel:${siteConfig.phone}`" class="phone-link" @click="handlePhoneClick">
+            <a v-if="siteConfig.phone" :href="`tel:${siteConfig.phone}`" class="phone-link" @click="handlePhoneClick">
               <span>전화 상담</span>
-              <strong class="store-phone-number">{{ siteConfig.phone }}</strong>
+              <strong>{{ siteConfig.phone }}</strong>
             </a>
 
             <div class="info-grid">

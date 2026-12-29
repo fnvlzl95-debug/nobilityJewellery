@@ -228,7 +228,7 @@ const products: { category: string; items: { label: string; to?: string }[] }[] 
           <div class="process-steps">
             <div class="step">
               <span class="step-num">01</span>
-              <h3 class="step-title">전화/방문 상담</h3>
+              <h3 class="step-title">카카오톡/방문 상담</h3>
               <p class="step-desc">필요한 품목과 수량을 말씀해주세요</p>
             </div>
             <div class="step-arrow">
@@ -267,7 +267,7 @@ const products: { category: string; items: { label: string; to?: string }[] }[] 
         <!-- CTA -->
         <LandingCTA
           title="도매 상담 문의"
-          description="도매 거래에 관심이 있으시면 전화 또는 방문해주세요."
+          description="도매 거래에 관심이 있으시면 카카오톡으로 문의하거나 매장을 방문해주세요."
         />
 
     <!-- Location Info -->

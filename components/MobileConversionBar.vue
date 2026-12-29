@@ -85,7 +85,7 @@ const handleNaverMapClick = () => {
 <template>
   <div
     class="mobile-conversion-bar"
-    :class="{ 'is-gallery-detail': isGalleryDetail }"
+    :class="{ 'is-gallery-detail': isGalleryDetail, 'without-phone': !siteConfig.phone }"
     role="navigation"
     aria-label="빠른 상담"
   >
@@ -112,6 +112,7 @@ const handleNaverMapClick = () => {
     </a>
 
     <a
+      v-if="siteConfig.phone"
       :href="`tel:${siteConfig.phone}`"
       class="conversion-action conversion-action-phone"
       @click="handlePhoneClick"
@@ -158,6 +159,10 @@ const handleNaverMapClick = () => {
 
 .mobile-conversion-bar.is-gallery-detail {
   grid-template-columns: 1.2fr 1fr 1fr;
+}
+
+.mobile-conversion-bar.without-phone {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 @media (min-width: 900px) {

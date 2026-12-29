@@ -264,7 +264,7 @@ const relatedGuides = [
               상담 당일 시세와 제품 확인 결과를 기준으로 매입가를 안내합니다.
               14K·18K는 순도에 따라 금 함량을 계산해 매입하며,
               감정과 계량 과정을 모두 보시는 앞에서 진행합니다.
-              방문 전 전화(<a :href="`tel:${siteConfig.phone}`" class="store-phone-number" @click="handleInlinePhoneClick">{{ siteConfig.phone }}</a>)로
+              방문 전 <template v-if="siteConfig.phone">전화(<a :href="`tel:${siteConfig.phone}`" @click="handleInlinePhoneClick">{{ siteConfig.phone }}</a>)로</template><template v-else>카카오톡으로</template>
               문의하시면 당일 매입 시세를 미리 안내해드립니다.
             </p>
             <NuxtLink to="/guide/gold-price-how-to-check" class="price-info-link">
@@ -279,7 +279,7 @@ const relatedGuides = [
           <ul class="notice-list">
             <li>매입 시세는 당일 국제 금 시세에 따라 변동됩니다</li>
             <li>순도에 따라 매입가가 달라집니다 (24K, 18K, 14K 등)</li>
-            <li>방문 전 전화 문의 시 대략적인 시세 안내 가능합니다</li>
+            <li>방문 전 카카오톡 문의 시 대략적인 시세 안내 가능합니다</li>
             <li>최종 매입가는 순도·중량·제품 상태를 실물로 확인한 뒤 결정됩니다</li>
           </ul>
         </div>
@@ -319,7 +319,7 @@ const relatedGuides = [
         <!-- CTA -->
         <LandingCTA
           title="매입 상담 문의"
-          description="전화 또는 카카오톡으로 순도·중량 확인 기준을 안내해드립니다."
+          description="카카오톡으로 순도·중량 확인 기준을 안내해드립니다."
         />
 
     <!-- Location Info -->

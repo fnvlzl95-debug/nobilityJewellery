@@ -124,7 +124,7 @@ const repairServices = [
   },
   {
     title: '기타 수리',
-    description: '위에 없는 수리도 상담 가능합니다. 먼저 전화로 문의해주세요.',
+    description: '위에 없는 수리도 상담 가능합니다. 먼저 카카오톡으로 문의해주세요.',
     details: ['각인 추가/수정', '디자인 변경', '리폼/리세팅'],
     icon: 'tool',
     to: '/custom',

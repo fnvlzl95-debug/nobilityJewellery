@@ -254,7 +254,7 @@ const engravingOptions = [
         <!-- CTA -->
         <LandingCTA
           title="커플링 상담"
-          description="두 분만의 특별한 커플링을 만들어드립니다.<br>전화 또는 방문하시면 상세히 안내해드립니다."
+          description="두 분만의 특별한 커플링을 만들어드립니다.<br>카카오톡으로 문의하거나 매장을 방문하시면 상세히 안내해드립니다."
         />
 
     <!-- Location -->

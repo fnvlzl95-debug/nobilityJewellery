@@ -60,8 +60,8 @@ const handleError = () => {
         <a :href="siteConfig.social.kakaoOpenChat" target="_blank" rel="noopener" class="error-cta-link" @click="handleErrorKakaoClick">
           카카오톡 문의
         </a>
-        <a :href="`tel:${siteConfig.phone}`" class="error-cta-link" @click="handleErrorPhoneClick">
-          전화 <span class="store-phone-number">{{ siteConfig.phone }}</span>
+        <a v-if="siteConfig.phone" :href="`tel:${siteConfig.phone}`" class="error-cta-link" @click="handleErrorPhoneClick">
+          전화 {{ siteConfig.phone }}
         </a>
       </div>
 

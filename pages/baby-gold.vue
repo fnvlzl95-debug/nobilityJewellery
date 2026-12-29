@@ -261,7 +261,7 @@ const processSteps = [
         <!-- CTA -->
         <LandingCTA
           title="돌반지 상담"
-          description="아이의 첫 돌을 위한 특별한 순금 반지.<br>전화 또는 방문하시면 상세히 안내해드립니다."
+          description="아이의 첫 돌을 위한 특별한 순금 반지.<br>카카오톡으로 문의하거나 매장을 방문하시면 상세히 안내해드립니다."
         />
 
     <!-- Location -->

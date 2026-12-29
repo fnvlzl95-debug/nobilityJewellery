@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, shallowRef, computed, watch, nextTick, onMounted } from 'vue'
 import { siteConfig } from '~/config/site'
+import { documentPhones } from '~/config/document-phones'
 import { computeQuote, formatMoney, formatQuoteDate, formatWeight, QUOTE_MATERIALS, QUOTE_MAX_ITEMS, QUOTE_OPTIONAL_COLUMNS, quoteColumnHeaders, quoteLabels, type QuoteContent, type QuoteOptionalColumn } from '~/utils/quote'
 import { drawQuote } from '~/utils/quote-canvas'
 import { extractSeal } from '~/utils/seal-image'
@@ -24,7 +25,7 @@ const supplier = {
   company: siteConfig.name,
   representative: siteConfig.representative,
   address: siteConfig.address.full,
-  phone: siteConfig.phone,
+  phone: documentPhones[0].number,
 }
 
 const errorMessage = (e: any, fallback: string) => e?.data?.message || fallback

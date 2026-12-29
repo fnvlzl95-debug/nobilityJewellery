@@ -3,6 +3,9 @@
 // 새 가게 적용 시 이 파일만 수정하면 됨
 // ============================================
 
+// 공개 번호를 비워 두면 전화 버튼과 검색용 전화번호를 함께 제외한다.
+const publicPhone: string = ''
+
 export const siteConfig = {
   // 기본 정보
   name: '귀족',
@@ -16,8 +19,8 @@ export const siteConfig = {
   businessNumber: '101-09-26010',
 
   // 연락처
-  phone: '02-766-4789',
-  phoneFormatted: '+82-2-766-4789',
+  phone: publicPhone,
+  phoneFormatted: publicPhone ? publicPhone.replace(/^0/, '+82-') : undefined,
   email: 'fnvlzl95@gmail.com',
 
   // 주소
@@ -84,11 +87,6 @@ export const siteConfig = {
       // 토스뱅크(id 'toss')는 2026-11-24에 뺐다. 그 계좌로 만든 옛 주문서는 기본 계좌(첫 번째)로 보인다.
       { id: 'kakao', bank: '카카오뱅크', account: '3333-03-1680316', accountHolder: '박도현' },
       { id: 'shinhan', bank: '신한은행', account: '100-025-236861', accountHolder: '박승태(귀족)' },
-    ],
-    // 주문서·입금확인서 공급자 칸에 적는 전화번호. 문서를 만들 때 고른다 (첫 번째가 기본).
-    documentPhones: [
-      { id: 'shop', label: '가게', number: '02-766-4789' },
-      { id: 'mobile', label: '휴대폰', number: '010-5739-0496' },
     ],
   },
 

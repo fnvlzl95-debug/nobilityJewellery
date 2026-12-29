@@ -258,7 +258,7 @@ const advantages = [
         <!-- CTA -->
         <LandingCTA
           title="주문제작 상담"
-          description="원하시는 디자인을 카카오톡으로 보내주시거나 전화·방문으로 상담해주세요.<br>상담 후 견적과 주문 절차를 안내해드립니다."
+          description="원하시는 디자인을 카카오톡으로 보내주시거나 매장을 방문해주세요.<br>상담 후 견적과 주문 절차를 안내해드립니다."
         />
 
     <!-- Location Info -->

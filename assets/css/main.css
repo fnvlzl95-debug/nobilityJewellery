@@ -474,14 +474,6 @@
 
 }
 
-/* Temporarily mask store numbers across solid, image and hover backgrounds. */
-.store-phone-number,
-.store-phone-number::selection {
-  color: transparent !important;
-  -webkit-text-fill-color: transparent;
-  text-decoration-color: transparent;
-}
-
 @layer utilities {
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {

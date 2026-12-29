@@ -262,7 +262,7 @@ ${escapeHtml(inquiry.message)}
     console.error('Inquiry delivery failed:', { inquiryId: inquiry.id, code })
     throw createError({
       statusCode: code === 'MAIL_NOT_CONFIGURED' ? 503 : 502,
-      message: '문의 전송에 실패했습니다. 잠시 후 다시 시도하거나 전화로 문의해주세요.',
+      message: '문의 전송에 실패했습니다. 잠시 후 다시 시도하거나 카카오톡으로 문의해주세요.',
       data: { code },
     })
   }

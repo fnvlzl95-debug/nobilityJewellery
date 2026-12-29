@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, shallowRef, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { siteConfig } from '~/config/site'
+import { documentPhones } from '~/config/document-phones'
 import type { AdminOrder } from '~/utils/order'
 import { drawPaperDoc, orderSheetDoc, receiptDoc } from '~/utils/order-docs-canvas'
 
@@ -13,7 +14,7 @@ const props = defineProps<{
 const emit = defineEmits<{ close: [] }>()
 
 // 공급자 칸의 전화번호는 문서마다 고른다. 마지막에 고른 번호를 이 기기에 기억해 둔다.
-const PHONES = siteConfig.order.documentPhones
+const PHONES = documentPhones
 const PHONE_STORAGE_KEY = 'ng_doc_phone'
 const phoneId = ref(PHONES[0].id)
 const choosePhone = (id: string) => {

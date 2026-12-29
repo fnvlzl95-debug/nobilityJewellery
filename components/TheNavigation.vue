@@ -163,8 +163,8 @@ const handleMobileMenuPhoneClick = () => {
         </nav>
 
         <!-- CTA -->
-        <div class="mobile-menu-footer">
-          <a :href="`tel:${siteConfig.phone}`" class="mobile-menu-phone store-phone-number" @click="handleMobileMenuPhoneClick">
+        <div v-if="siteConfig.phone" class="mobile-menu-footer">
+          <a :href="`tel:${siteConfig.phone}`" class="mobile-menu-phone" @click="handleMobileMenuPhoneClick">
             {{ siteConfig.phone }}
           </a>
         </div>
