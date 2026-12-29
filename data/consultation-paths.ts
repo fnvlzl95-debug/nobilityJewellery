@@ -61,6 +61,14 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/pearl-stud-earring-reattachment': {
+    title: '떨어진 진주와 받침을 함께 보여 주세요',
+    description: '부품을 다시 끼우지 않고 사진을 찍어 주세요. 원래 진주를 살리고 싶다면 그 점도 함께 알려주세요.',
+    type: 'repair', kakaoLabel: '진주 귀걸이 수리 카톡 상담',
+    prompts: ['떨어진 진주알 보관 여부', '진주 구멍과 받침 옆면 사진', '직접 접착한 적이 있는지와 희망 수령일'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/earring-post-bent-repair', label: '귀걸이 침 손상 확인' }, { to: '/repair', label: '종로 귀족 수리 안내' }],
+  },
   '/guide/wedding-band-polishing-timeline': {
     title: '촬영 전에 두 반지를 언제까지 찾으셔야 하나요?',
     description: '촬영일과 두 분 중 한 분이 방문할 수 있는 시간을 알려주세요. 반지마다 필요한 작업과 수령 일정을 확인합니다.',

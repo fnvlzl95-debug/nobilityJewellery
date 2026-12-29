@@ -50,6 +50,7 @@ export const guideClusters: GuideCluster[] = [
       { to: '/guide/silver-ring-hot-spring-tarnish', label: '온천 후 은반지 변색, 노랗게 변했다면?', description: '유황 온천에 다녀온 뒤 925 은반지가 노랗거나 검게 변하는 이유와 처음 할 일을 알아보세요' },
       { to: '/guide/gold-necklace-extension-cost', label: '금목걸이 연장 비용, 연장줄과 고정 연장 비교', description: '금목걸이 연장 비용은 탈착식 연장줄의 부속값과 고정 연장의 재료비·공임을 나눠 비교하세요' },
       { to: '/guide/wedding-band-polishing-timeline', label: '웨딩 촬영 전 웨딩밴드 폴리싱, 언제 맡길까?', description: '웨딩 촬영 전 웨딩밴드 폴리싱은 촬영일이 정해지면 두 반지를 함께 점검하고 마지막 수령 가능일에서 거꾸로 일정을 잡으세요' },
+      { to: '/guide/pearl-stud-earring-reattachment', label: '진주 귀걸이 알 빠짐, 다시 붙일 수 있을까?', description: '진주 귀걸이 알 빠짐 수리는 진주 구멍과 받침 안쪽의 짧은 핀 상태를 먼저 확인합니다' },
     ],
   },
   {

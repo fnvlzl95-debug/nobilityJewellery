@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'pearl-stud-earring-reattachment',
+      path: '/guide/pearl-stud-earring-reattachment',
+      title: '진주 귀걸이 알 빠짐, 다시 붙일 수 있을까?',
+      description: '진주 귀걸이 알 빠짐 수리는 진주 구멍과 받침 안쪽의 짧은 핀 상태를 먼저 확인합니다. 원래 알을 다시 붙일 수 있는 경우와 부품 수리가 필요한 경우, 종로 귀족에 보낼 사진 3장을 정리했습니다.',
+      keyword: '진주 귀걸이 알 빠짐',
+      image: '/Image/guide/pearl-stud-earring-reattachment-hero.webp',
+      publishedAt: '2026-12-29',
+      category: '수리',
+    },
+  {
       slug: 'wedding-band-polishing-timeline',
       path: '/guide/wedding-band-polishing-timeline',
       title: '웨딩 촬영 전 웨딩밴드 폴리싱, 언제 맡길까?',
