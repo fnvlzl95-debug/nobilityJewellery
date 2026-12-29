@@ -379,7 +379,7 @@ const handleSubmit = async () => {
 
             <a :href="`tel:${siteConfig.phone}`" class="phone-link" @click="handlePhoneClick">
               <span>전화 상담</span>
-              <strong>{{ siteConfig.phone }}</strong>
+              <strong class="store-phone-number">{{ siteConfig.phone }}</strong>
             </a>
 
             <div class="info-grid">

@@ -61,7 +61,7 @@ const handleError = () => {
           카카오톡 문의
         </a>
         <a :href="`tel:${siteConfig.phone}`" class="error-cta-link" @click="handleErrorPhoneClick">
-          전화 {{ siteConfig.phone }}
+          전화 <span class="store-phone-number">{{ siteConfig.phone }}</span>
         </a>
       </div>
 

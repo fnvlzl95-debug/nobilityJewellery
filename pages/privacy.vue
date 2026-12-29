@@ -127,7 +127,7 @@ useHead({
               <p>
                 <strong>개인정보 보호책임자</strong><br>
                 담당자: 박승태 (대표)<br>
-                연락처: {{ siteConfig.phone }}
+                연락처: <span class="store-phone-number">{{ siteConfig.phone }}</span>
               </p>
             </div>
           </section>

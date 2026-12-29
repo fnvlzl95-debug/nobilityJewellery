@@ -674,7 +674,7 @@ const handleNaverMapClick = () => {
             <ul class="contact-info reveal reveal-delay-3">
               <li>
                 <span class="info-label">Tel</span>
-                <a :href="`tel:${siteConfig.phone}`" @click="handleLocationPhoneClick">{{ siteConfig.phone }}</a>
+                <a :href="`tel:${siteConfig.phone}`" class="store-phone-number" @click="handleLocationPhoneClick">{{ siteConfig.phone }}</a>
               </li>
               <li>
                 <span class="info-label">Hours</span>
@@ -755,7 +755,7 @@ const handleNaverMapClick = () => {
             </a>
             <a
               :href="`tel:${siteConfig.phone}`"
-              class="cta-btn cta-btn-phone"
+              class="cta-btn cta-btn-phone store-phone-number"
               @click="handleCtaPhoneClick"
             >
               {{ siteConfig.phone }}

@@ -164,7 +164,7 @@ const handleMobileMenuPhoneClick = () => {
 
         <!-- CTA -->
         <div class="mobile-menu-footer">
-          <a :href="`tel:${siteConfig.phone}`" class="mobile-menu-phone" @click="handleMobileMenuPhoneClick">
+          <a :href="`tel:${siteConfig.phone}`" class="mobile-menu-phone store-phone-number" @click="handleMobileMenuPhoneClick">
             {{ siteConfig.phone }}
           </a>
         </div>

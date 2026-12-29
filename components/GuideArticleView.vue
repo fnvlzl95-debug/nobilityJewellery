@@ -261,7 +261,14 @@ const handleGuideLinkClick = (event: MouseEvent) => {
             <span class="article-section-index">{{ formatSectionIndex(index) }}</span>
             <span>{{ displaySectionTitle(section.title) }}</span>
           </h2>
-          <p v-for="paragraph in section.paragraphs" :key="paragraph">{{ paragraph }}</p>
+          <p v-for="paragraph in section.paragraphs" :key="paragraph">
+            <template v-if="paragraph.includes(siteConfig.phone)">
+              <template v-for="(part, i) in paragraph.split(siteConfig.phone)" :key="i">
+                <span v-if="i" class="store-phone-number">{{ siteConfig.phone }}</span>{{ part }}
+              </template>
+            </template>
+            <template v-else>{{ paragraph }}</template>
+          </p>
           <p v-for="link in section.links" :key="link.to"><NuxtLink :to="link.to">{{ link.label }} →</NuxtLink></p>
           <ul v-if="section.bullets?.length" class="article-bullets">
             <li v-for="bullet in section.bullets" :key="bullet">{{ bullet }}</li>
