@@ -16,6 +16,16 @@ export interface GuidePostSummary {
 
 export const guidePosts: GuidePostSummary[] = [
   {
+      slug: 'gold-ring-swimming-pool-care',
+      path: '/guide/gold-ring-swimming-pool-care',
+      title: '수영장에 14K·18K 금반지 껴도 될까요?',
+      description: '수영장에 들어가기 전에는 14K·18K 금반지를 빼 두세요. 염소가 다이아 반지의 금속 발에 미치는 영향과 이미 끼고 수영했을 때의 헹굼 방법, 점검이 필요한 신호를 정리했습니다.',
+      keyword: '수영장 금반지',
+      image: '/Image/guide/gold-ring-swimming-pool-care-hero.webp',
+      publishedAt: '2027-01-01',
+      category: '관리',
+    },
+  {
       slug: 'pearl-stud-earring-reattachment',
       path: '/guide/pearl-stud-earring-reattachment',
       title: '진주 귀걸이 알 빠짐, 다시 붙일 수 있을까?',

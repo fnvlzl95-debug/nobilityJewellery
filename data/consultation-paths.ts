@@ -61,6 +61,14 @@ const bracelet: ConsultationPath = {
 }
 
 export const consultationPaths: Record<string, ConsultationPath> = {
+  '/guide/gold-ring-swimming-pool-care': {
+    title: '수영 후 반지에 어떤 변화가 생겼나요?',
+    description: '반지 색이 달라졌거나 보석이 옷에 걸린다면 해당 부분을 보여 주세요. 세척 전에 점검할 곳을 먼저 살펴봅니다.',
+    type: 'repair', kakaoLabel: '수영 후 반지 점검 카톡 상담',
+    prompts: ['수영 후 달라진 점과 발견 시점', '반지 정면과 보석 옆면 사진', '반지 소재와 보석 종류 · 모르면 각인 사진'],
+    gallerySlugs: [],
+    links: [{ to: '/guide/diamond-ring-cleaning-care', label: '다이아 반지 관리법' }, { to: '/repair', label: '종로 귀족 수리 안내' }],
+  },
   '/guide/pearl-stud-earring-reattachment': {
     title: '떨어진 진주와 받침을 함께 보여 주세요',
     description: '부품을 다시 끼우지 않고 사진을 찍어 주세요. 원래 진주를 살리고 싶다면 그 점도 함께 알려주세요.',
